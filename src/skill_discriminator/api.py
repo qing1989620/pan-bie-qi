@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from . import __version__, adoption, pt, pt_model, source_import
 from .pdf_table import MAX_CSV_BYTES, MAX_PDF_BYTES, probe
 from .profile import attach as attach_profile
+from .pt_workflows import plan_task
 from .quick_summary import summarize
 from .ratings import build as build_ratings
 from .service import assess, assess_imported
@@ -81,6 +82,14 @@ class RecommendRequest(TaskRequest):
     task: str = Field(min_length=4, max_length=1600)
     search_online: StrictBool = True
     limit: int = Field(default=3, ge=1, le=5, strict=True)
+    focus: list[str] = Field(default_factory=list, max_length=16)
+
+
+class TaskPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    task: str = Field(min_length=1, max_length=12000)
+    available_workflows: list[str] = Field(default_factory=list, max_length=3)
+    input_kind: str | None = Field(default=None, max_length=12)
 
 
 class InspectRequest(TaskRequest):
@@ -124,11 +133,16 @@ def create_app() -> FastAPI:
             raise HTTPException(429, "已有推荐请求正在处理，请稍后重试。")
         try:
             return pt.recommend(request.task, request.environment.model_dump(),
-                                limit=request.limit, search_online=request.search_online, use_model=request.use_model)
+                                limit=request.limit, search_online=request.search_online, use_model=request.use_model,
+                                focus=tuple(request.focus))
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
         finally:
             recommend_slots.release()
+
+    @router.post("/task-plan", dependencies=[Depends(access)])
+    def task_plan_request(request: TaskPlanRequest) -> dict:
+        return plan_task(request.task, available_workflows=request.available_workflows, input_kind=request.input_kind)
 
     @router.get("/adoption-studies")
     def studies() -> dict:

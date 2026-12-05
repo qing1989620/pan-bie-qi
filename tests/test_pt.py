@@ -176,6 +176,32 @@ def test_ply_name_collision_does_not_pass_point_cloud_assessment(monkeypatch):
     }
 
 
+def test_targeted_discovery_stays_within_original_task_and_requires_evidence(monkeypatch):
+    install_collection(
+        monkeypatch,
+        registration=snapshot("registration", "Register 3D point clouds using ICP."),
+        reader=snapshot("reader", "Use Open3D to import PLY point clouds.", "Read PLY point cloud files."),
+    )
+    discover = pt.discover
+    observed = []
+
+    def record(task, *args, **kwargs):
+        observed.append((task.text, task.queries))
+        return discover(task, *args, **kwargs)
+
+    monkeypatch.setattr(pt, "discover", record)
+    task = "对两份 PLY 点云做配准并比较误差"
+    with TestClient(create_app()) as client:
+        path = "/api/discriminator/recommend"
+        response = client.post(path, json={"task": task, "focus": ["point_cloud_ply"], "search_online": False})
+        assert response.status_code == 200
+        assert client.post(path, json={"task": task, "focus": ["unrelated"]}).status_code == 422
+    assert observed == [(task, ("PLY point cloud import",))]
+    report = response.json()
+    assert [row["id"] for row in report["requirements"]] == ["point_cloud_ply"]
+    assert [item["name"] for item in report["recommendations"]] == ["reader"]
+
+
 def test_optional_usage_syntax_does_not_disqualify_public_candidate(monkeypatch):
     body = "```bash\npython scripts/build.py --output report.xlsx [--formulas]\n```"
     script = ("import argparse\nparser = argparse.ArgumentParser()\n"

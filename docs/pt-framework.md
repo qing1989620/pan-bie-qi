@@ -18,6 +18,16 @@
 
 ## Agent 接口
 
+PT 1.9.0 新增 `POST /api/discriminator/task-plan`。宿主提交任务和已确认可用的本机工作流 ID，可选 `input_kind` 表示附件类型。计划接口只返回路线和能力要求。省略 `available_workflows` 时，返回需要核对的能力。外部工具与输入不明确时，宿主可沿现有 Agent 路线处理。
+
+| 已支持的工作流 ID | 输入条件 | 交付与校验 |
+| --- | --- | --- |
+| `mermaid_sequence` | 「用 Mermaid 画流程图：步骤 A → 步骤 B」 | Mermaid 源码，核对节点和顺序连线 |
+| `delimited_table` | 核对一个 1 MiB 以内的 CSV 或 TSV | 检查表头、列数、空单元格和重复记录 |
+| `unified_diff` | 核对一个 1 MiB 以内的 `.diff` 或 `.patch` | 核对 hunk 行数和变更范围，统计新增行中的冲突标记与行末空白 |
+
+Python 宿主可调用 `pt_workflows.run_workflow`，传入所选文件的已授权字节。三个流程都使用确定性检查。Mermaid 检查限定生成的顺序语法，补丁检查限定文本变更。未通过输入检查时触发明确的补充提示。公开 Skill 选型继续使用相同的来源核查与许可规则。
+
 调用 `POST /api/discriminator/recommend`。默认返回最多三项。
 
 ```json
@@ -31,6 +41,8 @@
 ```
 
 `network_allowed` 表示目标 Agent 的运行环境。`search_online: false` 关闭公开目录搜索，仍会尝试从 GitHub 核查参考链接。使用内置参考候选的请求也保留来源与读取状态。
+
+如第一轮仅找到部分能力，提交原 `task` 与 `focus` 列表再查。`focus` 只接受当前任务的能力 ID，查询、证据匹配及排序均限定于这些项。例如点云任务可将 `point_cloud_ply` 和 `point_cloud_error` 作为补查目标。宿主可保留首轮结果，便于逐项复核来源。
 
 - `requirements` 说明需要哪些能力、结果里哪些有匹配依据。
 - `recommendations[].matches` 提供匹配说明及固定提交中的行链接。如果主要操作和产出依据位于不同行，`output_evidence` 提供第二处链接。`conditions_to_check` 给出采用前的条件。

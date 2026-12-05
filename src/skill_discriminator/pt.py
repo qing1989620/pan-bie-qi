@@ -54,6 +54,10 @@ class TaskDescriptionRequired(ValueError):
     """The draft does not provide a single usable search term."""
 
 
+class UnknownRequirementFocus(ValueError):
+    """A focused search must use capabilities from the original task."""
+
+
 @dataclass
 class Review:
     candidate: Candidate
@@ -341,6 +345,7 @@ def _result(review: Review, increment: list[str], task: Task) -> dict:
 def recommend(
     task_text: str, environment: dict, *, limit: int, search_online: bool, use_model: bool,
     deepseek_api_key: str | None = None,
+    focus: tuple[str, ...] = (),
 ) -> dict:
     start = time.monotonic()
     overview_deadline = start + OVERVIEW_TIME_BUDGET
@@ -348,11 +353,17 @@ def recommend(
     task = plan(clean(task_text))
     if not task.text or not task.queries:
         raise TaskDescriptionRequired("请描述要处理的输入和期望产出。")
+    if focus:
+        focused = tuple(item for item in task.requirements if item.id in focus)
+        if set(focus) != {item.id for item in focused}:
+            raise UnknownRequirementFocus("补查项必须来自当前任务的能力要求。")
+        queries = tuple(dict.fromkeys(item.query for item in focused))[:3]
+        task = Task(task.text, focused, queries, " ".join([task.text, *queries]))
     constraints = dict(environment)
     if constraints.get("network_allowed") is None and OFFLINE_REQUEST.search(task.text):
         constraints["network_allowed"] = False
     extra, model = pt_model.suggestions(
-        task.text, requested=use_model and search_online and not deepseek_api_key,
+        task.text, requested=use_model and search_online and not deepseek_api_key and not focus,
     )
     planned = time.monotonic()
     candidates, discovery = discover(
