@@ -18,7 +18,7 @@
 
 ## Agent 接口
 
-PT 1.9.0 新增 `POST /api/discriminator/task-plan`。宿主提交任务和已确认可用的本机工作流 ID，可选 `input_kind` 表示附件类型。计划接口只返回路线和能力要求。省略 `available_workflows` 时，返回需要核对的能力。外部工具与输入不明确时，宿主可沿现有 Agent 路线处理。
+PT 1.9 新增 `POST /api/discriminator/task-plan`。宿主提交任务和已确认可用的本机工作流 ID，可选 `input_kind` 表示附件类型。计划接口只返回路线和经过脱敏的能力要求。省略 `available_workflows` 时，返回需要核对的能力。外部工具与输入不明确时，宿主可沿现有 Agent 路线处理。
 
 | 已支持的工作流 ID | 输入条件 | 交付与校验 |
 | --- | --- | --- |

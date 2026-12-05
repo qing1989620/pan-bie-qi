@@ -7,6 +7,7 @@ import io
 import re
 from dataclasses import asdict, dataclass
 
+from .inspection import clean
 from .pt_retrieval import plan
 
 MAX_INPUT_BYTES = 1024 * 1024
@@ -59,7 +60,7 @@ def _task_text(task: str) -> str:
 
 def plan_task(task: str, *, available_workflows=(), input_kind: str | None = None) -> dict:
     """Plan from the current task and facts attested by the host, without I/O."""
-    text = _task_text(task)
+    text = _task_text(clean(task))
     parsed = plan(text)
     flow = _FLOW.fullmatch(text)
     if flow and flow["steps"] and not _mermaid_steps(flow):

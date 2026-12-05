@@ -34,6 +34,17 @@ def test_task_plan_api_never_assumes_a_host_can_run_a_workflow():
         assert result["workflow"]["version"] == 1
 
 
+def test_task_plan_cannot_return_credentials_as_requirements():
+    credential = "sk-" + "a" * 32
+    with TestClient(create_app()) as client:
+        response = client.post("/api/discriminator/task-plan", json={
+            "task": "Use " + chr(96) + credential + chr(96) + " to greet.",
+        })
+    assert response.status_code == 200
+    assert credential not in response.text
+    assert response.json()["requirements"] == []
+
+
 def test_local_workflows_return_checked_artifacts_and_measurements():
     diagram = run_workflow("mermaid_sequence", FLOW)
     assert diagram.checks == {"nodes": 3, "edges": 2}
