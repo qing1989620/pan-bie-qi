@@ -50,6 +50,7 @@ def test_task_plan_cannot_return_credentials_as_requirements():
     "后请保存为 PNG",
     "并输出 PDF",
     "并把图片上传到云盘",
+    "并在右边加一个图例",
     " 另存为 SVG",
     " 要求保留泳道",
     " 不用给代码 只要 PNG",
@@ -59,6 +60,7 @@ def test_task_plan_cannot_return_credentials_as_requirements():
     "（渲染为图片）",
     " and render as PDF",
     ". Export to PDF",
+    " & export to PDF",
     " as a PNG",
     " in SVG format",
     " (SVG output only)",
@@ -75,10 +77,12 @@ def test_mermaid_cannot_consume_an_extra_deliverable_as_a_step(tail):
 
 
 def test_quoted_mermaid_label_is_kept_as_diagram_content():
-    task = "生成 Mermaid 流程图：构建 → 「归档，然后导出 PDF」 → 通知"
+    task = "生成 Mermaid 流程图：构建 R&D v1.2.0 → 「归档，然后导出 PDF」 → 通知"
     diagram = run_workflow("mermaid_sequence", task)
     assert diagram.checks == {"nodes": 3, "edges": 2}
-    assert 'S2["归档，然后导出 PDF"]' in diagram.artifact[1].decode()
+    source = diagram.artifact[1].decode()
+    assert 'S1["构建 R&D v1.2.0"]' in source
+    assert 'S2["归档，然后导出 PDF"]' in source
 
 
 def test_named_table_format_requires_matching_input():
