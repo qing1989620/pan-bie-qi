@@ -46,11 +46,16 @@ _QUOTES = {"「": "」", "“": "”", '"': '"'}
 _FOLLOW_ON_ACTION = (
     r"导出|另存|保存|渲染|转成|转换|生成|输出|发(?:送|到|给|邮件)|上传|同步|安装|部署|执行|调用|使用|读取|加入|加上|修改"
 )
+_RENDER_FORMAT = r"(?:SVG|PNG|JPE?G|PDF|PPTX|WebP)"
 _EXTRA_REQUEST = re.compile(
-    r"[，,]|(?:并(?:且)?|然后|接着|之后|后|再|还(?:要|需要)|同时)\s*(?:请\s*)?(?:帮我\s*)?"
-    rf"(?:{_FOLLOW_ON_ACTION})|[(（]\s*(?:{_FOLLOW_ON_ACTION})"
-    r"|\b(?:and(?:\s+then)?|then|also)\s+"
-    r"(?:export|render|save|publish|upload|send|push|install|run|deploy|include|convert|open)\b",
+    r"[，,]|(?:并(?:且)?|然后|接着|最后|之后|后|再|还(?:要|需(?:要)?)|同时)\s*(?:请\s*)?(?:帮我\s*)?"
+    rf"(?:把|将|{_FOLLOW_ON_ACTION})"
+    rf"|[\s(（]\s*(?:请|要求|需要|必须|只要|只给|只输出|不要|不用|用(?:上下|左右|横向|纵向)|{_FOLLOW_ON_ACTION})"
+    r"|(?:\b(?:and(?:\s+then)?|then|also|please)\s+|[.(]\s*)"
+    r"(?:export|render|save|publish|upload|send|push|install|run|deploy|include|convert|open|add|attach)\b"
+    rf"|\b(?:as|in)\s+(?:an?\s+)?{_RENDER_FORMAT}\b"
+    rf"|\b{_RENDER_FORMAT}\s+(?:output|only|format|file)\b"
+    r"|\bwith\s+(?:(?:an?|the)\s+)?(?:legend|title|layout|swimlanes?|colou?rs?)\b",
     re.I,
 )
 _HUNK = re.compile(r"^@@ -\d{1,9}(?:,(\d{1,9}))? \+\d{1,9}(?:,(\d{1,9}))? @@(?: .*)?$")

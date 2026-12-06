@@ -49,8 +49,21 @@ def test_task_plan_cannot_return_credentials_as_requirements():
     "，然后导出 SVG",
     "后请保存为 PNG",
     "并输出 PDF",
+    "并把图片上传到云盘",
+    " 另存为 SVG",
+    " 要求保留泳道",
+    " 不用给代码 只要 PNG",
+    "还需导出为PNG",
+    " 请附 PNG",
+    " 用左右布局",
     "（渲染为图片）",
     " and render as PDF",
+    ". Export to PDF",
+    " as a PNG",
+    " in SVG format",
+    " (SVG output only)",
+    " (render to PNG)",
+    " with a legend",
 ])
 def test_mermaid_cannot_consume_an_extra_deliverable_as_a_step(tail):
     task = FLOW + tail
