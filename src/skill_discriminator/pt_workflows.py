@@ -13,24 +13,46 @@ from .pt_retrieval import plan
 MAX_INPUT_BYTES = 1024 * 1024
 TABLE_INPUTS = frozenset({".csv", ".tsv"})
 PATCH_INPUTS = frozenset({".diff", ".patch"})
-_POLITE = r"(?:(?:请|帮我|请帮我)\s*)?"
+_POLITE = r"(?:(?:请\s*帮我|请|帮我|please\s+)\s*)?"
+_DRAW = r"(?:画(?:出)?|生成|绘制|制作)"
+_DIAGRAM = r"(?:简单的?|顺序)?\s*流程图"
+_CHECK = r"(?:(?:核对|检查(?:一下)?|校验|查一下|看一下|看看)\s*|(?:check|inspect)\s+)"
+_ATTACHED = r"(?:(?:附件(?:中|里)?的?|这[份张个]|上传的)\s*|(?:the|this)\s+(?:attached\s+)?|attached\s+)?"
+_CHECK_ITEM = (
+    r"\s*(?:中的|里的?|[的中：:，,、]|和|及|与|以及|for\b|and\b)?\s*"
+    r"(?:(?:看看|看一下)?(?:有没有|是否有|是否存在|有无))?\s*"
+)
+_END = r"[。.！!？?]?"
 _FLOW = re.compile(
-    _POLITE + r"(?:用\s*Mermaid\s*(?:画(?:出)?|生成|绘制|制作)\s*(?:一[张份个])?\s*"
-    r"(?:简单的?|顺序)?\s*流程图|Mermaid\s*流程图)(?:\s*[：:]\s*(?P<steps>[^\r\n]+))?[。！]?",
+    _POLITE + rf"(?:用\s*Mermaid\s*{_DRAW}\s*(?:一[张份个])?\s*{_DIAGRAM}"
+    rf"|(?:{_DRAW}\s*)?(?:一[张份个])?\s*Mermaid\s*{_DIAGRAM}"
+    r"|(?:draw|generate|create)\s+(?:a\s+)?(?:simple\s+|sequential\s+)?Mermaid\s+flowchart)"
+    r"(?:\s*[：:]\s*(?P<steps>[^\r\n]+))?" + _END,
     re.I,
 )
 _TABLE = re.compile(
-    _POLITE + r"(?:核对|检查|校验)\s*(?:附件(?:中|里)的?|这[份张]|这个|上传的)?\s*(?:CSV|TSV|表格)"
-    r"(?:\s*(?:中的|[的中：:，、]|和|及|与)?\s*"
-    r"(?:空值|空单元格|缺失值|重复行|列数|行数|表头)){0,6}[。！]?", re.I,
+    _POLITE + _CHECK + _ATTACHED + r"(?P<format>CSV|TSV|表格)(?:\s*(?:文件|file\b))?"
+    rf"(?:{_CHECK_ITEM}(?:空值|空单元格|缺失值|重复行|重复记录|列数|行数|表头|(?:有)?多少[行列]"
+    r"|empty cells?|missing values?|duplicate rows?|row count|column count|headers?)){0,6}" + _END, re.I,
 )
 _PATCH = re.compile(
-    _POLITE + r"(?:核对|检查|校验)\s*(?:附件(?:中|里)的?|这[份张]|这个|上传的)?\s*(?:代码变更|Git\s+diff|补丁)"
-    r"(?:\s*(?:中的|[的中：:，、]|和|及|与)?\s*"
-    r"(?:变更范围|文件范围|行末空白|合并冲突标记)){0,4}[。！]?", re.I,
+    _POLITE + _CHECK + _ATTACHED + r"(?:代码变更|(?:Git\s+)?diff|补丁|patch)(?:\s*(?:文件|file\b))?"
+    rf"(?:{_CHECK_ITEM}(?:变更范围|文件范围|行末空白|(?:合并)?冲突标记"
+    r"|trailing whitespace|(?:merge )?conflict markers?)){0,4}" + _END, re.I,
 )
 _STEPS = re.compile(r"\s*(?:→|->)\s*")
 _LABEL = re.compile(r"""[\w ()（）/,.，·+&:'\-]{1,56}""", re.UNICODE)
+_QUOTES = {"「": "」", "“": "”", '"': '"'}
+_FOLLOW_ON_ACTION = (
+    r"导出|另存|保存|渲染|转成|转换|生成|输出|发(?:送|到|给|邮件)|上传|同步|安装|部署|执行|调用|使用|读取|加入|加上|修改"
+)
+_EXTRA_REQUEST = re.compile(
+    r"[，,]|(?:并(?:且)?|然后|接着|之后|后|再|还(?:要|需要)|同时)\s*(?:请\s*)?(?:帮我\s*)?"
+    rf"(?:{_FOLLOW_ON_ACTION})|[(（]\s*(?:{_FOLLOW_ON_ACTION})"
+    r"|\b(?:and(?:\s+then)?|then|also)\s+"
+    r"(?:export|render|save|publish|upload|send|push|install|run|deploy|include|convert|open)\b",
+    re.I,
+)
 _HUNK = re.compile(r"^@@ -\d{1,9}(?:,(\d{1,9}))? \+\d{1,9}(?:,(\d{1,9}))? @@(?: .*)?$")
 _CONFLICT = re.compile(r"^[ \t]*(?:<{7}|\|{7}|={7}|>{7})(?:\s|$)")
 
@@ -49,38 +71,74 @@ PATCH = Workflow("unified_diff", "代码补丁检查", "请添加一份 .diff �
 WORKFLOWS = {workflow.id: workflow for workflow in (MERMAID, TABLE, PATCH)}
 
 
-def _mermaid_steps(match: re.Match) -> list[str]:
-    steps = _STEPS.split((match["steps"] or "").strip().rstrip("。！"))
-    return steps if 2 <= len(steps) <= 20 and all(_LABEL.fullmatch(step) for step in steps) else []
+def _mermaid_steps(value: str) -> tuple[str, ...]:
+    segments = _STEPS.split(value.strip().rstrip("。！!？?").rstrip())
+    if not 2 <= len(segments) <= 20:
+        return ()
+    labels = []
+    for segment in segments:
+        quoted = len(segment) > 1 and _QUOTES.get(segment[0]) == segment[-1]
+        label = segment[1:-1].strip() if quoted else segment
+        # Commas and follow-on actions are ambiguous outside a quoted label.
+        if not _LABEL.fullmatch(label) or (not quoted and _EXTRA_REQUEST.search(label)):
+            return ()
+        labels.append(label)
+    return tuple(labels)
 
 
 def _task_text(task: str) -> str:
     return re.sub(r"[^\S\r\n]+", " ", task.strip())
 
 
+@dataclass(frozen=True)
+class _LocalTask:
+    workflow: Workflow
+    input_hint: str
+    steps: tuple[str, ...] = ()
+    input_kinds: frozenset[str] = frozenset()
+
+    def ready(self, input_kind: str | None) -> bool:
+        return bool(self.steps) or input_kind in self.input_kinds
+
+
+def _local_task(text: str) -> _LocalTask | None:
+    if clean(text) != text:
+        return None
+    flow = _FLOW.fullmatch(text)
+    if flow:
+        steps = _mermaid_steps(flow["steps"]) if flow["steps"] else ()
+        if steps or flow["steps"] is None:
+            return _LocalTask(MERMAID, MERMAID.input_hint, steps=steps)
+    table = _TABLE.fullmatch(text)
+    if table:
+        declared = table["format"].casefold()
+        if declared in {"csv", "tsv"}:
+            return _LocalTask(TABLE, f"请添加一份 UTF-8 或 GB18030 编码的 {declared.upper()}。",
+                              input_kinds=frozenset({f".{declared}"}))
+        return _LocalTask(TABLE, TABLE.input_hint, input_kinds=TABLE_INPUTS)
+    if _PATCH.fullmatch(text):
+        return _LocalTask(PATCH, PATCH.input_hint, input_kinds=PATCH_INPUTS)
+    return None
+
+
 def plan_task(task: str, *, available_workflows=(), input_kind: str | None = None) -> dict:
     """Plan from the current task and facts attested by the host, without I/O."""
-    text = _task_text(clean(task))
-    parsed = plan(text)
-    flow = _FLOW.fullmatch(text)
-    if flow and flow["steps"] and not _mermaid_steps(flow):
-        flow = None
-    workflow = MERMAID if flow else TABLE if _TABLE.fullmatch(text) else PATCH if _PATCH.fullmatch(text) else None
+    text = _task_text(task)
+    parsed = plan(clean(text))
+    local = _local_task(text)
     requirements = [{"id": item.id, "label": item.label} for item in parsed.requirements]
-    if workflow and workflow.id in available_workflows:
-        ready = (
-            bool(_mermaid_steps(flow)) if workflow == MERMAID
-            else input_kind in (TABLE_INPUTS if workflow == TABLE else PATCH_INPUTS)
-        )
+    if local and local.workflow.id in available_workflows:
+        ready = local.ready(input_kind)
         return {
             "route": "local_workflow" if ready else "needs_input",
-            "workflow": asdict(workflow),
-            "reason": f"可使用本机的{workflow.title}流程。" if ready else workflow.input_hint,
+            "workflow": asdict(local.workflow),
+            "reason": f"可使用本机的{local.workflow.title}流程。" if ready else local.input_hint,
             "requirements": requirements,
         }
+    needs_check = bool(requirements or local)
     return {
-        "route": "check_requirements" if requirements or workflow else "standard",
-        "reason": "先核对所需能力和实际运行条件，再决定是否查找公开 Skill。" if requirements or workflow else "",
+        "route": "check_requirements" if needs_check else "standard",
+        "reason": "先核对所需能力和实际运行条件，再决定是否查找公开 Skill。" if needs_check else "",
         "requirements": requirements,
     }
 
@@ -92,7 +150,7 @@ class WorkflowResult:
     artifact: tuple[str, bytes] | None = None
 
 
-def _flowchart(steps: list[str]) -> WorkflowResult:
+def _flowchart(steps: tuple[str, ...]) -> WorkflowResult:
     names = [f"S{index}" for index in range(1, len(steps) + 1)]
     nodes = [f'    {name}["{label}"]' for name, label in zip(names, steps)]
     links = [f"    {before} --> {after}" for before, after in zip(names, names[1:])]
@@ -214,11 +272,13 @@ def _patch(text: str) -> WorkflowResult:
 
 def run_workflow(workflow_id: str, task: str, *, input_kind: str | None = None, content: bytes = b"") -> WorkflowResult:
     """Execute only the local workflow described by the accepted task contract."""
-    decision = plan_task(task, available_workflows=(workflow_id,), input_kind=input_kind)
-    if decision["route"] != "local_workflow" or decision["workflow"]["id"] != workflow_id:
-        raise ValueError(decision["reason"] or "任务与本机工作流的输入条件不符。")
+    local = _local_task(_task_text(task))
+    if not local or local.workflow.id != workflow_id:
+        raise ValueError("任务与本机工作流的处理范围不符。")
+    if not local.ready(input_kind):
+        raise ValueError(local.input_hint)
     if workflow_id == MERMAID.id:
-        return _flowchart(_mermaid_steps(_FLOW.fullmatch(_task_text(task))))
+        return _flowchart(local.steps)
     text = _decode(content)
     if workflow_id == TABLE.id:
         return _table(text, "\t" if input_kind == ".tsv" else ",")

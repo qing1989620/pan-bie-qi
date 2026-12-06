@@ -45,6 +45,39 @@ def test_task_plan_cannot_return_credentials_as_requirements():
     assert response.json()["requirements"] == []
 
 
+@pytest.mark.parametrize("tail", [
+    "，然后导出 SVG",
+    "后请保存为 PNG",
+    "并输出 PDF",
+    "（渲染为图片）",
+    " and render as PDF",
+])
+def test_mermaid_cannot_consume_an_extra_deliverable_as_a_step(tail):
+    task = FLOW + tail
+    decision = plan_task(task, available_workflows=WORKFLOWS)
+    assert decision["route"] == "check_requirements"
+    assert "workflow" not in decision
+    with pytest.raises(ValueError, match="处理范围"):
+        run_workflow("mermaid_sequence", task)
+
+
+def test_quoted_mermaid_label_is_kept_as_diagram_content():
+    task = "生成 Mermaid 流程图：构建 → 「归档，然后导出 PDF」 → 通知"
+    diagram = run_workflow("mermaid_sequence", task)
+    assert diagram.checks == {"nodes": 3, "edges": 2}
+    assert 'S2["归档，然后导出 PDF"]' in diagram.artifact[1].decode()
+
+
+def test_named_table_format_requires_matching_input():
+    task = "查一下这份 TSV 有没有空值和重复行"
+    decision = plan_task(task, available_workflows=WORKFLOWS, input_kind=".csv")
+    assert decision["route"] == "needs_input"
+    assert "TSV" in decision["reason"]
+    with pytest.raises(ValueError, match="TSV"):
+        run_workflow("delimited_table", task, input_kind=".csv", content=b"a,b\n1,\n")
+    assert run_workflow("delimited_table", task, input_kind=".tsv", content=b"a\tb\n1\t\n").checks["blank_cells"] == 1
+
+
 def test_local_workflows_return_checked_artifacts_and_measurements():
     diagram = run_workflow("mermaid_sequence", FLOW)
     assert diagram.checks == {"nodes": 3, "edges": 2}
