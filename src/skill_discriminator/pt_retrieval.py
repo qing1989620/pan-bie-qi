@@ -200,8 +200,8 @@ FRONTEND_REVIEW = requirement(
     r"\b(?:review|audit|check)\b.{0,35}\b(?:ui|frontend|front-end|accessibility|UX|user interface)\b|(?:检查|审查).{0,12}(?:前端|可访问性)",
 )
 DIAGRAM_ACTION = (
-    r"\b(?:creat\w*|generat\w*|draw(?:s|ing|n)?(?![.]io\b)|writ(?:e[sn]?|ten|ing)"
-    r"|produc\w*|author\w*|build\w*|design(?:s|ed|ing)?)\b"
+    r"(?<![\w.-])(?:creat\w*|generat\w*|draw(?:s|ing|n)?|writ(?:e[sn]?|ten|ing)"
+    r"|produc\w*|author\w*|build\w*|design(?:s|ed|ing)?)(?![\w.-])"
 )
 FLOW = r"\b(?:flow[- ]?charts?|process flows?|decision flows?)\b|流程图"
 CUDF = requirement("cudf", "使用 cuDF 处理表格数据", "cudf pandas", r"\b(?:cudf|rapids)\b")
@@ -304,7 +304,7 @@ def _typed_requirements(text: str) -> tuple[list[Requirement], list[str]]:
         # language should not satisfy a contract to generate it.
         input_phrase = rf"\b(?:from|import\w*|read\w*)\s+(?:(?:an?|the|existing|source)\s+){{0,3}}{anchor}"
         output = (rf"{DIAGRAM_ACTION}(?!.{{0,85}}{input_phrase}).{{0,85}}{anchor}"
-                  rf"|{anchor}.{{0,30}}\b(?:source|code) (?:generation|output)\b"
+                  rf"|{anchor}\s+(?:(?:diagram|flowchart|source|code)\s+){{1,3}}(?:creation|generation|authoring|output)\b"
                   rf"|(?:生成|绘制|编写|构建|输出).{{0,20}}{anchor}")
         flowchart = re.search(FLOW, text, re.IGNORECASE) is not None
         kind, label = ("flowchart", "流程图") if flowchart else ("diagrams", "图")

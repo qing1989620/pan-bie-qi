@@ -16,6 +16,8 @@
 
 明确指定工具、操作和交付格式时，判别核查这些要求对应的来源行。例如，将 Mermaid 作为输入的转换器无法同时满足生成 Mermaid 的条件。推荐在同一数量预算下比较候选集合的能力并集。覆盖不增加时保留原排名。历史配对结果注明任务和运行环境，参与同等覆盖时的排序需要当前任务匹配证据。实际串联效果仍需使用当前输入验证。
 
+PT 1.9.3 为含附加交付条件的能力核对证据归属。判别先分开同一行中的不同陈述，再核对操作及交付能否在同一工作流中成立。通用规则继承所属章节的适用范围。正文明确给出操作时，以该段正文的归属为准。确定覆盖需要明确归属于当前工具、图表类型和工作流的操作及交付证据。确认后保留固定提交中的出处。
+
 ## Agent 接口
 
 PT 1.9 新增 `POST /api/discriminator/task-plan`。宿主提交任务和已确认可用的本机工作流 ID，可选 `input_kind` 表示附件类型。计划接口只返回路线和经过脱敏的能力要求。省略 `available_workflows` 时，返回需要核对的能力。外部工具与输入不明确时，宿主可沿现有 Agent 路线处理。
@@ -65,6 +67,34 @@ Xinxin 在用户点击查找后调用 Python 接口 `pt.recommend`，仅在宿�
 本地多语言 E5 为实验选项。安装 `python -m pip install ".[semantic]"` 后，将固定导出的 `tokenizer.json` 和 `onnx/model_quantized.onnx` 放在本机目录中，模型文件使用 `model_quantized.onnx` 文件名。环境变量 `PAN_BIE_QI_E5_DIR` 指向该目录。程序在加载时核对 SHA-256。对照结果支持默认沿用简洁文本检索和证据门控。[固定 ONNX 导出](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78)
 
 ## 复核
+
+### 复合证据对照
+
+- **Skill++** 区分相似 Skill 替代与候选挤占。其方法从正文提取能力差异和排除范围。PT 用固定版本正文和章节归属核实当前要求，无需改写来源或训练路由器。[Skill++ 方法与消融](https://arxiv.org/html/2611.00544v1#S3.SS2)
+- **What Makes an Agent Skill Effective?** 从同一 Skill 派生只变动一个章节的试验，附带重复执行和轨迹检查。PT 用同一操作及产物文字，仅改变章节结构做反事实对照，并用单独关闭章节约束的消融定位误判。[论文第 3 节](https://arxiv.org/html/2612.12725v1#S3)
+- **SkillBuffBench** 提出固定输入与验证器，按任务配对并估计不确定性。PT 冻结任务、原文字节、标签和基线，按任务模板或源仓库族重采样。该预印本当前公布的是协议与任务设计。[SkillBuffBench 第 2 节](https://arxiv.org/html/2611.22017v1#S2)
+- **Skill Adapter** 在实际输入确定后复查预取 Skill 的适用性。PT 对同一固定源的初筛与包内复核使用相同的证据归属条件，推荐卡保留对应的行号。[Skill Adapter 方法](https://arxiv.org/html/2611.17007v1#S3)
+
+先冻结 52 条构造用例与 15 个公开任务—文档配对，再比较 `2443dd2` 与新版。公开配对来自 11 份固定提交的 Skill 说明。人工核对哪种操作及产物有文本依据。对照核验同一批文件的 SHA-256，按固定标签评分，关闭模型。
+
+| 指标 | PT 1.9.2 | PT 1.9.3 | 1.9.3 移除章节约束 |
+| --- | ---: | ---: | ---: |
+| 构造用例误报能力覆盖 ↓ | 21 / 27 | **0 / 27** | 12 / 27 |
+| 构造用例保留有依据覆盖 ↑ | 25 / 25 | **25 / 25** | 25 / 25 |
+| 公开用例误报能力覆盖 ↓ | 2 / 5 | **0 / 5** | 0 / 5 |
+| 公开用例保留有依据覆盖 ↑ | 9 / 10 | **9 / 10** | 9 / 10 |
+
+公开样本中，两个互相引用的 Mermaid、PlantUML 指南各有一次错误覆盖，拆分陈述和核对实际动词已去除。公开样本正确率由 12/15 增至 14/15，按九个来源族做成对重采样，差值为 +13.33 个百分点，95% 区间为 [0, 31.58]。构造样本主要用于定位规则行为。公开样本规模有限，评价对象为文档支持性。两版都漏掉了一份仅在 YAML 示例里明确给出 PostgreSQL 服务的 Compose 说明。
+
+另用曾经采集的同一个公开目录快照回放 20 个任务。最终两版在 20/20 个任务的推荐顺序与覆盖要求一致。其中 Matplotlib 的真实指南涉及通用导出步骤，新版对通用规则保留父级归属后仍匹配。快照固定了候选与文本来源。[逐例数据、消融和目录回放](results/pt-scoped-evidence-1.9.3.json)
+
+在分别安装两个版本的 Python 环境中运行同一脚本。可用 `--fetch` 读取固定提交的公开来源。旧档中有一条原始 GitHub 文件现返回 404，脚本可用本地采集档案中的相同字节补齐，并重新核对哈希。后续运行可直接使用已校验的缓存。[对照脚本](../scripts/evaluate_pt_evidence_scope.py)
+
+```powershell
+python scripts/evaluate_pt_evidence_scope.py --variant 1.9.2 --fetch --capture tmp/pt-2026-reproduction/capture-v17.json --output pt-scope-base.json
+python scripts/evaluate_pt_evidence_scope.py --variant 1.9.3 --baseline pt-scope-base.json --output pt-scope-current.json
+python scripts/evaluate_pt_evidence_scope.py --variant 1.9.3-pooled --pool-branches --output pt-scope-ablation.json
+```
 
 ### 本机任务路由对照
 

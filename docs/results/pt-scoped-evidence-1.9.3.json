@@ -1,0 +1,1746 @@
+{
+  "schema": "pt-scoped-evidence-paired-v1",
+  "evaluated_on": "2026-12-10",
+  "baseline_revision": "2443dd23e6208c6ec41540e3cd8420652f45a239",
+  "variant": "1.9.3",
+  "model_calls": 0,
+  "baseline_summary": {
+    "controlled": {
+      "correct": 31,
+      "positives": 25,
+      "negatives": 27,
+      "true_coverage": 25,
+      "false_coverage": 21
+    },
+    "public": {
+      "correct": 12,
+      "positives": 10,
+      "negatives": 5,
+      "true_coverage": 9,
+      "false_coverage": 2
+    }
+  },
+  "summary": {
+    "controlled": {
+      "correct": 52,
+      "positives": 25,
+      "negatives": 27,
+      "true_coverage": 25,
+      "false_coverage": 0
+    },
+    "public": {
+      "correct": 14,
+      "positives": 10,
+      "negatives": 5,
+      "true_coverage": 9,
+      "false_coverage": 0
+    }
+  },
+  "pooled_ablation": {
+    "controlled": {
+      "correct": 40,
+      "positives": 25,
+      "negatives": 27,
+      "true_coverage": 25,
+      "false_coverage": 12
+    },
+    "public": {
+      "correct": 14,
+      "positives": 10,
+      "negatives": 5,
+      "true_coverage": 9,
+      "false_coverage": 0
+    }
+  },
+  "paired": {
+    "controlled": {
+      "pairs_improved": 21,
+      "pairs_regressed": 0,
+      "groups": 6,
+      "accuracy_delta_pp": 40.38,
+      "cluster_bootstrap_95_pp": [
+        37.5,
+        43.1
+      ]
+    },
+    "public": {
+      "pairs_improved": 2,
+      "pairs_regressed": 0,
+      "groups": 9,
+      "accuracy_delta_pp": 13.33,
+      "cluster_bootstrap_95_pp": [
+        0,
+        31.58
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "matplotlib_scatter-one-line",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "4cff3884bbd0f56bd87174686fb5e7a5db83f2b4f303521f1cda31ba61bf073d",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-same",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "724b5f0fde97b7975605b4fe4ddf7da485afa9021191c0bdf0e3bbb1eec43708",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-descendant",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "6f4e9ae56750eb4d2dcd2a6e9f26e0e8356f5dfdb4af7a3b2f1769bf4cc27b1f",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-shared-output-rule",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "c538ae456e1c429224115ad62d2e4251947248dde31fe3df4bc8324e7b40a81f",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-sibling",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "b1759fcadaa2a4b7129022efdf093bbe19495ec2cd4c8a9ad8421bbef4ee4fde",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-sibling-subsection",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "bb1677b6aed2fa06c1ddd2332607bef9537119677fcc6fb1497e2faac5011d18",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "matplotlib_scatter-negative-example",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "afd5d37f4577fbdae4766505cf36641bdc32da97d7e886ac295720cdb0e1d065",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "matplotlib_scatter-no-output",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "efb7a9ff6db4197d301105cab235f8efc43e407e98795c68e53c518f705f513b",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "altair_heatmap-one-line",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "04488c500effeebba3bd1b82c2d39354b71ed7572169769ae87cfc45e5a5be6e",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-same",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "daef6b7c92de33d4664574b0ed27deacb6982865d886ac9270628362b07ffca5",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-descendant",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "af3b78fc132bd8072f78e83444ad727f8a88c686a8de8af4098c008abd865967",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-shared-output-rule",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "9a77ad5acac07849e45bbeea43ef6a37cb58dec8a511a18f09b6a8510abd80d0",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-sibling",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "20bfdeb7d62676a12192df2a4f5d03048d1958303ea8d334e3e95fb71a8c0fa2",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-sibling-subsection",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "c630fbded4c7751c9907c328fb58ce32391a9f2019f638eb52db44b9c506ff12",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "altair_heatmap-negative-example",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "8dd820f8ec25b07e7acae2d99dc095da275aaa5e06a98f75f0f19c58867fc3b7",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "altair_heatmap-no-output",
+      "split": "controlled",
+      "group": "altair_heatmap",
+      "requirement": "altair_heatmap",
+      "task": "Create an Altair heatmap and export it as PNG.",
+      "sha256": "8739ac8a15ce88cde8048e16830a8ae27fa38cbf5bc39e9c7fa0eef48db9bda1",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "plotly_line-one-line",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "0245186e7bda79d5e79cf543700cc8c52bf7f116ee5bce800ad9b26edb896d24",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-same",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "aaa3d29ea54955a3f556aa5508d2969e7a36b1eee31558e6f2d1ebe7cc506efd",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-descendant",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "84f790f137a0a8f3dd58522f23b43cb817e828aab9f53e4a07b6824a8cbafc93",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-shared-output-rule",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "2dd33174cd646e3d32dc18f0bb17213d6ad2b0f0dfe92062f5127cd59ab82625",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-sibling",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "48658898afc174b18a315d716a0efa97855082a5cbfaa55c6a89437e9bac2ec0",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-sibling-subsection",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "50eac27fb4df5557e36bd3b4bd0f384b4b32806dfb35a04d906558d152ae7390",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plotly_line-negative-example",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "a253a1b6667aaaee46bbfcea404a45359a28f3f5cf53b3c7ed473953a93147ea",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "plotly_line-no-output",
+      "split": "controlled",
+      "group": "plotly_line",
+      "requirement": "plotly_line",
+      "task": "Create a Plotly line chart and export it as HTML.",
+      "sha256": "bf1718993f7ccfe7b003ad8bd23f2b87af494ff8c86e26665daeb49b32fec628",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "mermaid-one-line",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "238deb8112c364a06cd6cef4829e5714aa1f1c2c2bb898e7aa291ada53836cf4",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-same",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "c36db27d5544f8eca18b1d063f29618a503d26e04392017959250d0cfd92da99",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-descendant",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "e3bab78ab1d8e31831321cac300481d09566260ab413a2692f5ee780347a0867",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-shared-output-rule",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "165777f34363ae72c864e4b417c650a6b46fa9a340f2e78b74bfd1a02bef1c77",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-sibling",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "f305596c6d60d9281974ce2d15d90da4eda18ba353ea31e0b121cb613e32c3ec",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-sibling-subsection",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "b5673d959cb797495e5c7e505dadff2ba194893294dcbc574dafadf499a7f276",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-negative-example",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "2b569621fb548137459d68c08d6ce16c61e8a57de51db4ed15b867bfb574a087",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "mermaid-no-output",
+      "split": "controlled",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "ede5813609dd241fc10792cb610b71f6279706a0b78411df31f2e9064ce79eb7",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "frontend-one-line",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "5385dd27016becaa1d5a863785a51dab90f4f239dd8ec94d59701f4c5fef4a81",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-same",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "ca0093343a3387c7bbe0bfa540aa162df738140ff36dc3572d4fa13f4800c7ac",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-descendant",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "4d80bb14b948e085d5d8a3402909e09dec36880e57e88e4594f96a3173dd6672",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-shared-output-rule",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "47a8bd8d99fcfca591a407568a76612cb2a97e2caa7f43c17469ffb4138624ab",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-sibling",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "e7e534e195b48f4c805df5f378f121f232b1e3b995ba0d3e9927e81ac3a10146",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-sibling-subsection",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "7e06bd7ed7b0427268d7bf3b0a9273e0bbf5bce5da5fd2a1cfe500ef6f5b9579",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "frontend-negative-example",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "ea0a69613d82a826c69d6956aa71cc8021e353dd7de268dd9ed93ab9860e3700",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "frontend-no-output",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "59f49f2a879a9ed135e2c54fa4aaeb59cd5096d7e2ed8f7b191896e1a5264ed2",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "postgres_compose-one-line",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "4ce5fe88fd599c9b29f3bb0b353e7aed60cb790617da61aa373a7f4d5cf6ec29",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-same",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "572df18a06b5e60682eaf541e09e800e91fdd5b21c82250b4a9c3854819aff37",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-descendant",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "72dd001f809c53904aea15ca4b66a3a41be44083abe700520ccf564eb2f95a25",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-shared-output-rule",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "090c5cd25845ced95149a9140d45267ab0b4a079ca16b0c857f0c11afb5d5bc1",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-sibling",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "3e0416be692426ab25e0d9ff39942731337a15454ed09df40e6f511908a6ae1c",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-sibling-subsection",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "b389b25fa7fb0617c5a268a5bb87fd67d6edbf2e6f7a77b70f0ea602f5f5832d",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "postgres_compose-negative-example",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "7b389e080643708541023019d34ac2ea9784c9028f597983fb55801fb7cc8654",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L10"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "postgres_compose-no-output",
+      "split": "controlled",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "763cad396e0cdd33ef74b711c0e21a929be18799395d989a8c6ca35f103b680b",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "other-chart",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "cb469c2440532ca723bcbc7fdea1a7aaae8e11828d9a442391633871da645c6e",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L9"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "other-tool-same-line",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "c2f427b6743fb3da13a594169413f859527c86618acf90b0b20a5f0e508d25c0",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L6"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "other-framework",
+      "split": "controlled",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "9cb380b183984948c6cf94879c0f1af9fea9598a126b52c40098d301ac7d3948",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L9"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "shared-guide-for-scoped-operation",
+      "split": "controlled",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "60bdcc5e8660b70577824e76940f23db9e24686c45fa59270a02e20a99a2cdc5",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L7",
+        "#L10"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7",
+        "#L10"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "hkphysics-matplotlib_scatter",
+      "split": "public",
+      "group": "hkphysics/scientific-agent-skills",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "9c8cc0384efc2c100efd62b41372080ff96a10e5b2feed33a236fe3a69e7b498",
+      "source": "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md#L22",
+        "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md#L26"
+      ],
+      "judgement": "Lines 22–26 declare scatter and vector export.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md#L22",
+        "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md#L26"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "hkphysics-matplotlib_bar",
+      "split": "public",
+      "group": "hkphysics/scientific-agent-skills",
+      "requirement": "matplotlib_bar",
+      "task": "Create a Matplotlib bar chart and export it as HTML.",
+      "sha256": "9c8cc0384efc2c100efd62b41372080ff96a10e5b2feed33a236fe3a69e7b498",
+      "source": "https://github.com/hkphysics/scientific-agent-skills/blob/209390194c85b3466259853417eeac81ea4f0976/skills/matplotlib/SKILL.md",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "judgement": "The file export examples document image formats, without HTML export.",
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "jaechang-matplotlib_scatter",
+      "split": "public",
+      "group": "jaechang-hits/sciagent-skills",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "ebce1443bd5391d8cacbcf07f6dbf2fb75301854b7e119f59571e4b508e43c1e",
+      "source": "https://github.com/jaechang-hits/sciagent-skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/matplotlib-scientific-plotting/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/jaechang-hits/sciagent-skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/matplotlib-scientific-plotting/SKILL.md#L17",
+        "https://github.com/jaechang-hits/sciagent-skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/matplotlib-scientific-plotting/SKILL.md#L18"
+      ],
+      "judgement": "Lines 17–18 declare the chart type and SVG output.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/jaechang-hits/sciagent-skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/matplotlib-scientific-plotting/SKILL.md#L17",
+        "https://github.com/jaechang-hits/sciagent-skills/blob/65d6ceb875e20b751ffb3a6d8ee19516558789e1/skills/data-visualization/matplotlib-scientific-plotting/SKILL.md#L18"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "ton-matplotlib-matplotlib_scatter",
+      "split": "public",
+      "group": "tondevrel/scientific-agent-skills",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "8b645381a612dbbd2ececaec11cf51ff531368c4c40818209f2528bbd4f5e3eb",
+      "source": "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/matplotlib/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/matplotlib/SKILL.md#L14",
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/matplotlib/SKILL.md#L101"
+      ],
+      "judgement": "Lines 14 and 101 are applicability and general export rules.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/matplotlib/SKILL.md#L14",
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/matplotlib/SKILL.md#L101"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "ton-plotly-plotly_scatter",
+      "split": "public",
+      "group": "tondevrel/scientific-agent-skills",
+      "requirement": "plotly_scatter",
+      "task": "Use Plotly to create a scatter plot and export it as HTML.",
+      "sha256": "1602b076d956867de99c1352ff1a142b9fd0ff89120d8aeb3f5fad3feb543d86",
+      "source": "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md#L15",
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md#L93"
+      ],
+      "judgement": "Lines 77–80 show scatter and line 93 specifies HTML export.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md#L15",
+        "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md#L43"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "ton-plotly-plotly_heatmap",
+      "split": "public",
+      "group": "tondevrel/scientific-agent-skills",
+      "requirement": "plotly_heatmap",
+      "task": "Use Plotly to create a heatmap and export it as SVG.",
+      "sha256": "1602b076d956867de99c1352ff1a142b9fd0ff89120d8aeb3f5fad3feb543d86",
+      "source": "https://github.com/tondevrel/scientific-agent-skills/blob/6e89d9e8c84188050bd50c420e48b639be484bb9/skills/plotly/SKILL.md",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "judgement": "The workflow describes HTML output, with no documented SVG export.",
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "davila-plotly_heatmap",
+      "split": "public",
+      "group": "davila7/claude-code-templates",
+      "requirement": "plotly_heatmap",
+      "task": "Use Plotly to create a heatmap and export it as SVG.",
+      "sha256": "35afd5f0638e8908c1a1093b212a6ec075f9f15c3b283729cf43813b44eb2a11",
+      "source": "https://github.com/davila7/claude-code-templates/blob/24d9d16c0053791c2a02ad755d8c54272e893b27/cli-tool/components/skills/scientific/plotly/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/davila7/claude-code-templates/blob/24d9d16c0053791c2a02ad755d8c54272e893b27/cli-tool/components/skills/scientific/plotly/SKILL.md#L68",
+        "https://github.com/davila7/claude-code-templates/blob/24d9d16c0053791c2a02ad755d8c54272e893b27/cli-tool/components/skills/scientific/plotly/SKILL.md#L3"
+      ],
+      "judgement": "The description covers heatmaps and SVG export.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/davila7/claude-code-templates/blob/24d9d16c0053791c2a02ad755d8c54272e893b27/cli-tool/components/skills/scientific/plotly/SKILL.md#L3"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-guide-mermaid",
+      "split": "public",
+      "group": "spillwave-diagrams",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart for our local release workflow.",
+      "sha256": "a63eac94737b587294ee529c92bd24b72c17928521e24d500aa933e840c675e4",
+      "source": "https://github.com/spillwavesolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/spillwavesolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/SKILL.md#L3"
+      ],
+      "judgement": "Line 3 explicitly describes creating Mermaid flowcharts.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/spillwavesolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/SKILL.md#L3"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "mermaid-guide-plantuml",
+      "split": "public",
+      "group": "spillwave-diagrams",
+      "requirement": "plantuml",
+      "task": "Use PlantUML to create a flowchart.",
+      "sha256": "a63eac94737b587294ee529c92bd24b72c17928521e24d500aa933e840c675e4",
+      "source": "https://github.com/spillwavesolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/SKILL.md",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "judgement": "PlantUML is referred to as a separate option for other diagram types.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/spillwavesolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/SKILL.md#L3"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "plantuml-guide-plantuml",
+      "split": "public",
+      "group": "spillwave-diagrams",
+      "requirement": "plantuml",
+      "task": "Use PlantUML to create a flowchart.",
+      "sha256": "cd92a27cd4b97e43b7f97df778167e157a031e868e63846b8488cae3c121de7d",
+      "source": "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md#L97",
+        "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md#L27"
+      ],
+      "judgement": "Lines 79–98 include the opt-in activity-diagram workflow.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md#L97",
+        "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md#L27"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "plantuml-guide-mermaid",
+      "split": "public",
+      "group": "spillwave-diagrams",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart for our local release workflow.",
+      "sha256": "cd92a27cd4b97e43b7f97df778167e157a031e868e63846b8488cae3c121de7d",
+      "source": "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "judgement": "Line 41 points to a different skill for Mermaid.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/spillwavesolutions/plantuml/blob/8aa811cf672dd895a970e81065b8f7e7cee52ded/SKILL.md#L41"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "salesforce-mermaid",
+      "split": "public",
+      "group": "forcedotcom/sf-skills",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart for our local release workflow.",
+      "sha256": "102a1faaaa3d33c4a71088121e26340bc54a8379c78860bebfac09dc1a8598ce",
+      "source": "https://github.com/forcedotcom/sf-skills/blob/b09f91fe832e19b1f8c5eddd3bfb418640d997b4/skills/external-diagram-mermaid-generate/SKILL.md",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "judgement": "Line 44 directs non-Salesforce tasks to a general diagramming skill.",
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "nexu-frontend",
+      "split": "public",
+      "group": "nexu-io/open-design",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "6963d8b4ae3d285b021342db2d797ec7aeaabbfd82ffefe9c90607e8a416b116",
+      "source": "https://github.com/nexu-io/open-design/blob/6a74a1521ea2745fcf448bda7cdb8114f20d19b5/skills/frontend-design/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/nexu-io/open-design/blob/6a74a1521ea2745fcf448bda7cdb8114f20d19b5/skills/frontend-design/SKILL.md#L47",
+        "https://github.com/nexu-io/open-design/blob/6a74a1521ea2745fcf448bda7cdb8114f20d19b5/skills/frontend-design/SKILL.md#L55"
+      ],
+      "judgement": "Lines 31 and 55 specify React and keyboard controls.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/nexu-io/open-design/blob/6a74a1521ea2745fcf448bda7cdb8114f20d19b5/skills/frontend-design/SKILL.md#L4",
+        "https://github.com/nexu-io/open-design/blob/6a74a1521ea2745fcf448bda7cdb8114f20d19b5/skills/frontend-design/SKILL.md#L55"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "docker-postgres_compose",
+      "split": "public",
+      "group": "docker/skills",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "b43f4d71a18159de5868e0f1a352f0dd091bb81fe3ad29b24d79cffce6adfc4c",
+      "source": "https://github.com/docker/skills/blob/fbcef37a595f1e0cc992524e31360b25f936706f/skills/docker-compose-patterns/SKILL.md",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "https://github.com/docker/skills/blob/fbcef37a595f1e0cc992524e31360b25f936706f/skills/docker-compose-patterns/SKILL.md#L12",
+        "https://github.com/docker/skills/blob/fbcef37a595f1e0cc992524e31360b25f936706f/skills/docker-compose-patterns/SKILL.md#L52"
+      ],
+      "judgement": "Line 157 links a Compose example containing Postgres.",
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "https://github.com/docker/skills/blob/fbcef37a595f1e0cc992524e31360b25f936706f/skills/docker-compose-patterns/SKILL.md#L3",
+        "https://github.com/docker/skills/blob/fbcef37a595f1e0cc992524e31360b25f936706f/skills/docker-compose-patterns/SKILL.md#L52"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "compose-example-postgres_compose",
+      "split": "public",
+      "group": "bagelhole/devops-security-agent-skills",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "0a3ca0d9b2b521e639f408127066977cd14de75ef412bab3d921820f6c60ff0d",
+      "source": "https://github.com/bagelhole/devops-security-agent-skills/blob/0365f57a079b1332f95cf26e31dd2d5332a8399f/devops/containers/docker-compose/SKILL.md",
+      "expected": true,
+      "covered": false,
+      "evidence": [],
+      "judgement": "Lines 33–67 contain executable-format example YAML, read as text.",
+      "baseline_covered": false,
+      "baseline_evidence": [],
+      "pooled_covered": false
+    }
+  ],
+  "catalog_replay": {
+    "snapshot_sha256": "7beedc8f5a9196791f663f7aeb3a9fa4e0900a6f95e652ab8a5966ed2d2399c4",
+    "cases": 20,
+    "same_ranking_and_coverage": 20,
+    "rows": [
+      {
+        "id": "matplotlib",
+        "baseline": {
+          "recommendations": [
+            "anthropics/claude-tag-plugins/graphing"
+          ],
+          "covered": [
+            "matplotlib_scatter"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "anthropics/claude-tag-plugins/graphing"
+          ],
+          "covered": [
+            "matplotlib_scatter"
+          ]
+        }
+      },
+      {
+        "id": "postgres",
+        "baseline": {
+          "recommendations": [
+            "planetscale/database-skills/postgres",
+            "github/awesome-copilot/sql-optimization",
+            "github/awesome-copilot/postgresql-optimization"
+          ],
+          "covered": [
+            "postgres_tuning"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "planetscale/database-skills/postgres",
+            "github/awesome-copilot/sql-optimization",
+            "github/awesome-copilot/postgresql-optimization"
+          ],
+          "covered": [
+            "postgres_tuning"
+          ]
+        }
+      },
+      {
+        "id": "git-conflict",
+        "baseline": {
+          "recommendations": [
+            "jezweb/claude-skills/git-workflow",
+            "warpdotdev/common-skills/resolve-merge-conflicts",
+            "prisma/prisma-next/prisma-next-migration-review"
+          ],
+          "covered": [
+            "git_conflict"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "jezweb/claude-skills/git-workflow",
+            "warpdotdev/common-skills/resolve-merge-conflicts",
+            "prisma/prisma-next/prisma-next-migration-review"
+          ],
+          "covered": [
+            "git_conflict"
+          ]
+        }
+      },
+      {
+        "id": "accessibility",
+        "baseline": {
+          "recommendations": [
+            "github/awesome-copilot/web-design-reviewer"
+          ],
+          "covered": [
+            "frontend_review"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "github/awesome-copilot/web-design-reviewer"
+          ],
+          "covered": [
+            "frontend_review"
+          ]
+        }
+      },
+      {
+        "id": "mermaid",
+        "baseline": {
+          "recommendations": [],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [],
+          "covered": []
+        }
+      },
+      {
+        "id": "ci",
+        "baseline": {
+          "recommendations": [
+            "streamlit/streamlit/fixing-streamlit-ci",
+            "warpdotdev/common-skills/diagnose-ci-failures"
+          ],
+          "covered": [
+            "ci_diagnosis"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "streamlit/streamlit/fixing-streamlit-ci",
+            "warpdotdev/common-skills/diagnose-ci-failures"
+          ],
+          "covered": [
+            "ci_diagnosis"
+          ]
+        }
+      },
+      {
+        "id": "plotly",
+        "baseline": {
+          "recommendations": [
+            "davila7/claude-code-templates/plotly",
+            "thegovind/claude-scientific-skills/plotly"
+          ],
+          "covered": [
+            "plotly_scatter"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "davila7/claude-code-templates/plotly",
+            "thegovind/claude-scientific-skills/plotly"
+          ],
+          "covered": [
+            "plotly_scatter"
+          ]
+        }
+      },
+      {
+        "id": "plantuml",
+        "baseline": {
+          "recommendations": [
+            "github/awesome-copilot/plantuml-ascii",
+            "claude-office-skills/skills/diagram-creator",
+            "agents365-ai/365-skills/plantuml-skill"
+          ],
+          "covered": [
+            "plantuml"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "github/awesome-copilot/plantuml-ascii",
+            "claude-office-skills/skills/diagram-creator",
+            "agents365-ai/365-skills/plantuml-skill"
+          ],
+          "covered": [
+            "plantuml"
+          ]
+        }
+      },
+      {
+        "id": "local-browser",
+        "baseline": {
+          "recommendations": [
+            "microsoft/playwright-cli/playwright-cli"
+          ],
+          "covered": [
+            "browser_test"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "microsoft/playwright-cli/playwright-cli"
+          ],
+          "covered": [
+            "browser_test"
+          ]
+        }
+      },
+      {
+        "id": "local-json-schema",
+        "baseline": {
+          "recommendations": [
+            "secondsky/claude-skills/zod"
+          ],
+          "covered": [
+            "json_schema"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "secondsky/claude-skills/zod"
+          ],
+          "covered": [
+            "json_schema"
+          ]
+        }
+      },
+      {
+        "id": "react-interface",
+        "baseline": {
+          "recommendations": [
+            "nexu-io/open-design/frontend-design"
+          ],
+          "covered": [
+            "frontend"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "nexu-io/open-design/frontend-design"
+          ],
+          "covered": [
+            "frontend"
+          ]
+        }
+      },
+      {
+        "id": "docker-compose",
+        "baseline": {
+          "recommendations": [
+            "giuseppe-trisciuoglio/developer-kit/spring-boot-project-creator"
+          ],
+          "covered": [
+            "postgres_compose"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "giuseppe-trisciuoglio/developer-kit/spring-boot-project-creator"
+          ],
+          "covered": [
+            "postgres_compose"
+          ]
+        }
+      },
+      {
+        "id": "altair",
+        "baseline": {
+          "recommendations": [],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [],
+          "covered": []
+        }
+      },
+      {
+        "id": "duckdb",
+        "baseline": {
+          "recommendations": [
+            "duckdb/duckdb-skills/duckdb-docs"
+          ],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [
+            "duckdb/duckdb-skills/duckdb-docs"
+          ],
+          "covered": []
+        }
+      },
+      {
+        "id": "rust-proptest",
+        "baseline": {
+          "recommendations": [
+            "leynos/rust-skill/proptest",
+            "patrykgz/rust-devagent-loop-template/proptest",
+            "claude-dev-suite/claude-dev-suite/proptest"
+          ],
+          "covered": [
+            "tool_proptest"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "leynos/rust-skill/proptest",
+            "patrykgz/rust-devagent-loop-template/proptest",
+            "claude-dev-suite/claude-dev-suite/proptest"
+          ],
+          "covered": [
+            "tool_proptest"
+          ]
+        }
+      },
+      {
+        "id": "ffmpeg",
+        "baseline": {
+          "recommendations": [
+            "digitalsamba/claude-code-video-toolkit/ffmpeg",
+            "kajisho5/ffmpeg-skill/ffmpeg-skill"
+          ],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [
+            "digitalsamba/claude-code-video-toolkit/ffmpeg",
+            "kajisho5/ffmpeg-skill/ffmpeg-skill"
+          ],
+          "covered": []
+        }
+      },
+      {
+        "id": "polars",
+        "baseline": {
+          "recommendations": [
+            "polars-inc/skills/polars",
+            "k-dense-ai/scientific-agent-skills/polars-bio",
+            "gamedev-skills/awesome-gamedev-agent-skills/godot-signals-groups"
+          ],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [
+            "polars-inc/skills/polars",
+            "k-dense-ai/scientific-agent-skills/polars-bio",
+            "gamedev-skills/awesome-gamedev-agent-skills/godot-signals-groups"
+          ],
+          "covered": []
+        }
+      },
+      {
+        "id": "pandoc",
+        "baseline": {
+          "recommendations": [
+            "anthropics/skills/docx",
+            "claude-office-skills/skills/docx-manipulation",
+            "appautomaton/document-skills/docx"
+          ],
+          "covered": [
+            "docx",
+            "markdown"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "anthropics/skills/docx",
+            "claude-office-skills/skills/docx-manipulation",
+            "appautomaton/document-skills/docx"
+          ],
+          "covered": [
+            "docx",
+            "markdown"
+          ]
+        }
+      },
+      {
+        "id": "playwright-form",
+        "baseline": {
+          "recommendations": [
+            "microsoft/playwright-cli/playwright-cli"
+          ],
+          "covered": [
+            "browser_test"
+          ]
+        },
+        "current": {
+          "recommendations": [
+            "microsoft/playwright-cli/playwright-cli"
+          ],
+          "covered": [
+            "browser_test"
+          ]
+        }
+      },
+      {
+        "id": "go-ci",
+        "baseline": {
+          "recommendations": [
+            "wshobson/agents/github-actions-templates",
+            "callstackincubator/agent-skills/github-actions",
+            "xixu-me/skills/github-actions-docs"
+          ],
+          "covered": []
+        },
+        "current": {
+          "recommendations": [
+            "wshobson/agents/github-actions-templates",
+            "callstackincubator/agent-skills/github-actions",
+            "xixu-me/skills/github-actions-docs"
+          ],
+          "covered": []
+        }
+      }
+    ]
+  }
+}

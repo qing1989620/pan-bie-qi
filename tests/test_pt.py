@@ -265,6 +265,50 @@ def test_named_plot_tool_and_output_require_own_evidence(monkeypatch):
     assert result["pipeline"]["assessment"]["counts"]["insufficient_task_evidence"] == 3
 
 
+def test_plot_evidence_stays_in_one_workflow_and_keeps_shared_export_rules(monkeypatch):
+    install_collection(
+        monkeypatch,
+        split=snapshot(
+            "split", "Visualize data using Matplotlib.",
+            "# Charts\n## Scatter\nCreate a scatter plot and save as PNG.\n"
+            "## Bar chart\n### Output formats\nSave the bar chart as SVG.",
+        ),
+        different_tool=snapshot(
+            "different-tool", "Compare Matplotlib and Plotly examples.",
+            "Create scatter plots with Matplotlib. Export bar charts as SVG with Plotly.",
+        ),
+        shared=snapshot(
+            "shared", "Visualize data using Matplotlib.",
+            "# Charts\n## The primitives\nSave figures as SVG.\n"
+            "## Scatter\nCreate a scatter plot with Matplotlib.",
+        ),
+    )
+    result = pt.recommend("Create a Matplotlib scatter plot and export it as SVG.", {},
+                          limit=3, search_online=False, use_model=False)
+    [choice] = result["recommendations"]
+    assert choice["name"] == "shared"
+    match, = choice["matches"]
+    assert "scatter plot" in match["evidence"]["quote"]
+    assert "Save figures as SVG" in match["output_evidence"]["quote"]
+    assert result["pipeline"]["assessment"]["counts"]["insufficient_task_evidence"] == 2
+
+
+def test_alternative_skill_reference_does_not_prove_diagram_authoring(monkeypatch):
+    install_collection(
+        monkeypatch,
+        alternative=snapshot(
+            "alternative", "Create diagrams with PlantUML.",
+            "Use design-doc-mermaid for Mermaid flowcharts. This skill focuses on PlantUML wireframes.",
+        ),
+        native=snapshot(
+            "native", "Generate Mermaid flowcharts for generic processes.",
+            "# Workflow\nCreate Mermaid source code for the diagram.",
+        ),
+    )
+    result = pt.recommend("Create a Mermaid flowchart.", {}, limit=2, search_online=False, use_model=False)
+    assert [item["name"] for item in result["recommendations"]] == ["native"]
+
+
 def test_platform_specialization_limits_diagram_match(monkeypatch):
     install_collection(monkeypatch,
                        azure=snapshot("azure-diagrams", "Create Mermaid flowcharts for Azure resources."),

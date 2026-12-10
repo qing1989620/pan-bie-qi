@@ -14,8 +14,9 @@ from . import pt_model, pt_semantic, source_import
 from .inspection import citation, clean, description_lines, frontmatter
 from .profile import HEADER, HEADING, prose_lines
 from .pt_discovery import DEEPSEEK_WEB, Candidate, discover
+from .pt_evidence import EXCLUSION, paired_evidence, scoped_claims
 from .pt_license import license_evidence
-from .pt_retrieval import PLOT_TOOLS, Document, Retrieval, Task, document, plan, terms
+from .pt_retrieval import Document, Retrieval, Task, document, plan, terms
 from .service import assess_imported
 
 NETWORK_NEEDED = re.compile(
@@ -23,9 +24,6 @@ NETWORK_NEEDED = re.compile(
     r"|(?:必须|需要).{0,12}(?:联网|访问外网|网络连接)", re.IGNORECASE,
 )
 OFFLINE_REQUEST = re.compile(r"\boffline\b|\b(?:without|no) (?:internet|network)\b|离线|不联网|不能联网|禁止联网", re.IGNORECASE)
-EXCLUSION = re.compile(
-    r"not support(?:ed)?|cannot|doesn't support|not for|do not use for|no ocr|不支持|无法|不适用|不能", re.IGNORECASE,
-)
 DOMAIN = {
     "pdf_table": re.compile(r"\bpdfs?\b", re.IGNORECASE),
     "pdf_text": re.compile(r"\bpdfs?\b", re.IGNORECASE),
@@ -40,10 +38,6 @@ ANTI_DETECTION = re.compile(r"\banti[- ]detect(?:ion)?\b|反检测|隐匿指纹|
 HARDWARE = re.compile(r"\b(?:requires?|needs?)\b.{0,50}\b(?:nvidia gpu|compatible driver)\b", re.IGNORECASE)
 DIAGRAM_PLATFORMS = tuple(re.compile(rf"\b{item}\b", re.IGNORECASE) for item in ("azure", "aws", "gcp"))
 SDK_SCOPE = re.compile(r"\b(?:for|within)\s+(?:the\s+)?([A-Za-z][A-Za-z0-9.+-]{1,30})\s+SDK\b", re.IGNORECASE)
-NAMED_OUTPUT_TOOL = re.compile(
-    r"\b(?:" + "|".join(map(re.escape, (*PLOT_TOOLS, "D3", "Bokeh", "ggplot2", "Mermaid", "PlantUML"))) + r")\b",
-    re.IGNORECASE,
-)
 OVERVIEW_TIME_BUDGET = 25
 TIME_BUDGET = 38
 AUDIT_WORKERS = 5
@@ -78,7 +72,9 @@ def _publish_evidence(files, number, source):
 def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[list[dict], set[str]]:
     raw = files["SKILL.md"]
     header = HEADER.match(raw)
-    rows = description_lines(raw) + prose_lines(raw, len(header[0].splitlines()) if header else 0)
+    header_lines = len(header[0].splitlines()) if header else 0
+    rows = description_lines(raw) + prose_lines(raw, header_lines)
+    claims = scoped_claims(rows, header_lines) if any(item.output for item in task.requirements) else []
     synopsis = f"{doc.name} {doc.description}"
     sdk_names = {name.casefold() for name in SDK_SCOPE.findall(doc.description)}
     scoped_sdk = {name for name in sdk_names if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", doc.name, re.IGNORECASE)}
@@ -100,23 +96,30 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
             continue
         if item.id in {"cudf", "cudf_groupby"} and not domain.search(synopsis):
             continue
-        support = output = None
-        for number, line in rows:
-            in_context = not domain or domain.search(synopsis + " " + line)
-            if in_context and item.explicit_exclusion and item.explicit_exclusion.search(line):
-                excluded_facets.add(item.id)
-            if HEADING.match(line) or EXCLUSION.search(line):
+        if item.explicit_exclusion and any(
+            item.explicit_exclusion.search(line) and (not domain or domain.search(synopsis + " " + line))
+            for _, line in rows
+        ):
+            excluded_facets.add(item.id)
+            continue
+        if item.output:
+            pair = paired_evidence(item, claims, synopsis)
+            if pair is None:
                 continue
-            output_tool_matches = not item.context or not NAMED_OUTPUT_TOOL.search(line) or item.context.search(line)
-            if in_context and output_tool_matches and item.output and output is None and item.output.search(line):
-                output = number
-            if support is None and in_context and (not item.output or output_tool_matches) and item.evidence.search(line):
-                support = number
-        if support is not None and item.id not in excluded_facets and (not item.output or output is not None):
-            witness = {"id": item.id, "label": item.label, "evidence": _publish_evidence(files, support, source)}
-            if output is not None and output != support:
-                witness["output_evidence"] = _publish_evidence(files, output, source)
-            matched.append(witness)
+            support, output = pair
+        else:
+            support = next((
+                number for number, line in rows
+                if (not domain or domain.search(synopsis + " " + line))
+                and not HEADING.match(line) and not EXCLUSION.search(line) and item.evidence.search(line)
+            ), None)
+            output = None
+            if support is None:
+                continue
+        witness = {"id": item.id, "label": item.label, "evidence": _publish_evidence(files, support, source)}
+        if output is not None and output != support:
+            witness["output_evidence"] = _publish_evidence(files, output, source)
+        matched.append(witness)
     if not task.requirements:
         query_terms = set(terms(task.ranking_text))
         if len(query_terms) >= 2:
