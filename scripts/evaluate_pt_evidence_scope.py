@@ -193,6 +193,34 @@ EDGE_CASES = [
      "# Chart work\n## Usage\nDraw scatter plots.\n## Critical Rules\n### DO\nSave figures as SVG.\n"),
 ]
 
+# Additional diagnostic cases supplied by the independent Spec reviewer after the first comparison.
+REVIEW_CASES = [
+    ("single-complete", "matplotlib_scatter", "Plotting guide.",
+     "## Tutorial\nMake a scatter plot with Matplotlib and save it as SVG.", True),
+    ("common-export", "matplotlib_scatter", "Matplotlib toolkit.",
+     "## Steps\nPlot the scatter points with Matplotlib.\n## Output formats\n"
+     "Use the shared writer to save figures as SVG.", True),
+    ("vue-neighbor", "frontend", "React and Vue toolkit.",
+     "## React\nBuild a React frontend.\n## Vue\nEnable keyboard navigation for Vue only.", False),
+    ("other-tool-comma", "matplotlib_scatter", "Mixed library cookbook.",
+     "Create a Matplotlib scatter plot in PNG, while Plotly exports dashboards as SVG.", False),
+    ("independent-bold-workflows", "matplotlib_scatter", "Matplotlib chart cookbook.",
+     "## Procedures\n**Scatter plotting**\nCreate a scatter plot and save it as PNG.\n\n"
+     "**Exporting report logos**\nSave the generated logo as SVG.", False),
+    ("abbreviation-export", "matplotlib_scatter", "Matplotlib guide.",
+     "## Steps\nCreate a scatter plot with Matplotlib.\n"
+     "Export the scatter plot in a vector format, e.g. SVG.", True),
+    ("synopsis-contradicted", "matplotlib_scatter", "Create scatter plots with Matplotlib and export as SVG.",
+     "## Scatter plots\nCreate scatter plots with Matplotlib. Export PNG only. SVG is not supported for this workflow.", False),
+    ("mermaid-native", "mermaid", "Guide to Mermaid.",
+     "## Creating diagrams\nMermaid flowcharts are supported. Author Mermaid syntax to depict each step.", True),
+    ("non-author-mermaid", "mermaid", "Diagram guide.",
+     "## Workflow\nCreate PlantUML flowcharts, never generate Mermaid source.", False),
+    ("other-setup-setext", "postgres_compose", "Local Docker Compose setup notes.",
+     "Redis stack\n-----------\nUse Docker Compose for the Redis service.\n\n"
+     "Kubernetes stack\n----------------\nUse the PostgreSQL service.", False),
+]
+
 
 def read_case(ident, split, group, requirement, task, expected, raw, url, judgement=None):
     parsed = plan(task)
@@ -219,6 +247,10 @@ def evaluate(cache: Path, fetch: bool, captures: list[Path]):
         repo = SOURCES[source][0]
         family = "spillwave-diagrams" if source in {"mermaid-guide", "plantuml-guide"} else repo
         cases.append(read_case(f"{source}-{requirement}", "public", family, requirement, task, expected, raw, url, judgement))
+    for ident, requirement, description, body, expected in REVIEW_CASES:
+        task = CONTRACTS[requirement][0]
+        raw = f"---\nname: probe\ndescription: {description!r}\n---\n\n{body}\n"
+        cases.append(read_case(ident, "review", requirement, requirement, task, expected, raw, ""))
     counters = defaultdict(Counter)
     for case in cases:
         correct = case["expected"] == case["covered"]

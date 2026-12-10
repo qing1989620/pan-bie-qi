@@ -18,6 +18,13 @@
       "negatives": 5,
       "true_coverage": 9,
       "false_coverage": 2
+    },
+    "review": {
+      "correct": 4,
+      "positives": 4,
+      "negatives": 6,
+      "true_coverage": 4,
+      "false_coverage": 6
     }
   },
   "summary": {
@@ -34,6 +41,13 @@
       "negatives": 5,
       "true_coverage": 9,
       "false_coverage": 0
+    },
+    "review": {
+      "correct": 9,
+      "positives": 4,
+      "negatives": 6,
+      "true_coverage": 4,
+      "false_coverage": 1
     }
   },
   "pooled_ablation": {
@@ -50,6 +64,13 @@
       "negatives": 5,
       "true_coverage": 9,
       "false_coverage": 0
+    },
+    "review": {
+      "correct": 9,
+      "positives": 4,
+      "negatives": 6,
+      "true_coverage": 4,
+      "false_coverage": 1
     }
   },
   "paired": {
@@ -71,6 +92,16 @@
       "cluster_bootstrap_95_pp": [
         0,
         31.58
+      ]
+    },
+    "review": {
+      "pairs_improved": 5,
+      "pairs_regressed": 0,
+      "groups": 4,
+      "accuracy_delta_pp": 50.0,
+      "cluster_bootstrap_95_pp": [
+        36.84,
+        100
       ]
     }
   },
@@ -1349,6 +1380,193 @@
       "judgement": "Lines 33–67 contain executable-format example YAML, read as text.",
       "baseline_covered": false,
       "baseline_evidence": [],
+      "pooled_covered": false
+    },
+    {
+      "id": "single-complete",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "b5c235edddbdc791c3708a88c54aae635ca32f1e8d1be40ad0d6561ab227404e",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L7"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "common-export",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "bbbd2f97f0868618e66de03affaba04a1e3b7dc50c2c720e09b40e2650686029",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L7",
+        "#L9"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7",
+        "#L9"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "vue-neighbor",
+      "split": "review",
+      "group": "frontend",
+      "requirement": "frontend",
+      "task": "Build a React frontend with keyboard navigation.",
+      "sha256": "6f5e6d29862ebfca5ae6c59e467d57039d7e29648c97c3e70aa3bdabcacd8094",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7",
+        "#L9"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "other-tool-comma",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "1974347c8aa639d618c48755a8355bedfb79a1fca92faf74e8b0de543956310a",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L6"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "independent-bold-workflows",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "6a3c5d32a689f9a6b8377a32d40cd152203ae0817778401262013b84abcaba31",
+      "source": "",
+      "expected": false,
+      "covered": true,
+      "evidence": [
+        "#L7",
+        "#L11"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7",
+        "#L11"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "abbreviation-export",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "4ea633fc35c383019bb7752057bf34cbdedfb7c79b39a55db5baf6998f1a2875",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L8"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7",
+        "#L8"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "synopsis-contradicted",
+      "split": "review",
+      "group": "matplotlib_scatter",
+      "requirement": "matplotlib_scatter",
+      "task": "Create a Matplotlib scatter plot and export it as SVG.",
+      "sha256": "d2862d79b53b723d32c702c2461db5d7406141eef48d850497dce2699181961b",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "mermaid-native",
+      "split": "review",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "f18530105853971226e2a136309e1dd77c3e734a653972cee971ef917b0ba32e",
+      "source": "",
+      "expected": true,
+      "covered": true,
+      "evidence": [
+        "#L7"
+      ],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7"
+      ],
+      "pooled_covered": true
+    },
+    {
+      "id": "non-author-mermaid",
+      "split": "review",
+      "group": "mermaid",
+      "requirement": "mermaid",
+      "task": "Create a Mermaid flowchart.",
+      "sha256": "9c1bc3db9586ea46a4a30149284d53c33d2f5ff421b75f72ab34443405df1408",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L7"
+      ],
+      "pooled_covered": false
+    },
+    {
+      "id": "other-setup-setext",
+      "split": "review",
+      "group": "postgres_compose",
+      "requirement": "postgres_compose",
+      "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+      "sha256": "3340cebdddbfb6b119887ab7cdc691157644dc1c3a69265ee34185550f67ece2",
+      "source": "",
+      "expected": false,
+      "covered": false,
+      "evidence": [],
+      "baseline_covered": true,
+      "baseline_evidence": [
+        "#L3",
+        "#L12"
+      ],
       "pooled_covered": false
     }
   ],

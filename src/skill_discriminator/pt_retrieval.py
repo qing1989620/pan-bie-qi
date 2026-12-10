@@ -124,14 +124,15 @@ class Requirement:
     explicit_exclusion: re.Pattern | None
     context: re.Pattern | None = None
     output: re.Pattern | None = None
+    artifact_format: str = ""
 
 
 def requirement(key: str, label: str, query: str, pattern: str, exclusion: str = "", *,
-                context: str = "", output: str = "") -> Requirement:
+                context: str = "", output: str = "", artifact_format: str = "") -> Requirement:
     return Requirement(key, label, query, re.compile(pattern, re.IGNORECASE),
                        re.compile(exclusion, re.IGNORECASE) if exclusion else None,
                        re.compile(context, re.IGNORECASE) if context else None,
-                       re.compile(output, re.IGNORECASE) if output else None)
+                       re.compile(output, re.IGNORECASE) if output else None, artifact_format)
 
 
 PDF = requirement("pdf", "PDF 处理", "pdf", r"\bpdfs?\b")
@@ -324,7 +325,8 @@ def _typed_requirements(text: str) -> tuple[list[Requirement], list[str]]:
         for pattern, query, label in PLOT_TYPES:
             if re.search(pattern, text, re.IGNORECASE):
                 found.append(requirement(f"{tool.casefold()}_{query.split()[0]}", f"用 {tool} 生成{label}{suffix}",
-                                         f"{tool.casefold()} {query}", pattern, context=anchor, output=export))
+                                         f"{tool.casefold()} {query}", pattern, context=anchor, output=export,
+                                         artifact_format=artifact))
                 broader.append(f"{tool.casefold()} plotting")
     normalized = text.casefold()
     if re.search(r"\bgit\b", normalized) and re.search(r"conflicts?|冲突", normalized):

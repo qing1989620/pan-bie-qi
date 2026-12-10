@@ -277,6 +277,10 @@ def test_plot_evidence_stays_in_one_workflow_and_keeps_shared_export_rules(monke
             "different-tool", "Compare Matplotlib and Plotly examples.",
             "Create scatter plots with Matplotlib. Export bar charts as SVG with Plotly.",
         ),
+        mixed_clause=snapshot(
+            "mixed-clause", "Compare Matplotlib and Plotly examples.",
+            "Create scatter plots with Matplotlib and export the Plotly bar chart to SVG.",
+        ),
         shared=snapshot(
             "shared", "Visualize data using Matplotlib.",
             "# Charts\n## The primitives\nSave figures as SVG.\n"
@@ -290,7 +294,27 @@ def test_plot_evidence_stays_in_one_workflow_and_keeps_shared_export_rules(monke
     match, = choice["matches"]
     assert "scatter plot" in match["evidence"]["quote"]
     assert "Save figures as SVG" in match["output_evidence"]["quote"]
-    assert result["pipeline"]["assessment"]["counts"]["insufficient_task_evidence"] == 2
+    assert result["pipeline"]["assessment"]["counts"]["insufficient_task_evidence"] == 3
+
+
+def test_body_restrictions_override_metadata_without_blocking_unrelated_workflows(monkeypatch):
+    description = "Create a Matplotlib scatter plot and export it as SVG."
+    install_collection(
+        monkeypatch,
+        mismatch=snapshot(
+            "mismatch", description,
+            "## Scatter plots\nCreate a Matplotlib scatter plot. Save as PNG only. SVG is not supported.",
+        ),
+        valid=snapshot(
+            "valid", description,
+            "## Scatter plots\nCreate a Matplotlib scatter plot.\nSave in a vector format, e.g. SVG.\n"
+            "## Bar charts\nCreate Matplotlib bar charts. Save as PNG only.",
+        ),
+    )
+    result = pt.recommend(description, {}, limit=2, search_online=False, use_model=False)
+    assert [item["name"] for item in result["recommendations"]] == ["valid"]
+    [match] = result["recommendations"][0]["matches"]
+    assert "e.g. SVG" in match["output_evidence"]["quote"]
 
 
 def test_alternative_skill_reference_does_not_prove_diagram_authoring(monkeypatch):
