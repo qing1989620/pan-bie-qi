@@ -4,7 +4,7 @@
 
 ## 任务到推荐
 
-[论文与 Xinxin 接入案例](pt-framework-paper.pdf) · [可编辑框架图原件](figures/pt-framework-v1.7.0.pptx) · [框架图矢量 PDF](figures/pt-framework-v1.7.0.pdf)
+[中文双栏论文与 Xinxin 接入案例](pt-framework-paper.pdf) · [PT 1.9.3 可编辑机制图](figures/pt-framework-v1.9.3.pptx) · [机制图矢量 PDF](figures/pt-framework-v1.9.3.pdf)
 
 | 模块 | 输入 | 返回 |
 | --- | --- | --- |
