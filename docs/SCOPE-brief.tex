@@ -1,0 +1,44 @@
+\documentclass[UTF8,fontset=fandol,11pt]{ctexart}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{20546B}
+\definecolor{sea}{HTML}{145B50}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={SCOPE 技术说明与 Agent 试用记录}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\pagestyle{plain}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\paper}[2]{\href{#1}{\textbf{#2}}}
+\begin{document}
+{\color{ink}\LARGE\bfseries SCOPE 如何从相关技能中选出互补技能}\par
+{\small Skill Coverage Optimization and Provenance Evaluation \hfill 技术说明与 Agent 试用记录}
+\par\smallskip
+用户想知道哪几个技能合起来能完成任务。SCOPE 先找相关文档，再判断每个工作流能支持哪些要求，最后把有限名额留给能补足缺口的技能。图中分数和矩阵用于说明计算过程。
+\par\includegraphics[width=\linewidth]{scope-framework.pdf}
+\hd{检索\quad 如何获得值得核查的候选}
+\paper{https://proceedings.colm.cc/paper_files/paper/2026/file/425ee25d6c22ef98b67328273b8f95d5-Paper-Conference.pdf}{SkillFlow} 的分级检索启发了先召回、再深入核查的设计。SCOPE 保留主查询中的工具与操作，用短查询补充检索，先取至多 4 项参考候选，再从各路轮流取回结果，去重后最多核查 10 项。这样能限制包读取量。尚未独立测出这一步带来的速度增益。
+\hd{判别\quad 两段证据是否属于同一条工作流}
+\paper{https://arxiv.org/abs/2610.11650}{SkillContrast} 用差异片段区分相近技能。我们进一步判断操作与交付证据能否同时成立。判别器固定提交与路径，允许继承上级通用规范，阻止在并列工作流之间拼接声明。新增规则仅在同一章节出现同类、不同编号的粗体流程标题时划分分支，避免把普通步骤拆开。
+\par
+\paper{https://aclanthology.org/2026.findings-emnlp.1554/}{OpenSkillEval} 提醒我们关注模型和宿主差异。SCOPE 将文档质量、包内一致性与有记录的任务实测分开。前四维各查四项，75 分表示其中三项有据可查。缺测保留未知，已确认的运行冲突不能靠高分抵消。
+\hd{推荐\quad 下一项技能实际增加了什么}
+\paper{https://doi.org/10.1109/TSC.2026.3704136}{STAR} 按剩余需求逐步推荐服务。我们借鉴这一决策思路，使用确定性集合运算。若已覆盖集合为 $C$，技能 $s$ 有据支持的需求为 $M(s)$，新增量为 $|M(s)\setminus C|$。图中选中第一项后，第二项能补足第三个需求，第三项只能重复已有能力。若还有可补项，再枚举同样大小的组合，仅在覆盖增加时替换。这里没有训练 STAR 的强化学习模型。
+\newpage
+{\color{ink}\LARGE\bfseries 哪些改进有实验支持}\par
+实验按证据判定、组合覆盖和产品流程分别计量。论文链接可点击。历史代码保留 PT 版本号。
+\hd{证据核查纠正了哪两次推荐}
+固定 \paper{https://aclanthology.org/2026.emnlp-main.2614/}{Graph-of-Skills} 官方个性化 PageRank 组件的排序，在 8 个候选池上加入原版判别器，首选或弃权正确数从 \textbf{6/8 提高到 8/8}。一次排除了无据的首选，另一次在全负池中弃权。收益来自改变准入决策。样本仅含 11 份文档、15 组配对，且 3 个池只有一个候选。该对照没有复现整套端到端系统。
+\hd{编号分支识别只在哪些材料中有效}
+六类任务的 72 份受控材料中，误覆盖由 \textbf{36 次降到 0 次}，保留全部 36 个正例。原因是粗体编号被识别为并列流程后，不同分支的声明无法配对。公开配对仍为 14/15，无编号并列流程仍有 12 次误覆盖。上述两次改选或弃权不能归因于编号扩展。
+\hd{组合复核能否抵消贪心选择的局限}
+若三个技能分别覆盖 $\{a,b\}$、$\{a,c\}$ 和 $\{b,d\}$，只选两个时，先选第一项最多覆盖三个要求，后两项合选可覆盖四个。固定每池 10 项候选，在 5,400 个模拟池中，\textbf{296 个池（5.48\%）}覆盖增加，其余持平。名额为 3 时平均覆盖从 8.094 增至 8.167 项。5.48\% 是受益池占比，不能解释为任务成功率提升幅度。
+\hd{与强检索基线还有多大差距}
+\paper{https://github.com/Tencent/R3-Skill/tree/57d9285969cc293832c71ecbe42a75ac416bef93/data}{R3-Skill} 提供冻结评测集。在 5,696 条查询上，官方 v3 本地复现 Hit@1 为 72.09\%，词法字段融合仅为 17.71\%。2,050 份文本没有触发新增编号规则。提高初始召回仍是独立问题。下一步应固定同一批任务，交叉比较两种检索器打开和关闭证据核查后的效果。
+\hd{Agent 实测与使用边界}
+参考 \paper{https://doi.org/10.1109/ACCESS.2026.3707991}{RaaS} 的服务化思路，Agent 在用户点击「寻找 Skill」后调用独立接口。输入「用 Mermaid 画一张流程图：提交 → 测试 → 发布」，本次联网检索找到 10 项，完成 8 项核查，返回 4 个来自不同仓库的同名技能。按来源区分后选取首项，点击「加入本轮」并发送。只读运行返回 3 个节点与 2 条顺序连线。单次试用证明引用可以随任务提交，未隔离模型自身能力。
+\par
+检索可不接模型。本次使用 DeepSeek 联网适配器。接入其他 LLM API 时须适配联网工具和来源字段。公开仓库读取也受限额影响。推荐不会自动安装或授予技能执行权限。
+\par{\small\color{ink}\href{https://github.com/qing1989620/pan-bie-qi/blob/main/docs/SCOPE-paper.pdf}{完整论文}\quad
+\href{https://github.com/qing1989620/pan-bie-qi/blob/main/docs/results/pt-structure-replay.json}{证据配对记录}\quad
+\href{https://github.com/qing1989620/pan-bie-qi/blob/main/docs/results/pt-2026-controls.json}{覆盖模拟}\quad
+\href{https://github.com/qing1989620/pan-bie-qi/blob/main/docs/results/pt-r3-retrieval.json}{R3 对照}\quad
+\href{https://github.com/qing1989620/pan-bie-qi/tree/efb28d1b0d3d7a34f0b3b358d350f3820714c204}{本次接入源码}}
+\end{document}

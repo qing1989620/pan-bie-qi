@@ -62,7 +62,7 @@ R3-Skill 以标注的技能集合检验检索结果是否完整\cite{r3}，Skill
 
 SCOPE（Skill Coverage Optimization and Provenance Evaluation）以原文证据界定技能的适用范围，再优化推荐组合的需求覆盖。本文保留 PT 版本号，便于追溯历史实现与实验记录。
 
-用户提供任务和可选环境条件，宿主设置推荐名额。系统从公开来源获取 Skill 包。DeepSeek API 可协助联网检索。输出包括候选列表、固定版本证据、使用条件和未覆盖的需求。
+用户提供任务和可选环境条件，宿主设置推荐名额。系统从公开来源获取 Skill 包。LLM API 可辅助生成检索词。具备联网工具的模型还可提供候选来源。输出包括候选列表、固定版本证据、使用条件和未覆盖的需求。
 
 \begin{figure*}[!t]
 \centering
@@ -75,7 +75,7 @@ SCOPE（Skill Coverage Optimization and Provenance Evaluation）以原文证据�
 
 把任务表示为描述 $q$、所需能力集合 $U$ 与环境 $E$。中英文规则识别工具、输入、操作、交付物和运行约束。主查询保留工具和操作，并行短查询补充召回。
 
-SCOPE 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite{vercel,deepseekweb}。在 Agent 中，SCOPE 最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，SCOPE 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
+SCOPE 从 skills.sh 与参考目录召回候选，可通过 LLM API 补充联网结果\cite{vercel,deepseekweb}。本次 Agent 实验采用 DeepSeek 适配器。每次查找最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，SCOPE 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
 
 SkillFlow 的分级检索设计启发了候选获取与后续核查的分离\cite{skillflow}。SCOPE 先取至多四个参考候选，再按轮询顺序合并各个查询的结果。候选通过核查后，系统分别对全文和标题简介计算 BM25，取 $k_1=1.2$、$b=0.75$。设 $F,H$ 为两项分数各自除以该查询下最高分的结果，$W$ 为匹配查询词的逆文档频率之和占全部库内查询词权重的比例。缺少匹配时对应项取零。辅助词法分为
 \begin{equation}
