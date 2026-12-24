@@ -8,7 +8,7 @@ PT 1.9 支持任务计划、三个本机校验流程和按缺项补查。已知�
 
 集成方可通过 `deepseek_api_key` 启用 DeepSeek 模型的 `deepseek_web_search` 工具扩展 GitHub 候选。公开目录检索并行运行，初筛通过的候选立即进入包核验。[DeepSeek 模型联网工具](https://api-docs.deepseek.com/guides/web_tools/)
 
-Xinxin Agent 已接入 PT。用户可在对话框查找公开 Skill、查看固定版本的证据与使用条件，并选取本轮引用。[中文双栏论文](docs/pt-framework-paper.pdf) · [产品接入说明](https://github.com/qing1989620/xinxin-local/blob/5c870edfb649409f876b04ce364c8f8ab1f17009/docs/pt-chat-recommendations.md) · [点云案例实测记录](docs/results/pt-xinxin-live-2026-11-28.json)
+Xinxin Agent 已接入 PT。用户可在对话框查找公开 Skill、查看固定版本的证据与使用条件，并选取本轮引用。[中文双栏论文](docs/pt-framework-study.pdf) · [产品接入说明](https://github.com/qing1989620/xinxin-local/blob/5c870edfb649409f876b04ce364c8f8ab1f17009/docs/pt-chat-recommendations.md) · [点云案例实测记录](docs/results/pt-xinxin-live-2026-11-28.json)
 
 ## 启动网页
 
@@ -60,7 +60,7 @@ python3 -m venv .venv
 - [未见 Skill 的留出实验与强基线对照](docs/unseen-skill-evaluation.md)
 - [真实任务的改前改后验收](docs/field-evaluation.md)
 - [中文双栏论文](docs/skill-discriminator-paper.pdf)
-- [PT 搜索、判别和推荐论文](docs/pt-framework-paper.pdf)
+- [PT 搜索、判别和推荐论文](docs/pt-framework-study.pdf)
 - [PT 1.7.0 论文复现与框架对照](docs/pt-2026-iteration.md)
 - [第三方材料说明](docs/third-party.md)
 

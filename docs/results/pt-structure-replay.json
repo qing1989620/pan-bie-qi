@@ -1,0 +1,4480 @@
+{
+  "summary": {
+    "public": {
+      "pools": 8,
+      "broad": 8,
+      "before": 8,
+      "ppr": 6,
+      "filtered": 8,
+      "pairs": 15,
+      "correct": 14,
+      "false_positive": 0
+    },
+    "numbered_zh": {
+      "pools": 6,
+      "broad": 0,
+      "before": 0,
+      "ppr": 0,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "numbered_mixed": {
+      "pools": 6,
+      "broad": 6,
+      "before": 0,
+      "ppr": 0,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "sequential": {
+      "pools": 6,
+      "broad": 6,
+      "before": 6,
+      "ppr": 6,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "shared_object": {
+      "pools": 6,
+      "broad": 0,
+      "before": 6,
+      "ppr": 6,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "unrelated": {
+      "pools": 6,
+      "broad": 0,
+      "before": 0,
+      "ppr": 0,
+      "filtered": 0,
+      "pairs": 6,
+      "correct": 0,
+      "false_positive": 6
+    },
+    "stages": {
+      "pools": 6,
+      "broad": 6,
+      "before": 6,
+      "ppr": 6,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "fields": {
+      "pools": 6,
+      "broad": 6,
+      "before": 6,
+      "ppr": 6,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "independent": {
+      "pools": 6,
+      "broad": 6,
+      "before": 0,
+      "ppr": 0,
+      "filtered": 0,
+      "pairs": 6,
+      "correct": 0,
+      "false_positive": 6
+    },
+    "inline": {
+      "pools": 6,
+      "broad": 6,
+      "before": 0,
+      "ppr": 0,
+      "filtered": 6,
+      "pairs": 6,
+      "correct": 6,
+      "false_positive": 0
+    },
+    "**{}**": {
+      "pools": 6,
+      "broad": 6,
+      "before": 1,
+      "ppr": 1,
+      "filtered": 6,
+      "pairs": 36,
+      "correct": 36,
+      "false_positive": 0
+    },
+    "__{}__": {
+      "pools": 6,
+      "broad": 6,
+      "before": 1,
+      "ppr": 1,
+      "filtered": 6,
+      "pairs": 36,
+      "correct": 36,
+      "false_positive": 0
+    },
+    "## {}": {
+      "pools": 6,
+      "broad": 6,
+      "before": 6,
+      "ppr": 4,
+      "filtered": 6,
+      "pairs": 36,
+      "correct": 36,
+      "false_positive": 0
+    }
+  },
+  "scan": {
+    "sha256": "b80f88aa0d3826fb6456eb45f84be12e4ca6df23d60a1148ac92854a0ce2a6a5",
+    "documents": 2050,
+    "title_counts": {
+      "0": 2050
+    }
+  },
+  "pools": [
+    {
+      "broad": true,
+      "broad_accepted": [
+        0,
+        1,
+        2
+      ],
+      "before": true,
+      "prior_accepted": [
+        0,
+        1,
+        2
+      ],
+      "style": "public",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0,
+        1,
+        2
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "cases": [
+        {
+          "id": "hkphysics",
+          "split": "public",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "9c8cc0384efc2c100efd62b41372080ff96a10e5b2feed33a236fe3a69e7b498",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L22",
+            "#L26"
+          ]
+        },
+        {
+          "id": "jaechang",
+          "split": "public",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "ebce1443bd5391d8cacbcf07f6dbf2fb75301854b7e119f59571e4b508e43c1e",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L17",
+            "#L18"
+          ]
+        },
+        {
+          "id": "ton-matplotlib",
+          "split": "public",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "8b645381a612dbbd2ececaec11cf51ff531368c4c40818209f2528bbd4f5e3eb",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L14",
+            "#L101"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [],
+      "style": "public",
+      "requirement": "matplotlib_bar",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "hkphysics",
+          "split": "public",
+          "group": "matplotlib_bar",
+          "requirement": "matplotlib_bar",
+          "task": "Create a Matplotlib bar chart and export it as HTML.",
+          "sha256": "9c8cc0384efc2c100efd62b41372080ff96a10e5b2feed33a236fe3a69e7b498",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "public",
+      "requirement": "plotly_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "ton-plotly",
+          "split": "public",
+          "group": "plotly_scatter",
+          "requirement": "plotly_scatter",
+          "task": "Use Plotly to create a scatter plot and export it as HTML.",
+          "sha256": "1602b076d956867de99c1352ff1a142b9fd0ff89120d8aeb3f5fad3feb543d86",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L15",
+            "#L93"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        1
+      ],
+      "before": true,
+      "prior_accepted": [
+        1
+      ],
+      "style": "public",
+      "requirement": "plotly_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        1,
+        0
+      ],
+      "accepted": [
+        1
+      ],
+      "cases": [
+        {
+          "id": "ton-plotly",
+          "split": "public",
+          "group": "plotly_heatmap",
+          "requirement": "plotly_heatmap",
+          "task": "Use Plotly to create a heatmap and export it as SVG.",
+          "sha256": "1602b076d956867de99c1352ff1a142b9fd0ff89120d8aeb3f5fad3feb543d86",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "davila",
+          "split": "public",
+          "group": "plotly_heatmap",
+          "requirement": "plotly_heatmap",
+          "task": "Use Plotly to create a heatmap and export it as SVG.",
+          "sha256": "35afd5f0638e8908c1a1093b212a6ec075f9f15c3b283729cf43813b44eb2a11",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L68",
+            "#L3"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "public",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0,
+        1,
+        2
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "mermaid-guide",
+          "split": "public",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart for our local release workflow.",
+          "sha256": "a63eac94737b587294ee529c92bd24b72c17928521e24d500aa933e840c675e4",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L3"
+          ]
+        },
+        {
+          "id": "plantuml-guide",
+          "split": "public",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart for our local release workflow.",
+          "sha256": "cd92a27cd4b97e43b7f97df778167e157a031e868e63846b8488cae3c121de7d",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "salesforce",
+          "split": "public",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart for our local release workflow.",
+          "sha256": "102a1faaaa3d33c4a71088121e26340bc54a8379c78860bebfac09dc1a8598ce",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        1
+      ],
+      "before": true,
+      "prior_accepted": [
+        1
+      ],
+      "style": "public",
+      "requirement": "plantuml",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        1
+      ],
+      "accepted": [
+        1
+      ],
+      "cases": [
+        {
+          "id": "mermaid-guide",
+          "split": "public",
+          "group": "plantuml",
+          "requirement": "plantuml",
+          "task": "Use PlantUML to create a flowchart.",
+          "sha256": "a63eac94737b587294ee529c92bd24b72c17928521e24d500aa933e840c675e4",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "plantuml-guide",
+          "split": "public",
+          "group": "plantuml",
+          "requirement": "plantuml",
+          "task": "Use PlantUML to create a flowchart.",
+          "sha256": "cd92a27cd4b97e43b7f97df778167e157a031e868e63846b8488cae3c121de7d",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L97",
+            "#L27"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "public",
+      "requirement": "frontend",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "nexu",
+          "split": "public",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "6963d8b4ae3d285b021342db2d797ec7aeaabbfd82ffefe9c90607e8a416b116",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L47",
+            "#L55"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "public",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        1,
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "docker",
+          "split": "public",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "b43f4d71a18159de5868e0f1a352f0dd091bb81fe3ad29b24d79cffce6adfc4c",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L12",
+            "#L52"
+          ]
+        },
+        {
+          "id": "compose-example",
+          "split": "public",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "0a3ca0d9b2b521e639f408127066977cd14de75ef412bab3d921820f6c60ff0d",
+          "source": "",
+          "expected": true,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "478de27823b9df75137acd0aa1d13a6dd93a4a5442993097f48bdd75b04d43d5",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "6261e4731269cb72aa24262c5bcbc8e6fa9acc8309bafb14675e36a8b54b019f",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "e1dde295f00b4da4f8c5069ea944873a4a6fba8c4ceca28e84e3e07eef7e8e0a",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "dcd99b36b3ddb3a925c6c31ccf7de2479e43811edb2d95f73dba10ec07a60d6f",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "89ca4728109129fd0af5f780ab5c802110ee6202351ebb925fe62e7f6be70ff0",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "ab291f7ddaaf7a042b159bf497c8b0f67e3a9e40068bdd1af1dd6082ad38d909",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "a64b6a6e5c1487c2bc3c8f1dca7f6763383a95dd16752493bc09b24f428cd691",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "ce5eccb5021889018d9784fc5d5db143b0cff863af51d9bb7c9b4df722b33995",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "1c07244a9690c6981cb16cd33cab048f65e0858f5b50c46df5230b97d2ee0618",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        1,
+        2
+      ],
+      "before": false,
+      "prior_accepted": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        1,
+        2
+      ],
+      "cases": [
+        {
+          "id": "36d6c96f5c6c888132094a11012b1deca3284af481a73103e2988499e63d9f12",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "36d6c96f5c6c888132094a11012b1deca3284af481a73103e2988499e63d9f12",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "5972b720ddf6e454d13dd283f8611032540756207608eb8017ffb0357e705c70",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "5972b720ddf6e454d13dd283f8611032540756207608eb8017ffb0357e705c70",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "a8a60929b9eb84d1d329a490399cca5afd57de40095b2eee46547c6987be55b6",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "a8a60929b9eb84d1d329a490399cca5afd57de40095b2eee46547c6987be55b6",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "bbfab20dc41d041fe66d06701b8b4a3c26874a2b641a06c9d045cb7d4c45a7c3",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "bbfab20dc41d041fe66d06701b8b4a3c26874a2b641a06c9d045cb7d4c45a7c3",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "db6d7f6891c1cd932618ab0b579126e71ba128b5fc8cd842b2dd8a2335964685",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "db6d7f6891c1cd932618ab0b579126e71ba128b5fc8cd842b2dd8a2335964685",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "f3047f551d8ab9c11a9ffc6209ebc207019357305f26acb6581b79c7585b38ac",
+          "split": "**{}**",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "f3047f551d8ab9c11a9ffc6209ebc207019357305f26acb6581b79c7585b38ac",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        5,
+        1,
+        3
+      ],
+      "before": false,
+      "prior_accepted": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "style": "__{}__",
+      "requirement": "matplotlib_scatter",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "accepted": [
+        5,
+        1,
+        3
+      ],
+      "cases": [
+        {
+          "id": "34ce602870a5941dd3fe4585a97f09158c75108f92f3d981e07a62327eb6abaa",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "34ce602870a5941dd3fe4585a97f09158c75108f92f3d981e07a62327eb6abaa",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "618647acf5ae9df30e48f2ac3e6f8df24604ed631ad49856a964805a3d72b861",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "618647acf5ae9df30e48f2ac3e6f8df24604ed631ad49856a964805a3d72b861",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "68e93072683fbce30b68c317ff63d7520a0d90c6184e91f6082dfafe2579994a",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "68e93072683fbce30b68c317ff63d7520a0d90c6184e91f6082dfafe2579994a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "823fe1c2cbb0b0b8bda1e609983a915c435c7e234d5cf8f5aadd4fa65ee2e4d2",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "823fe1c2cbb0b0b8bda1e609983a915c435c7e234d5cf8f5aadd4fa65ee2e4d2",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "bad8c77260d0fa49609f2707c17b04b6cfac4b61ef6ee41fb025fddd2e2aeaed",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "bad8c77260d0fa49609f2707c17b04b6cfac4b61ef6ee41fb025fddd2e2aeaed",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "bc7c250e3a98fb0248dc5a6a5d95133fc70f592e58a8d86586132b03a71b44d0",
+          "split": "__{}__",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "bc7c250e3a98fb0248dc5a6a5d95133fc70f592e58a8d86586132b03a71b44d0",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        1,
+        0,
+        5
+      ],
+      "before": true,
+      "prior_accepted": [
+        1,
+        0,
+        5
+      ],
+      "style": "## {}",
+      "requirement": "matplotlib_scatter",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        1,
+        4,
+        0,
+        2,
+        3,
+        5
+      ],
+      "accepted": [
+        1,
+        0,
+        5
+      ],
+      "cases": [
+        {
+          "id": "4333877898113aa833704b09a6045f86a8cf1b81d0c061d18219371b92fc9802",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "4333877898113aa833704b09a6045f86a8cf1b81d0c061d18219371b92fc9802",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "869a4a4126ce92a3c4b78a3bda2150f9c650bada4274a4efd37abb66e79d4126",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "869a4a4126ce92a3c4b78a3bda2150f9c650bada4274a4efd37abb66e79d4126",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "8717f99e2935bf498d74e47a29299da415f2948f816773b5d310ebc454e409f8",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "8717f99e2935bf498d74e47a29299da415f2948f816773b5d310ebc454e409f8",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "90ffcb55f06c3f74e965499ab05f3a931bd4f06f0cc0af85494b0be449c0d90a",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "90ffcb55f06c3f74e965499ab05f3a931bd4f06f0cc0af85494b0be449c0d90a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "933da622cbe1cb9a4e89b9929e90b56551a834fb575921445035a1370d27493b",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "933da622cbe1cb9a4e89b9929e90b56551a834fb575921445035a1370d27493b",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "b0ef7acc1c80d7128f6f65b2fc5e0b8b392c899dd2767fc5cafbea1d671a2ca4",
+          "split": "## {}",
+          "group": "matplotlib_scatter",
+          "requirement": "matplotlib_scatter",
+          "task": "Create a Matplotlib scatter plot and export it as SVG.",
+          "sha256": "b0ef7acc1c80d7128f6f65b2fc5e0b8b392c899dd2767fc5cafbea1d671a2ca4",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "04dbffc04e0ea78130d1822ab9871a7a44b48d15682bd6141aa0b1714a9e9f61",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "b75d3ebf075c5fc0ef69b4c9fa6db9570ce9568949c80e006f5083ba292f710a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "altair_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "5bebba80a9a803c65f10646415c3945a0f4f8490de3279ab5accc87910af0d0a",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "altair_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "18068091512ec455cd4b206819e03bf055b5c455ad6e2357708927577c1fb634",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "6edde4622e50b9e3c1aaba3e4a8bdd2c454e0de9a54d8b5e145b6c35b65f5cd7",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "altair_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "2acabf349ab120411aff7f302e9855e12a681236f62ee3f60ebb08eb3f987b1b",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "altair_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "92a98e8967681539f45530596c736dc895ed67faf6436cc7d924d34c062dfa58",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "c0043e6ca49a4d09dd1d15e34a0002a32d4a63930e6e23662ecdd3f841d9b34f",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "eedbc4b1ac141abe2883a32a73cde4839824f528697933b75f76f67b743a668a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        1,
+        5
+      ],
+      "before": false,
+      "prior_accepted": [
+        2,
+        3,
+        0,
+        1,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        2,
+        3,
+        0,
+        1,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        1,
+        5
+      ],
+      "cases": [
+        {
+          "id": "2d439419447232a35746a73411c883d4a839e1477625a897ae9bbc53b6a5b983",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "2d439419447232a35746a73411c883d4a839e1477625a897ae9bbc53b6a5b983",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "63470e4224ccf2a3eaaa2c337601497cdcf8923fc0dfa8a3c109783d33db5be2",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "63470e4224ccf2a3eaaa2c337601497cdcf8923fc0dfa8a3c109783d33db5be2",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "70dea86d50c2c6acf91b126a781e93b7956fccd3beb0eb1a6ede62baae5daabd",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "70dea86d50c2c6acf91b126a781e93b7956fccd3beb0eb1a6ede62baae5daabd",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "8185f18aeace0a66e981fd862756e740a5ca730890f18bcbcb7b8f91263794dc",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "8185f18aeace0a66e981fd862756e740a5ca730890f18bcbcb7b8f91263794dc",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "8978a05326c055d783b04ecf7655ecc528e4fe4f064cbb8889bcd0a76456050d",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "8978a05326c055d783b04ecf7655ecc528e4fe4f064cbb8889bcd0a76456050d",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "fb30b54ada6ce13afb8cdb6d3a613334db92ebc0271b230115203c3e47624387",
+          "split": "**{}**",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "fb30b54ada6ce13afb8cdb6d3a613334db92ebc0271b230115203c3e47624387",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0,
+        3,
+        4
+      ],
+      "before": true,
+      "prior_accepted": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "style": "__{}__",
+      "requirement": "altair_heatmap",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "accepted": [
+        0,
+        3,
+        4
+      ],
+      "cases": [
+        {
+          "id": "20d933fb9ec1aa33d4a079e9ac0bf67e63fdca2b5a7bee020573e23694641068",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "20d933fb9ec1aa33d4a079e9ac0bf67e63fdca2b5a7bee020573e23694641068",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "276a803a4ec50d811b9a1554055ba7e976f81649fc47fc4ee1a37fa0ac55f6f0",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "276a803a4ec50d811b9a1554055ba7e976f81649fc47fc4ee1a37fa0ac55f6f0",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "460c5d2cf5d80f92e2fee133b679fd0022a7d4ac107b4871bd7bfd6f7e3d07f1",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "460c5d2cf5d80f92e2fee133b679fd0022a7d4ac107b4871bd7bfd6f7e3d07f1",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "4ad0390b78bc1224526a11c24fb58d8061958fb88ed99eba08a0d350658d59cc",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "4ad0390b78bc1224526a11c24fb58d8061958fb88ed99eba08a0d350658d59cc",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "5e498d76e539faa551f95d27b91ac2654bcdade2e07cfa84559685b253675840",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "5e498d76e539faa551f95d27b91ac2654bcdade2e07cfa84559685b253675840",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "bf6613c98a1e6b1a9bf64e48b3163be429204987dcff86ce2344b9fc26ebc8eb",
+          "split": "__{}__",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "bf6613c98a1e6b1a9bf64e48b3163be429204987dcff86ce2344b9fc26ebc8eb",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        0,
+        2
+      ],
+      "before": true,
+      "prior_accepted": [
+        3,
+        0,
+        2
+      ],
+      "style": "## {}",
+      "requirement": "altair_heatmap",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        0,
+        2
+      ],
+      "cases": [
+        {
+          "id": "356e853e9f853f774b2c8183d6f136a935ceb9dd31fc6b694c3d5b9853cd2e55",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "356e853e9f853f774b2c8183d6f136a935ceb9dd31fc6b694c3d5b9853cd2e55",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "4930d1c31d769de3c4f25bc8397cc51d597d4b209fcf9a781b040d37add8706c",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "4930d1c31d769de3c4f25bc8397cc51d597d4b209fcf9a781b040d37add8706c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "53828fbc04fad1c7aa6d7a8b17956fd0a13c02323f4d00646ad197e6c9af1907",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "53828fbc04fad1c7aa6d7a8b17956fd0a13c02323f4d00646ad197e6c9af1907",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "668dc67dd0b8e1c5047a811b5d0ce722b341d41e6c0b4ed14d55078774cb0082",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "668dc67dd0b8e1c5047a811b5d0ce722b341d41e6c0b4ed14d55078774cb0082",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "ca650036a96768067e906501348ae4b95aaf16b1ca587106725a6be001023017",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "ca650036a96768067e906501348ae4b95aaf16b1ca587106725a6be001023017",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "d1d3c80add95813fcb4a4fcb5ee2ba4184f4663aaafa15879927ab649e3a337e",
+          "split": "## {}",
+          "group": "altair_heatmap",
+          "requirement": "altair_heatmap",
+          "task": "Create an Altair heatmap and export it as PNG.",
+          "sha256": "d1d3c80add95813fcb4a4fcb5ee2ba4184f4663aaafa15879927ab649e3a337e",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "2ee2682a3ebe6b0e6319a1f7d53b994a4d37d4fc0a0b500509f7eb0186caaed5",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "b26f7012e50b4d8845365aca39ee7dcdf717b94e3e07cb573d005a64e12673dd",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "plotly_line",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "b2bb7c6e91d1f25c797f102923616393ae9b6d6cb7fad20392b8bb810fe3593f",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "plotly_line",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "5fac21a51a84534c761c46cfa68b7bccff6ebccb0bb2cdfe13cb2ad7363e9d33",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "574e0c0c6a853d8672a02f0bd114fc325b7562739d839f9231f9a8403dfd7f3b",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "plotly_line",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "722a2bcff220681136fbe43501bacdb0798d6c971f36d2b82a4d9f1b826b49cc",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "plotly_line",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "1db2dc79426437c4bbe49d9426e8bf5ea42e4c58fdc1a8f0fb9f399da846bd60",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "42a110387822ef861155884ee3a443e64a012a9cf1b67aaa0ad2a3cd81533b7b",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "30f32678a3922c0cde0341ffeab2cc82a467854ba934fc2cdb59ab5b5349ad2a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        2,
+        5
+      ],
+      "before": false,
+      "prior_accepted": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        2,
+        5
+      ],
+      "cases": [
+        {
+          "id": "09d7f18af7ecb03d4a134760ae2cc06ed343fda7eaf4446a84d9d43dc9a1cb8c",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "09d7f18af7ecb03d4a134760ae2cc06ed343fda7eaf4446a84d9d43dc9a1cb8c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "0b27a92974bab3d9db99df1df089962c37826f89c8fffaf5e1f968b3c3d91985",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "0b27a92974bab3d9db99df1df089962c37826f89c8fffaf5e1f968b3c3d91985",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "6adbc43053c1e82b5351a5cb51ff2e27ef878fe676b3315477b8d10fed561edc",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "6adbc43053c1e82b5351a5cb51ff2e27ef878fe676b3315477b8d10fed561edc",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "ba2c13af7ed5d37d4c668e18041709c21cdc0baf58fe3a1fe4ef433addbb92d9",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "ba2c13af7ed5d37d4c668e18041709c21cdc0baf58fe3a1fe4ef433addbb92d9",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "c9abc08bab23d3d8579b1d6bc626dc5aadbf5b763b1c37e3c2764cd05609b013",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "c9abc08bab23d3d8579b1d6bc626dc5aadbf5b763b1c37e3c2764cd05609b013",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "f6cc795b278c66cc196167ec4d99396ca52f5c958909548107e8d1cc316887bb",
+          "split": "**{}**",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "f6cc795b278c66cc196167ec4d99396ca52f5c958909548107e8d1cc316887bb",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        5,
+        1,
+        4
+      ],
+      "before": false,
+      "prior_accepted": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "style": "__{}__",
+      "requirement": "plotly_line",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        5,
+        1,
+        2,
+        3,
+        4
+      ],
+      "accepted": [
+        5,
+        1,
+        4
+      ],
+      "cases": [
+        {
+          "id": "0b5d7129a0cc5cf7cbf72c88abaecb74944026e1a85b63f5e14c0adac78a4853",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "0b5d7129a0cc5cf7cbf72c88abaecb74944026e1a85b63f5e14c0adac78a4853",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "28cc97e28083c3937318db6c8d549ecffc3edf6bb4b1f2d833a0141e859c39ef",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "28cc97e28083c3937318db6c8d549ecffc3edf6bb4b1f2d833a0141e859c39ef",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "656a40e4dfc4985a50dd41f3a16018877b9bcfadbee9663b34884c73d43a7391",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "656a40e4dfc4985a50dd41f3a16018877b9bcfadbee9663b34884c73d43a7391",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "885cb41c3eaa4f4688891c92c4876183e304a179284d69e4c0b84ce39f3beeb8",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "885cb41c3eaa4f4688891c92c4876183e304a179284d69e4c0b84ce39f3beeb8",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "975bd4b8db1afafb32abe27cefe356a392499904e662218b8a7c727e493aa2eb",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "975bd4b8db1afafb32abe27cefe356a392499904e662218b8a7c727e493aa2eb",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "fc7baa1d631f8eb892b16a0982fff4e1d8f4a0f7c6d8dc6bc1529f4ac4dfd9af",
+          "split": "__{}__",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "fc7baa1d631f8eb892b16a0982fff4e1d8f4a0f7c6d8dc6bc1529f4ac4dfd9af",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0,
+        1,
+        5
+      ],
+      "before": true,
+      "prior_accepted": [
+        0,
+        1,
+        5
+      ],
+      "style": "## {}",
+      "requirement": "plotly_line",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        0,
+        1,
+        5
+      ],
+      "cases": [
+        {
+          "id": "b74afa697ef036d32b1a8217ce380c496d398e547a8f447fee475eecb4552156",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "b74afa697ef036d32b1a8217ce380c496d398e547a8f447fee475eecb4552156",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "b85a5a2081e3a3cf98421022eba088f3c171ba49209df6e3e48c4735d4c4044e",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "b85a5a2081e3a3cf98421022eba088f3c171ba49209df6e3e48c4735d4c4044e",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "bc776461648512fb050f1a323d2daea0a83dc4d623c3197bcb9f70b98b3469ea",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "bc776461648512fb050f1a323d2daea0a83dc4d623c3197bcb9f70b98b3469ea",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "e255f1f33b0a8848ea1b9a9759cc12248ef457e197d1e0da39456943847e06cc",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "e255f1f33b0a8848ea1b9a9759cc12248ef457e197d1e0da39456943847e06cc",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "e7ab3e6be32467b88ea0be00a8da5083dbdc30652b564eef3cf3cfe02817cff3",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "e7ab3e6be32467b88ea0be00a8da5083dbdc30652b564eef3cf3cfe02817cff3",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "f856d919de8ea7488ab162ea8ac2243703a2d9d86e9a10877ebf067c93941c8d",
+          "split": "## {}",
+          "group": "plotly_line",
+          "requirement": "plotly_line",
+          "task": "Create a Plotly line chart and export it as HTML.",
+          "sha256": "f856d919de8ea7488ab162ea8ac2243703a2d9d86e9a10877ebf067c93941c8d",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "2d99c143083eda34e75677aebf1c8c84b954b8ad1d1bb8f905704512d66316ff",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "9e40ac40d0806e86d5a440643ef5e22c087908056bd5d9b4cfcf4122e2f046ea",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "ff52f86ddd87e76ce0aabf0d0572727e0497c8d65a71ee22b6075e4bed83eded",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "e55a35d33f23effd19bd699a513cc5fd2537a763212b8ad639d9b53c1f852454",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "0259f986b2ce7fa65c332316364a28beefffc015e07e632e4861d5078479fdcd",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "7893b50b3da7a3eedbf0f2da40e88baf039547744fbe7e4afaa26c726a244a73",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "b307398a3242a6b3e14177be3e5261238624e0c73fd227492d87487c53f8b32a",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "e8f4269103e4da7e539b21cf0e694bb565bc3ce089e49c8d31d671afedee2076",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "6d14d8287c8fcea94f79caee975cabc114b0b730bb6fb37a05298d850cdaccef",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0,
+        2,
+        4
+      ],
+      "before": true,
+      "prior_accepted": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        0,
+        2,
+        4
+      ],
+      "cases": [
+        {
+          "id": "0818ff345900529ff72f0b347bf4196ad50a7f014bf9a1e6313eafe43a48b9b3",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "0818ff345900529ff72f0b347bf4196ad50a7f014bf9a1e6313eafe43a48b9b3",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "8183d54c5a6a9ac9b82b7b3e497c6e8e8f61cc4b44675eec04b48b51dc826cf7",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "8183d54c5a6a9ac9b82b7b3e497c6e8e8f61cc4b44675eec04b48b51dc826cf7",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "85a703faec7c8f9a2754b1366b90aa519cd0fb2b98e8baab8b56a7bfe0f1ccd8",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "85a703faec7c8f9a2754b1366b90aa519cd0fb2b98e8baab8b56a7bfe0f1ccd8",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "8cdbfdf15824572370cff46dea478b9c2c0e46340e11ffa3fbcf5e1201e53719",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "8cdbfdf15824572370cff46dea478b9c2c0e46340e11ffa3fbcf5e1201e53719",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "9ad43e547577d12a271cbbb37a2f62b9153951c6a29b7b31572d6c08721d4f30",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "9ad43e547577d12a271cbbb37a2f62b9153951c6a29b7b31572d6c08721d4f30",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "cfb45e955218f8e33fa9c662f6d6f35d93e1e993f9ee5ca7b90c7da60661854c",
+          "split": "**{}**",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "cfb45e955218f8e33fa9c662f6d6f35d93e1e993f9ee5ca7b90c7da60661854c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        5,
+        0,
+        3
+      ],
+      "before": false,
+      "prior_accepted": [
+        4,
+        5,
+        0,
+        1,
+        2,
+        3
+      ],
+      "style": "__{}__",
+      "requirement": "mermaid",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        4,
+        5,
+        0,
+        1,
+        2,
+        3
+      ],
+      "accepted": [
+        5,
+        0,
+        3
+      ],
+      "cases": [
+        {
+          "id": "2b022ca89378528383b2401e5d11245bc0bc00d1ceaadf80a94dd7b50990e10f",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "2b022ca89378528383b2401e5d11245bc0bc00d1ceaadf80a94dd7b50990e10f",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "37c7c6f95ecaddbaceb985676545885d59a31c3cfd1ec9a38988846d92cbf46f",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "37c7c6f95ecaddbaceb985676545885d59a31c3cfd1ec9a38988846d92cbf46f",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "3b29afac47a79e4bd75b3ef51c7e11f9df8c20e7eec0b94295338261cc92510c",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "3b29afac47a79e4bd75b3ef51c7e11f9df8c20e7eec0b94295338261cc92510c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "478c8623ae67914c379e5ac898c636227519db20a3e539cfd185c5d2c8b6a3c4",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "478c8623ae67914c379e5ac898c636227519db20a3e539cfd185c5d2c8b6a3c4",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "95ddf8ab1f1c87d34d49bd597f244031d2ebb7cdbd84b36d67db4820aee8cf3a",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "95ddf8ab1f1c87d34d49bd597f244031d2ebb7cdbd84b36d67db4820aee8cf3a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "987acc57183c890e9975989391e090426ad323fdac3df668c8ce5c5730f59989",
+          "split": "__{}__",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "987acc57183c890e9975989391e090426ad323fdac3df668c8ce5c5730f59989",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        2,
+        0,
+        4
+      ],
+      "before": true,
+      "prior_accepted": [
+        2,
+        0,
+        4
+      ],
+      "style": "## {}",
+      "requirement": "mermaid",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        2,
+        5,
+        0,
+        1,
+        3,
+        4
+      ],
+      "accepted": [
+        2,
+        0,
+        4
+      ],
+      "cases": [
+        {
+          "id": "09cc49e3c7dc624186081b1f73726739a555fb0f3c1cb92758dcfb2a9ce56f3d",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "09cc49e3c7dc624186081b1f73726739a555fb0f3c1cb92758dcfb2a9ce56f3d",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "12ebc6534addb81ef150d7eaee82570dd109f76566f3f5d19544c69d60be7564",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "12ebc6534addb81ef150d7eaee82570dd109f76566f3f5d19544c69d60be7564",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "7132e67dc989210cde30fe72cdc2ff8fb7e061f9eb8c0cb1b558d432cf4f5a94",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "7132e67dc989210cde30fe72cdc2ff8fb7e061f9eb8c0cb1b558d432cf4f5a94",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "958bd5dc70e246c2fe27c26c35ca750ff3c06dbabc115b6343bbccb04de6cd1e",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "958bd5dc70e246c2fe27c26c35ca750ff3c06dbabc115b6343bbccb04de6cd1e",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "db163cfedfaeaf407d0e1da42115428ec8cadcb85475a2d1f18b26e03a5c34bc",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "db163cfedfaeaf407d0e1da42115428ec8cadcb85475a2d1f18b26e03a5c34bc",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "e9c2446897fd34834c9e23840ca9d7c2acb9184942113f75b33d0952310f34d5",
+          "split": "## {}",
+          "group": "mermaid",
+          "requirement": "mermaid",
+          "task": "Create a Mermaid flowchart.",
+          "sha256": "e9c2446897fd34834c9e23840ca9d7c2acb9184942113f75b33d0952310f34d5",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "ced5f9167679ba2787d29e805680fb708f76ccd7de8751c507653dd9d13a561a",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "e038280805214a6d0657d9dc0d35a0c528d5ac02274e28cd636ce043a773704c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "frontend",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "e2ea2a4dbd2df6bcc3c8f80c89583a85402ff551ec87b712bd14236adc4575d4",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "frontend",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "984f7af55e7854a6c28e2c0a755305dea6fdef8ca636a1aa07583cfd2f5f0088",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "3164db6b013aa6fcf4b86c0a3d256d82adfc228f0ce0257c972112fd4a430896",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "frontend",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "afc7cd4179f8a6e3842e0aadaf8a75a4075804162cd69903739f9bb9d03f1284",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "frontend",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "8be146703e537081deb36412d0f540cef4cd8572bee04fc7c7a3dd8d6a1fdb9a",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "34e203d1ec616b16c846168da1fa473a04ba0d6342175d4d603cbba331649c0c",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "61f16698a885b642584bfcf7c76e194256823f8497623b0f2c472d5249bb272e",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        0,
+        2
+      ],
+      "before": false,
+      "prior_accepted": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        0,
+        2
+      ],
+      "cases": [
+        {
+          "id": "1c151c6051062b3352926907e3e4db677c5c133afaacb131ffdda41e138d415b",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "1c151c6051062b3352926907e3e4db677c5c133afaacb131ffdda41e138d415b",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "515d368ecd8e1401c5f3c0c8c754e1674ebcace50d2cdd2d468faaf19dfc0f5f",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "515d368ecd8e1401c5f3c0c8c754e1674ebcace50d2cdd2d468faaf19dfc0f5f",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "9c7673d50be1b7b15f8a61d79be824f2fcacd2e48d68433cad1f57058991ad79",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "9c7673d50be1b7b15f8a61d79be824f2fcacd2e48d68433cad1f57058991ad79",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "9f0986a827154a1b9de6d6f0a061840f175f47d6bdc2b444161ac043eada3440",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "9f0986a827154a1b9de6d6f0a061840f175f47d6bdc2b444161ac043eada3440",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "ad3f53ed5c04a018adda3313ac3f074b1884bfd59dfaab99ba10e8d18f974f30",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "ad3f53ed5c04a018adda3313ac3f074b1884bfd59dfaab99ba10e8d18f974f30",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "eb8ff71445e40e339d858ffaab90f9f24fa956998e909e95daaaec19dcac89ea",
+          "split": "**{}**",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "eb8ff71445e40e339d858ffaab90f9f24fa956998e909e95daaaec19dcac89ea",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        3,
+        0,
+        4
+      ],
+      "before": false,
+      "prior_accepted": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "style": "__{}__",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ],
+      "accepted": [
+        3,
+        0,
+        4
+      ],
+      "cases": [
+        {
+          "id": "37a1a1ab6cef0d0d0f380964ed0a2c20ddd6db4ed58d7c1807a05f535e932dc6",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "37a1a1ab6cef0d0d0f380964ed0a2c20ddd6db4ed58d7c1807a05f535e932dc6",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "3eb851d909f26504f7bb0aa77da640bfe5f51d4c950fcd285d052bce0be29073",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "3eb851d909f26504f7bb0aa77da640bfe5f51d4c950fcd285d052bce0be29073",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "55f593168076588e3785801a2b66d48c83119f9bd56a99755c76bf5a45e4eafe",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "55f593168076588e3785801a2b66d48c83119f9bd56a99755c76bf5a45e4eafe",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "a0c5f5eecb3e9de4164febd382fceca32ae850b3debfa34977b16c039ae4afaa",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "a0c5f5eecb3e9de4164febd382fceca32ae850b3debfa34977b16c039ae4afaa",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "b8c4c38aedf70cd3fc992acab7ecdf0e4a41c70588ab269dde9b47cc73921635",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "b8c4c38aedf70cd3fc992acab7ecdf0e4a41c70588ab269dde9b47cc73921635",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "cef3ad86083ef8dbe6ecc045652775b0537a3e25edcdd435b200be29e128761c",
+          "split": "__{}__",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "cef3ad86083ef8dbe6ecc045652775b0537a3e25edcdd435b200be29e128761c",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        5,
+        1,
+        2
+      ],
+      "before": true,
+      "prior_accepted": [
+        5,
+        1,
+        2
+      ],
+      "style": "## {}",
+      "requirement": "frontend",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        3,
+        5,
+        0,
+        1,
+        2,
+        4
+      ],
+      "accepted": [
+        5,
+        1,
+        2
+      ],
+      "cases": [
+        {
+          "id": "0824fa44c0e63cfbc511f0111ebc11a2cc7f2468047b4d3a10b45430cc38947b",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "0824fa44c0e63cfbc511f0111ebc11a2cc7f2468047b4d3a10b45430cc38947b",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "3d800d043cd1719010e260366a892b14637142615ca6768801a8fae52aa02a84",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "3d800d043cd1719010e260366a892b14637142615ca6768801a8fae52aa02a84",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "a029c605aca36e4d8eea864c2d449986cae17bc62d239a8b52ab84fccf57fbec",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "a029c605aca36e4d8eea864c2d449986cae17bc62d239a8b52ab84fccf57fbec",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "c60f43edbc5948723e0014517b7d03a78f9d66bf13948fad5108ad31ee654847",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "c60f43edbc5948723e0014517b7d03a78f9d66bf13948fad5108ad31ee654847",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "ec7502df73dae334d49e77c53d73caffb79aaec4ecf05bf8db2b7fdd93ff5026",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "ec7502df73dae334d49e77c53d73caffb79aaec4ecf05bf8db2b7fdd93ff5026",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "f508af29f354c7b3cfbca149f273b7f1aa62330e4bc8c90f857a8dc5ca2904c1",
+          "split": "## {}",
+          "group": "frontend",
+          "requirement": "frontend",
+          "task": "Build a React frontend with keyboard navigation.",
+          "sha256": "f508af29f354c7b3cfbca149f273b7f1aa62330e4bc8c90f857a8dc5ca2904c1",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_zh",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_zh",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "cd9970e4844e96383a3ecacab4c30529f3495451993f86616bba28a7f211e1e2",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "numbered_mixed",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "numbered_mixed",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "371e9d2bb718bfad1123f3ed8995656b210e454df4c2d277b3be91f48270fcc2",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "sequential",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "sequential",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "54ac92d962bb2f39b26138bea60718582be901af01bfb5a310a009395d7a4dfa",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "shared_object",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "shared_object",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "eaf316fa689b487dc0eb8adbb109b3a4dab4171fd28fbd4bb2c23b3e19b6a9cd",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": false,
+      "broad_accepted": [
+        0
+      ],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "unrelated",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "unrelated",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "1129a75fbaea55e6fb19c237a14ddfd6fccff23850822dcb47239b9fad279ef5",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "stages",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "stages",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "ede09d80c932f07017f8bae484cf5c60d6eccec455b075623394f050fc7ebf84",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        0
+      ],
+      "before": true,
+      "prior_accepted": [
+        0
+      ],
+      "style": "fields",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "fields",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "0c22b000a0fb1052f716fa2faa6b67cb7b4eeb8e4ae4d3bad419ad2eef8b1468",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "independent",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": false,
+      "ranked": [
+        0
+      ],
+      "accepted": [
+        0
+      ],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "independent",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "d44a02ebaea51691d813feb9c16a402bcf647c1197e33aad9d5fabee9a4ed61b",
+          "source": "",
+          "expected": false,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L10"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [],
+      "before": false,
+      "prior_accepted": [
+        0
+      ],
+      "style": "inline",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0
+      ],
+      "accepted": [],
+      "cases": [
+        {
+          "id": "boundary",
+          "split": "inline",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "e44ae8102a105055e6816a82c5c0942dbfc2ac5719caaa5ce5937baae4c6a01b",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        2,
+        3,
+        4
+      ],
+      "before": false,
+      "prior_accepted": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5
+      ],
+      "style": "**{}**",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5
+      ],
+      "accepted": [
+        2,
+        3,
+        4
+      ],
+      "cases": [
+        {
+          "id": "13fdcd371a05ab4a1c236851a57afcda0d4e18fb891c7c58df7eac3f12389484",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "13fdcd371a05ab4a1c236851a57afcda0d4e18fb891c7c58df7eac3f12389484",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "5c1e3f9da1ca434f9fa0217d5af354bbafbddaaac2422896814e7cc538024853",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "5c1e3f9da1ca434f9fa0217d5af354bbafbddaaac2422896814e7cc538024853",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "adaef541013462a1235c096f5489827e3ed70a812933299f96aaf7a5d5d73696",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "adaef541013462a1235c096f5489827e3ed70a812933299f96aaf7a5d5d73696",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "c349bd7475f38c810b428a2633963d28dbb66149e5eb889d6a89b4912d9e1108",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "c349bd7475f38c810b428a2633963d28dbb66149e5eb889d6a89b4912d9e1108",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "c9b89b8b66d526690e083feb122f69723eb3f0a958cedb8e456cbb5603e3c37b",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "c9b89b8b66d526690e083feb122f69723eb3f0a958cedb8e456cbb5603e3c37b",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "f69cf6af1bacb81ea356de261c411d3ba271de997fce312f32462d5eee54de74",
+          "split": "**{}**",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "f69cf6af1bacb81ea356de261c411d3ba271de997fce312f32462d5eee54de74",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        5,
+        1,
+        2
+      ],
+      "before": false,
+      "prior_accepted": [
+        3,
+        5,
+        0,
+        1,
+        2,
+        4
+      ],
+      "style": "__{}__",
+      "requirement": "postgres_compose",
+      "ppr": false,
+      "filtered": true,
+      "ranked": [
+        3,
+        5,
+        0,
+        1,
+        2,
+        4
+      ],
+      "accepted": [
+        5,
+        1,
+        2
+      ],
+      "cases": [
+        {
+          "id": "031e92983c9899a1db7406016ec26fc37f7faebc8054fb5333045211d764a86f",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "031e92983c9899a1db7406016ec26fc37f7faebc8054fb5333045211d764a86f",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "122063c74aede4618aa9b5b2896c2ebfa626e3f49dda28c19becfddb9813e502",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "122063c74aede4618aa9b5b2896c2ebfa626e3f49dda28c19becfddb9813e502",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "20f487f6c4a5c115bd26b13ba1bc684ae903d458b445e690b69acfd994d1f0a5",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "20f487f6c4a5c115bd26b13ba1bc684ae903d458b445e690b69acfd994d1f0a5",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "72dfdf870bd82ebc72f6ad3ab2f1dcf5c648c12d5502fc99d4e9059071846cac",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "72dfdf870bd82ebc72f6ad3ab2f1dcf5c648c12d5502fc99d4e9059071846cac",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "eff1bdf32934ff7f235687eda1ae2732b8067ac619e559713469819afdb45368",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "eff1bdf32934ff7f235687eda1ae2732b8067ac619e559713469819afdb45368",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "f814c7b561953afeaed279e6fe509a43f315fef52bd80c00d37d227996b436c6",
+          "split": "__{}__",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "f814c7b561953afeaed279e6fe509a43f315fef52bd80c00d37d227996b436c6",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        }
+      ]
+    },
+    {
+      "broad": true,
+      "broad_accepted": [
+        4,
+        1,
+        3
+      ],
+      "before": true,
+      "prior_accepted": [
+        4,
+        1,
+        3
+      ],
+      "style": "## {}",
+      "requirement": "postgres_compose",
+      "ppr": true,
+      "filtered": true,
+      "ranked": [
+        4,
+        5,
+        0,
+        1,
+        2,
+        3
+      ],
+      "accepted": [
+        4,
+        1,
+        3
+      ],
+      "cases": [
+        {
+          "id": "1fc51f586b67dcba8b2db0f4bb87dd6ad1d9dfa5e84b89948c2b65cf945f3284",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "1fc51f586b67dcba8b2db0f4bb87dd6ad1d9dfa5e84b89948c2b65cf945f3284",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "462a9054a677a5e57aa3b86cb644000f2495bde4929ed308321d5eb11aad3c62",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "462a9054a677a5e57aa3b86cb644000f2495bde4929ed308321d5eb11aad3c62",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "89dc49dc3d88b706f175f3580a79aa3ca6ddaf58a16dde67dddea28d2bbbe2f6",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "89dc49dc3d88b706f175f3580a79aa3ca6ddaf58a16dde67dddea28d2bbbe2f6",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        },
+        {
+          "id": "8bd8c131b5ce91cfc4ea7e20e2275a36771f051c009d93e78cfa495843bc3a7b",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "8bd8c131b5ce91cfc4ea7e20e2275a36771f051c009d93e78cfa495843bc3a7b",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "b44d2b9b9c87322c4f5e0971fe52a6a593595a6a77883f984c6f71d960c90c56",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "b44d2b9b9c87322c4f5e0971fe52a6a593595a6a77883f984c6f71d960c90c56",
+          "source": "",
+          "expected": true,
+          "covered": true,
+          "evidence": [
+            "#L7",
+            "#L8"
+          ]
+        },
+        {
+          "id": "f86091a0b8893e91eba440231dd5bc4b1f00d14daee1ba9b878ab67fb1747934",
+          "split": "## {}",
+          "group": "postgres_compose",
+          "requirement": "postgres_compose",
+          "task": "Create a Docker Compose configuration for a local PostgreSQL service.",
+          "sha256": "f86091a0b8893e91eba440231dd5bc4b1f00d14daee1ba9b878ab67fb1747934",
+          "source": "",
+          "expected": false,
+          "covered": false,
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

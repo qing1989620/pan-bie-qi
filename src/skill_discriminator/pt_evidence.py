@@ -59,11 +59,47 @@ class Claim:
     in_description: bool
 
 
+_BOLD_TITLE = re.compile(r"(\*\*|__)([^*_。！？.!?]{1,72})\1[:：]?")
+
+
+_BRANCH = re.compile(
+    r"(?i)(workflow|pipeline|method|procedure|option|alternative|variant|scenario|流程|方法|方案|选项)"
+    r"\s*[-#:]?\s*([a-z]|[0-9]+|[一二三四五六七八九十]+)[:：]?"
+)
+
+
+def _peer_titles(rows: list[tuple[int, str]], header_lines: int) -> dict[int, str]:
+    """Split explicitly indexed alternatives only when a sibling exists."""
+    titles = {}
+    groups = {}
+    for index, (number, text) in enumerate(rows):
+        if number <= header_lines:
+            continue
+        if HEADING.match(text) or _SETEXT.fullmatch(text):
+            groups.clear()
+            continue
+        label = _BOLD_TITLE.fullmatch(text)
+        if not label or index + 1 == len(rows):
+            continue
+        branch = _BRANCH.fullmatch(label[2].strip())
+        if not branch or _SETEXT.fullmatch(rows[index + 1][1]):
+            continue
+        family, identifier = branch[1].casefold(), branch[2].casefold()
+        first, lines = groups.setdefault(family, (identifier, {}))
+        lines[number] = label[2]
+        if next(iter(lines)) in titles:
+            titles[number] = label[2]
+        elif identifier != first:
+            titles.update(lines)
+    return titles
+
+
 def scoped_claims(rows: list[tuple[int, str]], header_lines: int) -> list[Claim]:
     sections = []
     path = headings = ()
     excluded = False
     claims = []
+    peer_titles = _peer_titles(rows, header_lines)
     underline_line = None
     for index, (number, text) in enumerate(rows):
         if number == underline_line:
@@ -79,6 +115,9 @@ def scoped_claims(rows: list[tuple[int, str]], header_lines: int) -> list[Claim]
             level = 1 if following[1].startswith("=") else 2
             heading_text = text
             underline_line = following[0]
+        elif number in peer_titles:
+            level = 7
+            heading_text = peer_titles[number]
         else:
             heading_text = ""
         if heading_text:
