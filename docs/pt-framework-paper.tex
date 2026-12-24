@@ -62,12 +62,12 @@ R3-Skill 用中英文查询评估能否找回相关 Skill\cite{r3}。SkillContra
 
 \section{PT 框架}
 
-图~\ref{fig:pt-framework}展示 PT 的检索、判别和推荐机制。上方路径把任务与固定版本的 Skill 材料送入证据核查，下方路径为相同任务、版本及运行范围的历史试验保留出处。Xinxin 在主动查找时展示候选，直接发送时根据输入条件决定本机验收或交回 Agent。
+图~\ref{fig:pt-framework} 以一次真实请求说明输入与输出。用户提供任务和可选的环境约束，公开 Skill 包提供待核查的材料。宿主可配置 DeepSeek API 辅助检索。即使模型未调用联网工具，PT 仍可利用公开目录和参考来源生成候选。推荐结果逐项列出 Skill、原文依据、使用条件和缺项，供用户选择。
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth,trim=24bp 13bp 22bp 6bp,clip]{pt-framework-v1.9.3.pdf}
-\caption{PT 1.9.3 的检索、判别和推荐机制。从左向右，用户输入目标和环境，PT 检索候选、核对操作与交付证据，输出带条件和缺项的推荐列表。匹配图中红色虚线表示缺证。下方的历史配对结果用于同覆盖排序。}
+\caption{PT 的输入、判别过程与输出。A 为 PT 1.8.3 在 Xinxin 中返回的三项真实推荐。B--D 展示 PT 1.9.3 的检索、证据配对和组合选择算法。匹配图中的红色虚线表示缺证。下方历史试验为排序提供配对收益，右下角为直接发送时的独立分流。}
 \label{fig:pt-framework}
 \end{figure*}
 
