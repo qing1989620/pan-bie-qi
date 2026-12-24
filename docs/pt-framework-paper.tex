@@ -6,7 +6,7 @@
 \graphicspath{{docs/figures/}{figures/}}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={SCOPE：面向智能体的开源技能检索、判别与推荐},pdfsubject={工作流证据配对、能力覆盖优化与 Agent 实证}}
+\hypersetup{pdftitle={SCOPE: A Framework for Skill Coverage Optimization and Provenance Evaluation in Agent Skill Recommendation},pdfsubject={工作流证据配对、能力覆盖优化与 Agent 实证}}
 \newcommand{\ptRepo}{https://github.com/qing1989620/pan-bie-qi}
 \newcommand{\agentRepo}{https://github.com/qing1989620/xinxin-local}
 \newcommand{\ptRelease}{2af584d0bef8fca0e0b93694bc9d9bafd89139fd}
@@ -36,12 +36,12 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{SCOPE：面向智能体的开源技能检索、判别与推荐\\基于工作流证据的能力核查与覆盖优化}
+\title{SCOPE: A Framework for Skill Coverage Optimization\\and Provenance Evaluation in Agent Skill Recommendation}
 \author{开源 Skill 判别器课题研究}
 \address{SCOPE 源码与复核材料 \quad \url{https://github.com/qing1989620/pan-bie-qi}}
 \journal{独立判别器研究报告}
 \begin{abstract}
-开放技能库使智能体能够按需获取操作指南，但一份 Skill 往往包含多个适用条件不同的流程。检索到相关文档后，系统仍需判断所需操作与交付条件能否在同一流程中同时成立。我们提出 SCOPE 框架，将固定版本的操作与交付声明按章节路径配对，识别并列的编号分支，再依据已核实的能力选择互补技能。在六类任务的 72 份粗体编号分支材料中，新增分支识别将误覆盖从 36 次降至 0 次，保留全部 36 个正例。在 11 份公开文档的 15 组配对上，原版与扩展版 SCOPE 均判对 14 组。将同一批材料按任务归为 8 个候选池，在 Graph-of-Skills 官方个性化 PageRank 组件的排序后加入 SCOPE 核查，首选或弃权正确的池数从 6 增至 8。在 5,400 个模拟池中，同预算枚举比贪心选择多覆盖需求的有 296 个。结果说明，结构约束有助于减少特定格式中的证据误配，但 R3 的 2,050 份技能文本均未触发编号规则，尚无证据表明该扩展能改善一般检索。接入 Agent 后，用户可在选用前核对推荐依据、运行条件和未满足的需求。
+智能体从开源技能库中检索操作指南，常需组合多个技能才能满足用户要求。现有检索指标主要衡量能否找回相关技能，难以判断同一工作流是否同时支持所需操作与交付条件。若把不同流程中的声明拼成一项能力，推荐器就会将尚未满足的需求计为已覆盖。为此，我们提出 SCOPE 框架，在固定版本的技能文档中按章节路径配对操作与交付证据，再以有据可查的需求为单位，复核有限名额下的技能组合。在由 11 份公开文档构成的 8 个候选池中，固定 Graph-of-Skills 个性化 PageRank 组件的排序后，加入证据核查使首选或弃权正确的池数从 6 个增至 8 个。在 72 份受控材料中，识别粗体编号分支使误覆盖从 36 次降至 0 次，保留全部 36 个正例。但该扩展在 15 组公开配对上的正确数仍为 14 组，且未在 R3-Skill 的 2,050 份文本中触发。在 5,400 个模拟候选池中，同名额枚举比贪心选择多覆盖需求的有 296 个（5.48\%）。结果表明，证据核查可纠正部分误选，组合复核可补足部分遗漏。接入智能体后，用户可在选用前查看每项推荐的原文依据、运行条件和剩余缺口。
 \end{abstract}
 \begin{keyword}
 Agent Skill \sep 任务条件推荐 \sep 证据配对 \sep 版本绑定 \sep Agent 集成
@@ -49,17 +49,15 @@ Agent Skill \sep 任务条件推荐 \sep 证据配对 \sep 版本绑定 \sep Age
 \end{frontmatter}
 
 \section{引言}
+开源技能（Skill）将工具调用、操作步骤和运行条件写成智能体可以复用的指南。对于包含多项要求的任务，用户既要知道哪里有相关指南，也要知道每项要求由哪个技能满足、依据出自哪个流程。即使相关技能全部进入候选列表，后一项判断仍可能出错。
 
-开源 Skill 将操作步骤、工具接口和运行条件组织成智能体可复用的能力。随着候选库扩大，用户面对两个连续的决策。首先，某个技能是否有充分依据满足当前任务。其次，在有限的推荐名额内，哪些技能能共同覆盖所需能力。若第一步高估某项能力，后续排序就可能把尚未解决的需求当作已经满足。
+R3-Skill 以标注的技能集合检验检索结果是否完整\cite{r3}，SkillContrast 选取能区分相近候选的正文片段进行重排\cite{contrast}，Graph-of-Skills 利用依赖关系补充候选\cite{graph}。这些工作分别提供了技能集合、文本片段和依赖关系层面的信息。从这些信息到可核查的推荐，还缺少一条明确的判定规则，说明一项需求在什么条件下可以计入组合的覆盖范围。
 
-SkillFlow 通过分级检索缩小候选范围\cite{skillflow}，Graph-of-Skills 利用依赖关系补入相关技能\cite{graph}。OpenSkillEval 的跨应用实验显示，技能带来的收益随模型和宿主变化\cite{open}。因此，文档相关性、文档能支持的能力以及执行后的收益需要分别测量。本文聚焦于连接检索与推荐的能力判别。
+\textbf{一项能力需要哪些共同成立的证据？} 一份指南可能在一个流程中说明操作，在另一个流程中规定交付格式。全文匹配会同时命中两者，却无法据此确认操作能产生指定结果。反过来，若要求两条声明出现在同一句中，又会遗漏上级章节对多个流程共同规定的交付条件。判别器需要区分可以继承的规范与互不适用的分支。
 
-\textbf{证据归属。} 在包含多个工作流的文档中，操作与输出格式可能分别适用于不同条件。全文匹配容易跨流程拼接声明，逐句匹配又容易漏掉上级章节中的通用规范。部分作者使用粗体标签代替标准标题，进一步增加了识别流程边界的难度。
+\textbf{错误的能力判断如何影响推荐？} 若系统误将某项需求标为已满足，真正能补足它的候选就失去了新增覆盖。即使每项判断都正确，逐轮选择当前增益最大的技能也可能耗尽名额，遗漏另一组技能可以共同满足的需求。因此，需要分别检验证据归属和组合选择，才能定位覆盖误差的来源。
 
-\textbf{推荐覆盖。} 多个高相关候选可能重复满足同一项要求。逐项累加相关性无法反映新增能力，贪心选择也可能提前占用有限名额。需要同时衡量候选组合覆盖的需求和依然缺少依据的需求。
-
-为此，我们提出 SCOPE（图~\ref{fig:pt-framework}）。判别器先核查固定版本的包内材料，再根据声明路径和显式分支编号界定证据的适用范围。推荐器用能力并集复核贪心选择。在实验中，我们固定图排序结果，单独测量增加判别步骤的作用，并改变文档结构，考察误覆盖减少是否伴随正例损失。
-
+我们提出 SCOPE（图~\ref{fig:pt-framework}）。框架以固定版本中的原文行记录每项能力的依据，用章节路径约束证据配对，再对仍有可补需求的贪心结果进行同名额枚举。实验分别固定候选排序、改变文档结构和固定能力矩阵，检验证据核查、分支识别与组合复核各自的作用。鉴于执行收益随模型和宿主变化\cite{open}，本文将文档支持的能力与实际执行结果分开报告。
 \section{SCOPE 框架}
 
 SCOPE（Skill Coverage Optimization and Provenance Evaluation）以原文证据界定技能的适用范围，再优化推荐组合的需求覆盖。本文保留 PT 版本号，便于追溯历史实现与实验记录。
@@ -420,8 +418,7 @@ PlantUML、Plotly 和 Playwright 的首选改善可由核查层取得。Matplotl
 另固定候选数 10、推荐数 2 至 4，按三种覆盖稀疏度生成 5,400 个候选池。同预算精确选择在 296 个池提高覆盖，零覆盖回退。预算为 3 时平均覆盖从 8.094 到 8.167，选择器 P95 为 0.161 ms。该试验的产物是候选集合，后续需要用配对 Agent 执行检验所选组合的实际收益。
 
 \section{结论与适用边界}
-
-公开任务中的两次改选或弃权来自原版判别器。R3 语料中编号结构的触发数为零，限制了新规则的实际适用范围。编号分支扩展在粗体编号样本中消除了跨分支误配，但在无编号并列流程中仍有 12 次误覆盖。1.9.3 将复合要求的证据归入具体工作流，减少同名工具和不同产物间的错配。用户从推荐卡查看原文、条件和缺口，并按需将固定版本带入对话。可由确定性流程验收的请求在本机返回结果，专用要求交回 Agent。
+SCOPE 将推荐的计量单位从相关文档细化到能由同一工作流支持的需求。核查先决定哪些需求可以计入覆盖，组合复核再决定有限名额如何分配。8 个公开候选池中，一次正确改选和一次正确弃权均来自原版判别器。R3 语料中编号结构的触发数为零，限制了新规则的实际适用范围。编号分支扩展在粗体编号样本中消除了跨分支误配，但在无编号并列流程中仍有 12 次误覆盖。在模拟池中，组合复核改善了 5.48\% 的候选池，其余与贪心选择覆盖数相同。用户从推荐卡查看原文、条件和缺口，并按需将固定版本带入对话。可由确定性流程验收的请求在本机返回结果，专用要求交回 Agent。
 
 冻结对照和独立诊断支持上述改进在已测文本结构中的效果。未规范分段的 Markdown 和脚本或配置中的独立证据仍需扩展验收范围。R3 v3 的冻结池检索分数高于当前线上使用的词法基线。产品实测观察到从查找到用户选用，以及本机生成并核对 Mermaid 的过程。任务完成率、执行成本与多 Skill 协同需要在同一 Agent 模型上固定任务、输入与权限，对比使用与未使用推荐，并以独立验收器评分。SkillFlow、OpenSkillEval 与 Graph-of-Skills 的结果采用各自的端到端协议\cite{skillflow,open,graph}。
 
@@ -432,7 +429,6 @@ PlantUML、Plotly 和 Playwright 的首选改善可由核查层取得。Matplotl
 SCOPE 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/main/docs/figures/scope-framework.svg}{可编辑机制图}和实验脚本。扩展前的基线使用 \href{\ptRepo/tree/\ptRelease}{PT 1.9.3 固定提交}。\href{\agentRepo}{Agent 产品仓库}与 \href{\agentRepo/blob/\agentRelease/docs/pt-chat-recommendations.md}{固定版接入说明}提供宿主代码、启动方式与验证记录。
 
 \href{\ptRepo/blob/\ptRelease/docs/results/pt-scoped-evidence-1.9.3.json}{逐例证据、消融和目录回放}保存 77 条判定的标签、文档哈希和证据链接。两版可用同一 \href{\ptRepo/blob/\ptRelease/scripts/evaluate_pt_evidence_scope.py}{评估脚本}复跑。\href{\ptRepo/blob/main/docs/results/pt-xinxin-live-2026-11-28.json}{历史浏览器记录}保存候选和交互观测。\href{\ptRepo/tree/main/docs/results}{完整实验索引}包括 R3 全量与分组实验、PT 1.7.0 回放及公开执行记录复算。
-
 \clearpage
 \begingroup
 \small
