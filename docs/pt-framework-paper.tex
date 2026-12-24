@@ -6,11 +6,11 @@
 \graphicspath{{docs/figures/}{figures/}}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={面向任务的开源 Skill 搜索、判别与推荐},pdfsubject={PT 1.9.3 证据可靠性与 Xinxin Agent 实证}}
+\hypersetup{pdftitle={面向任务的开源 Skill 搜索、判别与推荐},pdfsubject={PT 1.9.3 证据可靠性与 Agent 实证}}
 \newcommand{\ptRepo}{https://github.com/qing1989620/pan-bie-qi}
-\newcommand{\xinxinRepo}{https://github.com/qing1989620/xinxin-local}
+\newcommand{\agentRepo}{https://github.com/qing1989620/xinxin-local}
 \newcommand{\ptRelease}{2af584d0bef8fca0e0b93694bc9d9bafd89139fd}
-\newcommand{\xinxinRelease}{41808ad80fec195d59e3179aa68582f229af6064}
+\newcommand{\agentRelease}{41808ad80fec195d59e3179aa68582f229af6064}
 \newcommand{\pointCloudEvidence}{https://github.com/a5c-ai/babysitter/blob/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/robotics-simulation/skills/point-cloud-processing/SKILL.md\#L33}
 \setlength{\columnsep}{7mm}
 \setlength{\emergencystretch}{2em}
@@ -36,12 +36,12 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{面向任务的开源 Skill 搜索、判别与推荐\\PT 框架、证据可靠性与 Xinxin Agent 实证}
+\title{面向任务的开源 Skill 搜索、判别与推荐\\PT 框架、证据可靠性与 Agent 实证}
 \author{开源 Skill 判别器课题研究}
 \address{PT 源码与复核材料 \quad \url{https://github.com/qing1989620/pan-bie-qi}}
 \journal{独立判别器研究报告}
 \begin{abstract}
-智能体可从开源 Skill 目录中检索完成任务所需的操作指南。一份指南常包含多个工作流，所需操作和交付格式可能分属不同流程。将两处声明合并，会使推荐系统高估候选的能力。我们提出面向任务的 PT 框架，按章节层级和语句定位操作与交付证据，用正文中的限制核对简介，再按候选能补足的任务要求生成推荐列表。与 PT 1.9.2 相比，PT 1.9.3 在 52 条构造用例中将误判为支持的负例从 21 条减至 0 条，25 条正例均识别正确。单独取消跨章节配对限制后，12 条误判重现。在 11 份公开 Skill 文档组成的 15 组任务配对中，正确判定从 12 组增至 14 组，仍漏判 1 组。结果表明，限定证据的适用范围有助于减少跨流程误配。接入 Xinxin Agent 后，用户可在发送任务前查看每项推荐的原文依据、运行条件和能力缺口，据此选择要引用的 Skill。
+智能体可从开源 Skill 目录中检索完成任务所需的操作指南。一份指南常包含多个工作流，所需操作和交付格式可能分属不同流程。将两处声明合并，会使推荐系统高估候选的能力。我们提出面向任务的 PT 框架，按章节层级和语句定位操作与交付证据，用正文中的限制核对简介，再按候选能补足的任务要求生成推荐列表。与 PT 1.9.2 相比，PT 1.9.3 在 52 条构造用例中将误判为支持的负例从 21 条减至 0 条，25 条正例均识别正确。单独取消跨章节配对限制后，12 条误判重现。在 11 份公开 Skill 文档组成的 15 组任务配对中，正确判定从 12 组增至 14 组，仍漏判 1 组。结果表明，限定证据的适用范围有助于减少跨流程误配。接入 Agent 后，用户可在发送任务前查看每项推荐的原文依据、运行条件和能力缺口，据此选择要引用的 Skill。
 \end{abstract}
 \begin{keyword}
 Agent Skill \sep 任务条件推荐 \sep 证据配对 \sep 版本绑定 \sep Agent 集成
@@ -58,7 +58,7 @@ R3-Skill 用中英文查询评估能否找回相关 Skill\cite{r3}。SkillContra
 
 \textbf{如何向用户说明推荐能完成哪部分任务？} 在两份 PLY 点云的配准与误差比较任务中，三份候选都提到配准算法。重复推荐配准工具仍无法回答它们能否读入 PLY、计算误差。用户需要逐项看到已核实的操作和仍缺的依据。
 
-我们提出 PT 框架（图~\ref{fig:pt-framework}）。PT 从公开目录检索 Skill，在固定版本内核对声明的章节关系和交付方向，再按新增的能力覆盖选择候选。第~\ref{sec:xinxin} 节用 Xinxin 的点云案例展示用户如何查看缺项和选用引用。第~\ref{sec:scoped-evaluation} 节通过固定材料对照和消融检验证据归属，第~\ref{sec:closed} 节单独评估检索性能。
+我们提出 PT 框架（图~\ref{fig:pt-framework}）。PT 从公开目录检索 Skill，在固定版本内核对声明的章节关系和交付方向，再按新增的能力覆盖选择候选。第~\ref{sec:agent} 节用 Agent 的点云案例展示用户如何查看缺项和选用引用。第~\ref{sec:scoped-evaluation} 节通过固定材料对照和消融检验证据归属，第~\ref{sec:closed} 节单独评估检索性能。
 
 \section{PT 框架}
 
@@ -67,15 +67,21 @@ R3-Skill 用中英文查询评估能否找回相关 Skill\cite{r3}。SkillContra
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth,trim=24bp 13bp 22bp 6bp,clip]{pt-framework-v1.9.3.pdf}
-\caption{PT 的输入、判别过程与输出。A 为 PT 1.8.3 在 Xinxin 中返回的三项真实推荐。B--D 展示 PT 1.9.3 的检索、证据配对和组合选择算法。匹配图中的红色虚线表示缺证。下方历史试验为排序提供配对收益，右下角为直接发送时的独立分流。}
+\caption{从任务到推荐列表。A 为 Agent 在 PT 1.8.3 上的点云实测。B--D 为 PT 1.9.3 算法。B 中 BM25 在候选形成后参与排序。C 以章节路径约束操作与交付声明，红虚线表示缺证。D 用四项需求演示同预算替换。图中论文标注表示设计启发，底部数据分别来自消融与模拟。}
 \label{fig:pt-framework}
 \end{figure*}
 
-\subsection{搜索}
+\subsection{轮询召回与 BM25 词法排序}
 
 把任务表示为描述 $q$、所需能力集合 $U$ 与环境 $E$。中英文规则识别工具、输入、操作、交付物和运行约束。例如，从点云任务分别得到 PLY 读入、三维配准与误差评估。主查询尽量保留工具和操作，如 \texttt{matplotlib scatter plot}，并行短查询补充召回。
 
-PT 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite{vercel,deepseekweb}。在 Xinxin 中，PT 最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，PT 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
+PT 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite{vercel,deepseekweb}。在 Agent 中，PT 最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，PT 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
+
+SkillFlow 的分级检索设计启发了候选获取与后续核查的分离\cite{skillflow}。PT 先取至多四个参考候选，再按轮询顺序合并各个查询的结果。候选通过核查后，系统分别对全文和标题简介计算 BM25，取 $k_1=1.2$、$b=0.75$。设 $F,H$ 为两项分数各自除以该查询下最高分的结果，$W$ 为匹配查询词的逆文档频率之和占全部库内查询词权重的比例。缺少匹配时对应项取零。辅助词法分为
+\begin{equation}
+L(s)=0.68F(s)+0.22H(s)+0.10W(s).
+\end{equation}
+默认排序在任务覆盖等条件相同时先比较标题简介相关性，再比较 $L(s)$。权重为实现中的固定配置。第~\ref{sec:closed} 节的独立检索对照显示，单用该融合分的首位命中率低于标题简介 BM25。
 
 \subsection{判别}
 
@@ -85,7 +91,9 @@ PT 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite
 
 能力匹配需要原文。判别器分别核对工具、输入、操作及交付方向。读入 Mermaid 并生成 HTML 的文档只能确认对应的转换方向。目标离线而候选依赖联网服务，或包内核查发现已确认缺陷时，候选被筛除。待核对的 GPU、驱动及软件版本随建议展示。已登记的实测以提交、路径和文档哈希绑定，附带原任务、模型和宿主范围。
 
-\subsection{复合证据归属}
+\subsection{章节路径约束的证据配对}
+
+SkillContrast 选择能区分近似候选的文本片段\cite{contrast}。PT 进一步考察同一篇文档中的两段文字能否共同构成能力证据。我们将这一规则称为\textbf{章节路径约束的证据配对}。实现先查找单条完整声明，再按章节路径索引操作和产物，逐级回查祖先章节。这样可返回具体的两行证据，并排除仅在兄弟章节出现的输出格式。
 
 对于同时指定操作和交付的要求 $r$，判别器寻找操作声明 $e_o$ 与交付声明 $e_d$。先按文档的 Markdown 标题层级定位各声明，再把同一行中的不同陈述分开。设 $p(e)$ 为声明所在的章节路径。正文的两处声明须同属一个工作流，或由一处所在的祖先章节提供通用规则，可写为
 \begin{equation}
@@ -95,17 +103,21 @@ PT 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite
 
 例如，Matplotlib 指南分别列出散点图 PNG 与柱状图 SVG 时，后者只归入柱状图工作流。共享的 SVG 导出规范若覆盖散点图所在范围，仍可为其提供交付证据。对 Mermaid 和 PlantUML，引用另一份指南的名称只用于理解文档导航，生成能力依据实际的操作声明。
 
-\subsection{推荐与交互}
+\subsection{贪心最大覆盖与同预算枚举}
 
 设 $M(s)$ 为候选 $s$ 有据可查的能力，$C$ 为已覆盖集合。先按 $|M(s)\setminus C|$ 贪心排序，再在相同推荐数量下枚举候选集合并比较 $\left|\bigcup_{s\in S} M(s)\right|$。只有覆盖增加时才替换贪心组合。同增量下依次参考总匹配能力、待核对的条件、适用于当前任务的正向配对收益、任务顺序与文本相关性。能力仍有缺项时可提供备选并指出缺口。
 
+\textbf{何时需要枚举？} 设三项候选分别覆盖 $\{a,b\}$、$\{a,c\}$ 和 $\{b,d\}$。预算为二，首轮若按平局规则选中第一项，第二轮至多补足一项。改选后两项可覆盖四项。PT 在贪心结果已覆盖全部可达需求时直接返回，尚有可达缺项时才枚举同样大小的集合。对 $n\leq10$ 个候选，最多比较 $\binom{10}{5}=252$ 个集合。这里的最优性仅针对固定候选池中已核实能力的并集大小。
+
+\textbf{方法来源与贡献。} 轮询、BM25、贪心最大覆盖与组合枚举均为已有算法。STAR 对剩余需求的逐步处理启发了选择次序\cite{star}。PT 使用确定性集合运算。本文提出的证据配对规则决定哪些能力能计入集合，按需枚举纠正贪心遗漏，配对收益仅在适用条件相符时参与平局排序。第~\ref{sec:scoped-evaluation} 节测量前者的误配，后文的候选池模拟测量组合替换带来的覆盖变化。
+
 PT 的独立界面可展开六维评估及许可依据。接入 Agent 时，后端可从结构化结果选取名称、用途、原文链接、使用条件与能力缺项，交给宿主展示。宿主依据授权配置和运行任务。
 
-\section{Xinxin Agent 接入与实测}\label{sec:xinxin}
+\section{Agent 接入与实测}\label{sec:agent}
 
 \subsection{接入方式}
 
-Xinxin 的 \texttt{develop} 分支锁定 PT 1.9.3 的公开源码提交及归档哈希。Composer 的「寻找 Skill」向已认证的后端接口发送当前任务描述。后端调用独立 PT，完成检索、证据核查与排序，向输入框返回至多五项建议。推荐保留固定提交中的证据链接、使用条件和缺口。用户可针对未覆盖能力发起补查，其余任务要求和已选引用随输入保留。
+Agent 的 \texttt{develop} 分支锁定 PT 1.9.3 的公开源码提交及归档哈希。Composer 的「寻找 Skill」向已认证的后端接口发送当前任务描述。后端调用独立 PT，完成检索、证据核查与排序，向输入框返回至多五项建议。推荐保留固定提交中的证据链接、使用条件和缺口。用户可针对未覆盖能力发起补查，其余任务要求和已选引用随输入保留。
 
 点击「加入本轮」生成可移除的引用标签，发送时将固定版链接附入该轮任务。用户也可以直接发送任务。近期使用区可再次选取已提交的公开引用与成功读取的本地 Skill。Agent 继续通过既有模型、权限和本地 SkillNet 路由执行。公开 Skill 引用表达用户的参考意图，安装和执行仍由宿主决定。
 
@@ -113,23 +125,23 @@ Xinxin 的 \texttt{develop} 分支锁定 PT 1.9.3 的公开源码提交及归档
 
 直接发送时，PT 根据宿主确认可用的工作流与附件类型给出路线。顺序 Mermaid、CSV 或 TSV 结构核对、统一文本补丁检查具备确定性验收器。满足输入契约时返回本机结果与校验回执，缺少输入时提示补齐。需要额外格式、布局、专用工具或显式选用公开 Skill 时，完整请求交回 Agent。SkillCore 对通用流程和专用调用分别测量的设计，为此分流提供了实验启发\cite{skillcore}。
 
-2026 年 12 月 7 日，在运行 PT 1.9.1 的 Xinxin 本地版实际提交「用 Mermaid 画一张流程图：检出代码 $\rightarrow$ 测试 $\rightarrow$ 发布」。聊天页显示生成的 Mermaid 源码和本机回执，程序核对了 3 个节点及 2 条顺序连线，模型调用为 0。PT 1.9.3 的接口回归另外固定一个包含两条绘图指南的候选池。给定散点图 SVG 任务，1.9.2 返回两条，1.9.3 只保留在同一流程中说明散点图与 SVG 的条目，推荐卡附固定版本的操作证据链接。锁定依赖上的 22 项接口回归全部通过。
+2026 年 12 月 7 日，在运行 PT 1.9.1 的 Agent 本地版实际提交「用 Mermaid 画一张流程图：检出代码 $\rightarrow$ 测试 $\rightarrow$ 发布」。聊天页显示生成的 Mermaid 源码和本机回执，程序核对了 3 个节点及 2 条顺序连线，模型调用为 0。PT 1.9.3 的接口回归另外固定一个包含两条绘图指南的候选池。给定散点图 SVG 任务，1.9.2 返回两条，1.9.3 只保留在同一流程中说明散点图与 SVG 的条目，推荐卡附固定版本的操作证据链接。锁定依赖上的 22 项接口回归全部通过。
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=.79\textwidth]{pt-xinxin-point-cloud.png}
-\caption{Xinxin Agent 的点云任务现场截取。展开首项后可查配准依据与两个能力缺项。用户选择首项后，输入框显示可移除的「本轮引用」，提示词正文保持原样。}
-\label{fig:xinxin}
+\caption{Agent 的点云任务现场截取。展开首项后可查配准依据与两个能力缺项。用户选择首项后，输入框显示可移除的「本轮引用」，提示词正文保持原样。}
+\label{fig:agent}
 \end{figure*}
 
 \subsection{历史浏览器复测}
 
-在本机 Xinxin 的实际聊天页面输入「找个 Skill 帮我做两份 PLY 点云配准并对比误差」。测试记录输入时的查找请求数为 0，点击查找后为 1。PT 1.8.3 耗时 18.525 秒，获得 8 个候选，7 个有明确核查结果，返回表~\ref{tab:xinxin-skills} 中的 3 项。此次 DeepSeek 返回的联网状态为 \texttt{not\_used}，建议来自参考目录与 skills.sh。第一项的 \href{\pointCloudEvidence}{固定版本第 33 行}列出 ICP、NDT 与 GICP。三个候选都只核实到配准依据，PLY 读入与误差评估仍缺证据。图~\ref{fig:xinxin}记录引用首项后的真实界面。逐项来源、原文和条件保存到公开复核记录。
+在本机 Agent 的实际聊天页面输入「找个 Skill 帮我做两份 PLY 点云配准并对比误差」。测试记录输入时的查找请求数为 0，点击查找后为 1。PT 1.8.3 耗时 18.525 秒，获得 8 个候选，7 个有明确核查结果，返回表~\ref{tab:agent-skills} 中的 3 项。此次 DeepSeek 返回的联网状态为 \texttt{not\_used}，建议来自参考目录与 skills.sh。第一项的 \href{\pointCloudEvidence}{固定版本第 33 行}列出 ICP、NDT 与 GICP。三个候选都只核实到配准依据，PLY 读入与误差评估仍缺证据。图~\ref{fig:agent}记录引用首项后的真实界面。逐项来源、原文和条件保存到公开复核记录。
 
 \begin{table}[!ht]
 \centering\small
 \caption{点云配准请求返回的候选及证据来源。}
-\label{tab:xinxin-skills}
+\label{tab:agent-skills}
 \begin{tabularx}{\columnwidth}{@{}Xll@{}}
 \toprule
 Skill & 发现渠道 & 核实的能力 \\
@@ -165,7 +177,7 @@ SameCapRisk、SkillContrast\cite{risk,contrast} & 用具体资源、操作和交
 SkillCorpus、SkillAudit\cite{corpus,audit} & 开源材料治理与以 Skill 为中心的评估。 & 输出版本、许可、说明证据及已登记的运行结果。 \\
 Toollery、SkillDAG\cite{toollery,dag} & 控制候选规模，保留能力与冲突。 & 在固定候选预算下核查证据与剩余需求。 \\
 OpenSkillEval\cite{open} & 测试效果保留模型、宿主及任务范围。 & 在同任务、模型和宿主的匹配记录中比较采用收益。 \\
-STAR、RaaS\cite{star,raas} & 按剩余需求选取候选，通过独立接口接入。 & 测同预算覆盖，并记录 Xinxin 中的交互与延迟。 \\
+STAR、RaaS\cite{star,raas} & 按剩余需求选取候选，通过独立接口接入。 & 测同预算覆盖，并记录 Agent 中的交互与延迟。 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -219,7 +231,7 @@ STAR、RaaS\cite{star,raas} & 按剩余需求选取候选，通过独立接口�
 \end{tabularx}
 \end{table}
 
-原有误路由包括把「发布，然后导出 SVG」当成最后一个 Mermaid 节点并签发本机回执。新版识别附加要求并保留完整请求。表~\ref{tab:local-routing} 中，应交给宿主却进入本机执行的次数从 11 降至 0。1.9.3 复跑仍通过 63 条用例，核对了 24 个本机结果。软件回归另通过 221 项 PT 测试和 22 项 Xinxin 接口测试。上述对照衡量文档适用性、路由选择或局部产物，各自的计分单位保持明确。
+原有误路由包括把「发布，然后导出 SVG」当成最后一个 Mermaid 节点并签发本机回执。新版识别附加要求并保留完整请求。表~\ref{tab:local-routing} 中，应交给宿主却进入本机执行的次数从 11 降至 0。1.9.3 复跑仍通过 63 条用例，核对了 24 个本机结果。软件回归另通过 221 项 PT 测试和 22 项 Agent 接口测试。上述对照衡量文档适用性、路由选择或局部产物，各自的计分单位保持明确。
 
 \section{公开检索实验}\label{sec:closed}
 
@@ -375,19 +387,19 @@ PlantUML、Plotly 和 Playwright 的首选改善可由核查层取得。Matplotl
 
 \section{结论与适用边界}
 
-PT 在 Xinxin 中提供了可回查的任务选型。1.9.3 将复合要求的证据归入具体工作流，减少同名工具和不同产物间的错配。用户从推荐卡查看原文、条件和缺口，并按需将固定版本带入对话。可由确定性流程验收的请求在本机返回结果，专用要求交回 Agent。
+PT 在 Agent 中提供了可回查的任务选型。1.9.3 将复合要求的证据归入具体工作流，减少同名工具和不同产物间的错配。用户从推荐卡查看原文、条件和缺口，并按需将固定版本带入对话。可由确定性流程验收的请求在本机返回结果，专用要求交回 Agent。
 
-冻结对照和独立诊断支持上述改进在已测文本结构中的效果。未规范分段的 Markdown 和脚本或配置中的独立证据仍需扩展验收范围。R3 v3 的冻结池检索分数高于当前线上使用的词法基线。产品实测观察到从查找到用户选用，以及本机生成并核对 Mermaid 的过程。任务完成率、执行成本与多 Skill 协同需要在同一 Xinxin 模型上固定任务、输入与权限，对比使用与未使用推荐，并以独立验收器评分。SkillFlow、OpenSkillEval 与 Graph-of-Skills 的结果采用各自的端到端协议\cite{skillflow,open,graph}。
+冻结对照和独立诊断支持上述改进在已测文本结构中的效果。未规范分段的 Markdown 和脚本或配置中的独立证据仍需扩展验收范围。R3 v3 的冻结池检索分数高于当前线上使用的词法基线。产品实测观察到从查找到用户选用，以及本机生成并核对 Mermaid 的过程。任务完成率、执行成本与多 Skill 协同需要在同一 Agent 模型上固定任务、输入与权限，对比使用与未使用推荐，并以独立验收器评分。SkillFlow、OpenSkillEval 与 Graph-of-Skills 的结果采用各自的端到端协议\cite{skillflow,open,graph}。
 
 \section*{复核材料}
 
-PT 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/main/docs/figures/pt-framework-v1.9.3.pptx}{可编辑机制图}和实验脚本。当前核验使用 \href{\ptRepo/tree/\ptRelease}{PT 1.9.3 固定提交}。\href{\xinxinRepo}{Xinxin 产品仓库}与 \href{\xinxinRepo/blob/\xinxinRelease/docs/pt-chat-recommendations.md}{固定版接入说明}提供宿主代码、启动方式与验证记录。
+PT 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/main/docs/figures/pt-framework-v1.9.3.pptx}{可编辑机制图}和实验脚本。当前核验使用 \href{\ptRepo/tree/\ptRelease}{PT 1.9.3 固定提交}。\href{\agentRepo}{Agent 产品仓库}与 \href{\agentRepo/blob/\agentRelease/docs/pt-chat-recommendations.md}{固定版接入说明}提供宿主代码、启动方式与验证记录。
 
 \href{\ptRepo/blob/\ptRelease/docs/results/pt-scoped-evidence-1.9.3.json}{逐例证据、消融和目录回放}保存 77 条判定的标签、文档哈希和证据链接。两版可用同一 \href{\ptRepo/blob/\ptRelease/scripts/evaluate_pt_evidence_scope.py}{评估脚本}复跑。\href{\ptRepo/blob/main/docs/results/pt-xinxin-live-2026-11-28.json}{历史浏览器记录}保存候选和交互观测。\href{\ptRepo/tree/main/docs/results}{完整实验索引}包括 R3 全量与分组实验、PT 1.7.0 回放及公开执行记录复算。
 
 \begingroup
 \small
-\setlength{\bibsep}{2pt plus 1pt}
+\setlength{\bibsep}{0.6pt}\linespread{1.02}\selectfont
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{skillflow} Li F, Tagkopoulos P, Tagkopoulos I. SkillFlow: Scalable and Efficient Agent Skill Retrieval System. COLM, 2026. \href{https://proceedings.colm.cc/paper_files/paper/2026/file/425ee25d6c22ef98b67328273b8f95d5-Paper-Conference.pdf}{正式论文}.
