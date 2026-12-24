@@ -6,7 +6,7 @@
 \graphicspath{{docs/figures/}{figures/}}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[unicode,colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
-\hypersetup{pdftitle={面向任务的开源 Skill 搜索、判别与推荐},pdfsubject={PT 1.9.3 证据可靠性与 Agent 实证}}
+\hypersetup{pdftitle={SCOPE：面向智能体的开源技能检索、判别与推荐},pdfsubject={工作流证据配对、能力覆盖优化与 Agent 实证}}
 \newcommand{\ptRepo}{https://github.com/qing1989620/pan-bie-qi}
 \newcommand{\agentRepo}{https://github.com/qing1989620/xinxin-local}
 \newcommand{\ptRelease}{2af584d0bef8fca0e0b93694bc9d9bafd89139fd}
@@ -27,8 +27,8 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize PT 开源 Skill 搜索、判别与推荐}
-\fancyhead[R]{\footnotesize PT 证据判别与推荐实验 · 2026-12-24}
+\fancyhead[L]{\footnotesize SCOPE 开源 Skill 搜索、判别与推荐}
+\fancyhead[R]{\footnotesize SCOPE 证据判别与推荐实验 · 2026-12-24}
 \fancyfoot[C]{\footnotesize\thepage}
 \makeatletter
 \def\ps@pprintTitle{\ps@fancy}
@@ -36,12 +36,12 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{面向任务的开源 Skill 搜索、判别与推荐\\PT 框架、证据可靠性与 Agent 实证}
+\title{SCOPE：面向智能体的开源技能检索、判别与推荐\\基于工作流证据的能力核查与覆盖优化}
 \author{开源 Skill 判别器课题研究}
-\address{PT 源码与复核材料 \quad \url{https://github.com/qing1989620/pan-bie-qi}}
+\address{SCOPE 源码与复核材料 \quad \url{https://github.com/qing1989620/pan-bie-qi}}
 \journal{独立判别器研究报告}
 \begin{abstract}
-开放技能库使智能体能够按需获取操作指南，但一份 Skill 往往包含多个适用条件不同的流程。检索到相关文档后，系统仍需判断所需操作与交付条件能否在同一流程中同时成立。我们提出 PT 框架，将固定版本的操作与交付声明按章节路径配对，识别并列的编号分支，再依据已核实的能力选择互补技能。在六类任务的 72 份粗体编号分支材料中，新增分支识别将误覆盖从 36 次降至 0 次，保留全部 36 个正例。在 11 份公开文档的 15 组配对上，原版与扩展版 PT 均判对 14 组。将同一批材料按任务归为 8 个候选池，在 Graph-of-Skills 官方个性化 PageRank 组件的排序后加入 PT 核查，首选或弃权正确的池数从 6 增至 8。在 5,400 个模拟池中，同预算枚举比贪心选择多覆盖需求的有 296 个。结果说明，结构约束有助于减少特定格式中的证据误配，但 R3 的 2,050 份技能文本均未触发编号规则，尚无证据表明该扩展能改善一般检索。接入 Agent 后，用户可在选用前核对推荐依据、运行条件和未满足的需求。
+开放技能库使智能体能够按需获取操作指南，但一份 Skill 往往包含多个适用条件不同的流程。检索到相关文档后，系统仍需判断所需操作与交付条件能否在同一流程中同时成立。我们提出 SCOPE 框架，将固定版本的操作与交付声明按章节路径配对，识别并列的编号分支，再依据已核实的能力选择互补技能。在六类任务的 72 份粗体编号分支材料中，新增分支识别将误覆盖从 36 次降至 0 次，保留全部 36 个正例。在 11 份公开文档的 15 组配对上，原版与扩展版 SCOPE 均判对 14 组。将同一批材料按任务归为 8 个候选池，在 Graph-of-Skills 官方个性化 PageRank 组件的排序后加入 SCOPE 核查，首选或弃权正确的池数从 6 增至 8。在 5,400 个模拟池中，同预算枚举比贪心选择多覆盖需求的有 296 个。结果说明，结构约束有助于减少特定格式中的证据误配，但 R3 的 2,050 份技能文本均未触发编号规则，尚无证据表明该扩展能改善一般检索。接入 Agent 后，用户可在选用前核对推荐依据、运行条件和未满足的需求。
 \end{abstract}
 \begin{keyword}
 Agent Skill \sep 任务条件推荐 \sep 证据配对 \sep 版本绑定 \sep Agent 集成
@@ -58,16 +58,18 @@ SkillFlow 通过分级检索缩小候选范围\cite{skillflow}，Graph-of-Skills
 
 \textbf{推荐覆盖。} 多个高相关候选可能重复满足同一项要求。逐项累加相关性无法反映新增能力，贪心选择也可能提前占用有限名额。需要同时衡量候选组合覆盖的需求和依然缺少依据的需求。
 
-为此，我们提出 PT（图~\ref{fig:pt-framework}）。判别器先核查固定版本的包内材料，再根据声明路径和显式分支编号界定证据的适用范围。推荐器用能力并集复核贪心选择。在实验中，我们固定图排序结果，单独测量增加判别步骤的作用，并改变文档结构，考察误覆盖减少是否伴随正例损失。
+为此，我们提出 SCOPE（图~\ref{fig:pt-framework}）。判别器先核查固定版本的包内材料，再根据声明路径和显式分支编号界定证据的适用范围。推荐器用能力并集复核贪心选择。在实验中，我们固定图排序结果，单独测量增加判别步骤的作用，并改变文档结构，考察误覆盖减少是否伴随正例损失。
 
-\section{PT 框架}
+\section{SCOPE 框架}
+
+SCOPE（Skill Coverage Optimization and Provenance Evaluation）以原文证据界定技能的适用范围，再优化推荐组合的需求覆盖。本文保留 PT 版本号，便于追溯历史实现与实验记录。
 
 用户提供任务和可选环境条件，宿主设置推荐名额。系统从公开来源获取 Skill 包。DeepSeek API 可协助联网检索。输出包括候选列表、固定版本证据、使用条件和未覆盖的需求。
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth,trim=24bp 13bp 22bp 6bp,clip]{pt-framework-v1.9.3.pdf}
-\caption{PT 的检索、判别与推荐流程。上路获取固定版本的技能材料，下路解析任务要求。两路在能力匹配处汇合，红色虚线表示证据不足。排序器按新增覆盖量选择候选，并在相同名额下复核能力并集。历史配对信息仅在任务、模型和宿主适用时参与排序。}
+\includegraphics[width=\textwidth]{scope-framework.pdf}
+\caption{SCOPE 的三阶段流程。A 将任务拆成检索条件，合并多源结果并固定候选版本。B 分项核查质量，按章节路径配对证据，仅将通过准入检查的能力送入 C。C 按新增覆盖选择技能并复核组合。图中分值和矩阵均为示意。选中 $s_1$ 后，$s_2$ 能补足 $r_3$，$s_3$ 只能重复覆盖 $r_2$。}
 \label{fig:pt-framework}
 \end{figure*}
 
@@ -75,17 +77,19 @@ SkillFlow 通过分级检索缩小候选范围\cite{skillflow}，Graph-of-Skills
 
 把任务表示为描述 $q$、所需能力集合 $U$ 与环境 $E$。中英文规则识别工具、输入、操作、交付物和运行约束。主查询保留工具和操作，并行短查询补充召回。
 
-PT 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite{vercel,deepseekweb}。在 Agent 中，PT 最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，PT 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
+SCOPE 从 skills.sh 与参考目录召回候选，可用 DeepSeek 联网补充\cite{vercel,deepseekweb}。在 Agent 中，SCOPE 最多向官方 \texttt{deepseek-flash} 发起一次模型请求，包含当前任务的前 700 个字符及查询焦点。若服务器工具记录显示联网完成，SCOPE 从该记录的来源字段提取 GitHub 链接。模型补充的查询词可辅助召回。工具未被调用或服务不可用时，公开目录和参考候选仍可供核查。各来源轮流贡献候选，去重后保留至多十个，系统记录各来源状态。
 
-SkillFlow 的分级检索设计启发了候选获取与后续核查的分离\cite{skillflow}。PT 先取至多四个参考候选，再按轮询顺序合并各个查询的结果。候选通过核查后，系统分别对全文和标题简介计算 BM25，取 $k_1=1.2$、$b=0.75$。设 $F,H$ 为两项分数各自除以该查询下最高分的结果，$W$ 为匹配查询词的逆文档频率之和占全部库内查询词权重的比例。缺少匹配时对应项取零。辅助词法分为
+SkillFlow 的分级检索设计启发了候选获取与后续核查的分离\cite{skillflow}。SCOPE 先取至多四个参考候选，再按轮询顺序合并各个查询的结果。候选通过核查后，系统分别对全文和标题简介计算 BM25，取 $k_1=1.2$、$b=0.75$。设 $F,H$ 为两项分数各自除以该查询下最高分的结果，$W$ 为匹配查询词的逆文档频率之和占全部库内查询词权重的比例。缺少匹配时对应项取零。辅助词法分为
 \begin{equation}
 L(s)=0.68F(s)+0.22H(s)+0.10W(s).
 \end{equation}
 默认排序在任务覆盖等条件相同时先比较标题简介相关性，再比较 $L(s)$。权重为实现中的固定配置。第~\ref{sec:closed} 节的独立检索对照显示，单用该融合分的首位命中率低于标题简介 BM25。
 
-\subsection{判别}
+\subsection{六维质量画像与候选准入}
 
 导入器记录仓库、提交、Skill 路径与说明的 SHA-256。Git 树提供包清单，下载字节与 Git blob 核对。通过说明和许可初筛后，立即核查同一提交的包内文本。推荐与单链接评估共用 \path{service.assess_imported}。说明中的用途与边界、流程与产出、运行准备、验收与异常分别按检查项评分。包内一致性核对可读到的文件和接口，例如命令示例的参数能否在脚本中找到。第六项任务实测引用可绑定的既有记录。报告保留访问超时、材料不全及尚未核实的脚本行为。
+
+前四维各有四项检查。设第 $j$ 维有证据支持的项数为 $n_j$，则 $Q_j=25n_j$。图中 75 分表示该维四项中有三项具备依据。包内一致性按可判定项计算通过率，任务实测按适用记录中的任务数计算通过率。缺少分母时保留未知。各项单独展示，文档完整度不能抵消已确认的运行冲突。
 
 许可证优先核对所在目录的条款与声明，必要时追溯固定提交中带许可文件的最近上级目录。结果附可定位的许可文件或声明。在受支持的规则内，许可证明确、任务能力有据且无硬性冲突的候选进入推荐。复杂或冲突条款保留复核状态。程序识别许可标识，具体再分发义务取决于原条款。
 
@@ -93,7 +97,7 @@ L(s)=0.68F(s)+0.22H(s)+0.10W(s).
 
 \subsection{章节路径约束的证据配对}
 
-SkillContrast 选择能区分近似候选的文本片段\cite{contrast}。PT 进一步考察同一篇文档中的两段文字能否共同构成能力证据。我们将这一规则称为\textbf{章节路径约束的证据配对}。实现先查找单条完整声明，再按章节路径索引操作和产物，逐级回查祖先章节。这样可返回具体的两行证据，并排除仅在兄弟章节出现的输出格式。
+SkillContrast 选择能区分近似候选的文本片段\cite{contrast}。SCOPE 进一步考察同一篇文档中的两段文字能否共同构成能力证据。我们将这一规则称为\textbf{章节路径约束的证据配对}。实现先查找单条完整声明，再按章节路径索引操作和产物，逐级回查祖先章节。这样可返回具体的两行证据，并排除仅在兄弟章节出现的输出格式。
 
 对于同时指定操作和交付的要求 $r$，判别器寻找操作声明 $e_o$ 与交付声明 $e_d$。先按文档的 Markdown 标题层级定位各声明，再把同一行中的不同陈述分开。设 $p(e)$ 为声明所在的章节路径。正文的两处声明须同属一个工作流，或由一处所在的祖先章节提供通用规则，可写为
 \begin{equation}
@@ -107,23 +111,23 @@ SkillContrast 选择能区分近似候选的文本片段\cite{contrast}。PT 进
 
 设 $M(s)$ 为候选 $s$ 有据可查的能力，$C$ 为已覆盖集合。先按 $|M(s)\setminus C|$ 贪心排序，再在相同推荐数量下枚举候选集合并比较 $\left|\bigcup_{s\in S} M(s)\right|$。只有覆盖增加时才替换贪心组合。同增量下依次参考总匹配能力、待核对的条件、适用于当前任务的正向配对收益、任务顺序与文本相关性。能力仍有缺项时可提供备选并指出缺口。
 
-\textbf{何时需要枚举？} 设三项候选分别覆盖 $\{a,b\}$、$\{a,c\}$ 和 $\{b,d\}$。预算为二，首轮若按平局规则选中第一项，第二轮至多补足一项。改选后两项可覆盖四项。PT 在贪心结果已覆盖全部可达需求时直接返回，尚有可达缺项时才枚举同样大小的集合。对 $n\leq10$ 个候选，最多比较 $\binom{10}{5}=252$ 个集合。这里的最优性仅针对固定候选池中已核实能力的并集大小。
+\textbf{何时需要枚举？} 设三项候选分别覆盖 $\{a,b\}$、$\{a,c\}$ 和 $\{b,d\}$。预算为二，首轮若按平局规则选中第一项，第二轮至多补足一项。改选后两项可覆盖四项。SCOPE 在贪心结果已覆盖全部可达需求时直接返回，尚有可达缺项时才枚举同样大小的集合。对 $n\leq10$ 个候选，最多比较 $\binom{10}{5}=252$ 个集合。这里的最优性仅针对固定候选池中已核实能力的并集大小。
 
-\textbf{方法来源与贡献。} 轮询、BM25、贪心最大覆盖与组合枚举均为已有算法。STAR 对剩余需求的逐步处理启发了选择次序\cite{star}。PT 使用确定性集合运算。本文提出的证据配对规则决定哪些能力能计入集合，按需枚举纠正贪心遗漏，配对收益仅在适用条件相符时参与平局排序。第~\ref{sec:scoped-evaluation} 节测量前者的误配，后文的候选池模拟测量组合替换带来的覆盖变化。
+\textbf{方法来源与贡献。} 轮询、BM25、贪心最大覆盖与组合枚举均为已有算法。STAR 对剩余需求的逐步处理启发了选择次序\cite{star}。SCOPE 使用确定性集合运算。本文提出的证据配对规则决定哪些能力能计入集合，按需枚举纠正贪心遗漏，配对收益仅在适用条件相符时参与平局排序。第~\ref{sec:scoped-evaluation} 节测量前者的误配，后文的候选池模拟测量组合替换带来的覆盖变化。
 
-PT 的独立界面可展开六维评估及许可依据。接入 Agent 时，后端可从结构化结果选取名称、用途、原文链接、使用条件与能力缺项，交给宿主展示。宿主依据授权配置和运行任务。
+SCOPE 的独立界面可展开六维评估及许可依据。接入 Agent 时，后端可从结构化结果选取名称、用途、原文链接、使用条件与能力缺项，交给宿主展示。宿主依据授权配置和运行任务。
 
 \section{Agent 接入与实测}\label{sec:agent}
 
 \subsection{接入方式}
 
-Agent 的 \texttt{develop} 分支锁定 PT 1.9.3 的公开源码提交及归档哈希。Composer 的「寻找 Skill」向已认证的后端接口发送当前任务描述。后端调用独立 PT，完成检索、证据核查与排序，向输入框返回至多五项建议。推荐保留固定提交中的证据链接、使用条件和缺口。用户可针对未覆盖能力发起补查，其余任务要求和已选引用随输入保留。
+Agent 的 \texttt{develop} 分支锁定 PT 1.9.3 的公开源码提交及归档哈希。Composer 的「寻找 Skill」向已认证的后端接口发送当前任务描述。后端调用独立 SCOPE，完成检索、证据核查与排序，向输入框返回至多五项建议。推荐保留固定提交中的证据链接、使用条件和缺口。用户可针对未覆盖能力发起补查，其余任务要求和已选引用随输入保留。
 
 点击「加入本轮」生成可移除的引用标签，发送时将固定版链接附入该轮任务。用户也可以直接发送任务。近期使用区可再次选取已提交的公开引用与成功读取的本地 Skill。Agent 继续通过既有模型、权限和本地 SkillNet 路由执行。公开 Skill 引用表达用户的参考意图，安装和执行仍由宿主决定。
 
 \subsection{直接发送和本机验收}
 
-直接发送时，PT 根据宿主确认可用的工作流与附件类型给出路线。顺序 Mermaid、CSV 或 TSV 结构核对、统一文本补丁检查具备确定性验收器。满足输入契约时返回本机结果与校验回执，缺少输入时提示补齐。需要额外格式、布局、专用工具或显式选用公开 Skill 时，完整请求交回 Agent。SkillCore 对通用流程和专用调用分别测量的设计，为此分流提供了实验启发\cite{skillcore}。
+直接发送时，SCOPE 根据宿主确认可用的工作流与附件类型给出路线。顺序 Mermaid、CSV 或 TSV 结构核对、统一文本补丁检查具备确定性验收器。满足输入契约时返回本机结果与校验回执，缺少输入时提示补齐。需要额外格式、布局、专用工具或显式选用公开 Skill 时，完整请求交回 Agent。SkillCore 对通用流程和专用调用分别测量的设计，为此分流提供了实验启发\cite{skillcore}。
 
 2026 年 12 月 7 日，在运行 PT 1.9.1 的 Agent 本地版实际提交「用 Mermaid 画一张流程图：检出代码 $\rightarrow$ 测试 $\rightarrow$ 发布」。聊天页显示生成的 Mermaid 源码和本机回执，程序核对了 3 个节点及 2 条顺序连线，模型调用为 0。PT 1.9.3 的接口回归另外固定一个包含两条绘图指南的候选池。给定散点图 SVG 任务，1.9.2 返回两条，1.9.3 只保留在同一流程中说明散点图与 SVG 的条目，推荐卡附固定版本的操作证据链接。锁定依赖上的 22 项接口回归全部通过。
 
@@ -155,24 +159,24 @@ Point Cloud Processing Skill & 参考目录 & 三维点云配准 \\
 
 旧集成版对点云和 Mermaid 发布流程图均返回来源核查失败。升级到 PT 1.8.2 后，浏览器分别收到 3 项和 2 项推荐。点云结果中的 \path{cli-anything-cloudanalyzer} 来自实际完成的 DeepSeek 联网搜索。两次独立观察分别验证了模型联网与目录回退路径。版本间的平均速度还需控制网络与候选来源后多次测量。
 
-直接发送的常规问答调用 DeepSeek 一次，返回 288 个字符的三点回答，期间的 PT 查找请求为 0。点云案例验证到选取引用，两份点云的配准质量和误差尚未测量。
+直接发送的常规问答调用 DeepSeek 一次，返回 288 个字符的三点回答，期间的 SCOPE 查找请求为 0。点云案例验证到选取引用，两份点云的配准质量和误差尚未测量。
 
 \section{相关工作与比较口径}
 
 2026 年的相关研究分别关注检索匹配、组合覆盖、冲突和采用收益。SkillFlow 对约 3.5 万个 Skill 做分级检索，作者报告 SkillsBench 的 Pass@1 由 9.2\% 升至 16.4\%，Terminal-Bench 的任务效果未随使用率提升\cite{skillflow}。R3-Skill 提供中英查询、多个正确 Skill 和拒绝样本\cite{r3}。SameCapRisk-Bench v4 通过改变任务要求比较同类候选的适用性\cite{risk}。SkillContrast 选择能区分相近候选的正文片段用于重排\cite{contrast}。STAR 的逐步满足需求与 RaaS 的独立接口设计，分别为集合选择和产品接入提供参考\cite{star,raas}。
 
-Skill++ 用正文改写候选的差异与排除范围，减少近似 Skill 的替代和挤占\cite{skillpp}。PT 将正文约束落实到固定文档里的操作和交付证据。Skill Adapter 复查候选对当前子任务和输入的适用性\cite{skilladapter}，PT 在概览初筛与同版本包内复核阶段应用相同的证据条件。Pasha 等对同一 Skill 的组成部分逐项消融，SkillBuffBench 将任务、宿主和 Skill 使用条件作为配对因素\cite{skillcomponents,skillbuff}。据此，本文固定待判断的材料，逐项变更证据配对规则，并将文档对照和真实 Agent 接入分别测量。
+Skill++ 用正文改写候选的差异与排除范围，减少近似 Skill 的替代和挤占\cite{skillpp}。SCOPE 将正文约束落实到固定文档里的操作和交付证据。Skill Adapter 复查候选对当前子任务和输入的适用性\cite{skilladapter}，SCOPE 在概览初筛与同版本包内复核阶段应用相同的证据条件。Pasha 等对同一 Skill 的组成部分逐项消融，SkillBuffBench 将任务、宿主和 Skill 使用条件作为配对因素\cite{skillcomponents,skillbuff}。据此，本文固定待判断的材料，逐项变更证据配对规则，并将文档对照和真实 Agent 接入分别测量。
 
 \begin{table*}[!t]
 \centering\small
-\caption{主要相关工作、PT 的设计取舍和对比口径。}
+\caption{主要相关工作、SCOPE 的设计取舍和对比口径。}
 \label{tab:influence}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}YY@{}}
 \toprule
-工作 & PT 的设计取舍 & 可复核对照 \\
+工作 & SCOPE 的设计取舍 & 可复核对照 \\
 \midrule
 SkillFlow\cite{skillflow} & 逐级收窄候选，分别测检索与采用。 & 对方报告整任务效果。本文实测在线选型及局部产物。 \\
-R3-Skill\cite{r3,r3vthree} & 同查询度量首项命中、多项完整性。 & 在冻结库上复跑官方 v3 权重和 PT 检索基线。 \\
+R3-Skill\cite{r3,r3vthree} & 同查询度量首项命中、多项完整性。 & 在冻结库上复跑官方 v3 权重和 SCOPE 检索基线。 \\
 SameCapRisk、SkillContrast\cite{risk,contrast} & 用具体资源、操作和交付物区分相近候选。 & 用固定来源回放核对方向冲突与能力缺项。 \\
 SkillCorpus、SkillAudit\cite{corpus,audit} & 开源材料治理与以 Skill 为中心的评估。 & 输出版本、许可、说明证据及已登记的运行结果。 \\
 Toollery、SkillDAG\cite{toollery,dag} & 控制候选规模，保留能力与冲突。 & 在固定候选预算下核查证据与剩余需求。 \\
@@ -217,7 +221,7 @@ STAR、RaaS\cite{star,raas} & 按剩余需求选取候选，通过独立接口�
 
 \begin{table}[!ht]
 \centering\small
-\caption{固定排序后的首选或弃权正确池数。后三列依次接入原版 PT、共享词分支规则和编号分支规则。}
+\caption{固定排序后的首选或弃权正确池数。后三列依次接入原版 SCOPE、共享词分支规则和编号分支规则。}
 \label{tab:branch}
 \begin{tabularx}{\columnwidth}{@{}Yrrrr@{}}
 \toprule
@@ -261,7 +265,7 @@ STAR、RaaS\cite{star,raas} & 按剩余需求选取候选，通过独立接口�
 \end{tabularx}
 \end{table}
 
-原有误路由包括把「发布，然后导出 SVG」当成最后一个 Mermaid 节点并签发本机回执。新版识别附加要求并保留完整请求。表~\ref{tab:local-routing} 中，应交给宿主却进入本机执行的次数从 11 降至 0。1.9.3 复跑仍通过 63 条用例，核对了 24 个本机结果。软件回归另通过 221 项 PT 测试和 22 项 Agent 接口测试。上述对照衡量文档适用性、路由选择或局部产物，各自的计分单位保持明确。
+原有误路由包括把「发布，然后导出 SVG」当成最后一个 Mermaid 节点并签发本机回执。新版识别附加要求并保留完整请求。表~\ref{tab:local-routing} 中，应交给宿主却进入本机执行的次数从 11 降至 0。1.9.3 复跑仍通过 63 条用例，核对了 24 个本机结果。软件回归另通过 221 项 SCOPE 测试和 22 项 Agent 接口测试。上述对照衡量文档适用性、路由选择或局部产物，各自的计分单位保持明确。
 
 \section{公开检索实验}\label{sec:closed}
 
@@ -325,7 +329,7 @@ R3 v3 本地复现 & 72.09 & 81.58 & 91.75 & 28.12 \\
 
 \section{历史在线任务与公开效果验证}
 
-PT 1.6.0 的在线验收涵盖文档转换、公式、GPU 数据操作、网页表单和无匹配格式。验收脚本记录所需能力、示范来源和开发中发现的方向反例。通过表示输出满足该任务的说明证据或预期弃权。每次真实搜索 skills.sh，再核对固定 GitHub 版本。记录目录首查询前三、PT 的排除原因和无法完整核查的来源。
+PT 1.6.0 的在线验收涵盖文档转换、公式、GPU 数据操作、网页表单和无匹配格式。验收脚本记录所需能力、示范来源和开发中发现的方向反例。通过表示输出满足该任务的说明证据或预期弃权。每次真实搜索 skills.sh，再核对固定 GitHub 版本。记录目录首查询前三、SCOPE 的排除原因和无法完整核查的来源。
 
 \begin{table}[!ht]
 \centering\small
@@ -345,7 +349,7 @@ Word、PPTX & 有编辑 Word 或生成演示文稿的证据。 \\
 \end{tabularx}
 \end{table}
 
-最终八项均满足表~\ref{tab:live} 的说明覆盖或弃权条件，三个指定公开参考均出现。七个任务共返回 20 项建议，无匹配格式返回空集合。目录首查询原始前三共 24 个位置，其中 9 个按 PT 的任务与许可规则排除，5 个未取得完整核查。该计数用于衡量绕过核查时会看到哪些候选，分母含重复条目。实测中位时间 11.02 秒，最大 18.49 秒，均包含公开搜索及 GitHub 读取。八项未开启付费模型。
+最终八项均满足表~\ref{tab:live} 的说明覆盖或弃权条件，三个指定公开参考均出现。七个任务共返回 20 项建议，无匹配格式返回空集合。目录首查询原始前三共 24 个位置，其中 9 个按 SCOPE 的任务与许可规则排除，5 个未取得完整核查。该计数用于衡量绕过核查时会看到哪些候选，分母含重复条目。实测中位时间 11.02 秒，最大 18.49 秒，均包含公开搜索及 GitHub 读取。八项未开启付费模型。
 
 早期试用曾把飞书表格当作离线候选，也把以 Excel 为输入的转换器误判为可生成 Excel。修正后，在离线复测中推荐可提取表格的 PDF Skill 和可生成工作簿的 XLSX Skill，并排除需联网的飞书表格。浏览器测试中推荐 Playwright CLI，并排除用途不符的同类工具。规则对非标准表述的漏检率仍需要独立标注验证。
 
@@ -371,7 +375,7 @@ PPTX 生成 & PPTX Nova & 6/3 & 7.88 \\
 
 表~\ref{tab:observed} 中的耗时主要来自拉取固定版本。搜索耗时约 0.95 至 2.06 秒，核查约 6.72 至 17.45 秒。目录名和来源会改变，延迟是本次网络环境下的观测。对已取得清单但缺少所需依赖的候选，用户可直接查看筛除原因。
 
-在 cuDF 分组案例，PT 匹配 NVIDIA 指南提交 \texttt{252ba53487b7}，提示 GPU 和驱动要求。作者的 \path{BENCHMARK.md} 对 13 项 Codex k8s-sandbox 任务报告效果从 88.5\% 到 92.1\%，正确性均为 100\%。脚本直接读取固定版报告，核对 92.1 分和 13 项任务一致\cite{nvidia}。该结果属于原作者的任务环境。
+在 cuDF 分组案例，SCOPE 匹配 NVIDIA 指南提交 \texttt{252ba53487b7}，提示 GPU 和驱动要求。作者的 \path{BENCHMARK.md} 对 13 项 Codex k8s-sandbox 任务报告效果从 88.5\% 到 92.1\%，正确性均为 100\%。脚本直接读取固定版报告，核对 92.1 分和 13 项任务一致\cite{nvidia}。该结果属于原作者的任务环境。
 
 \section{PT 1.7.0 的历史对照}
 
@@ -425,7 +429,7 @@ PlantUML、Plotly 和 Playwright 的首选改善可由核查层取得。Matplotl
 
 \href{\ptRepo/blob/main/scripts/evaluate_pt_structure.py}{结构干预脚本}和\href{\ptRepo/blob/main/docs/results/pt-structure-replay.json}{逐池结果}提供候选顺序、筛选索引与标签。本轮 R3 复核读取已校验的官方权重推理分数，重新计算全部查询的指标。SkillsBench 使用公开记录复算，未重新调用模型。
 
-PT 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/main/docs/figures/pt-framework-v1.9.3.pptx}{可编辑机制图}和实验脚本。扩展前的基线使用 \href{\ptRepo/tree/\ptRelease}{PT 1.9.3 固定提交}。\href{\agentRepo}{Agent 产品仓库}与 \href{\agentRepo/blob/\agentRelease/docs/pt-chat-recommendations.md}{固定版接入说明}提供宿主代码、启动方式与验证记录。
+SCOPE 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/main/docs/figures/scope-framework.svg}{可编辑机制图}和实验脚本。扩展前的基线使用 \href{\ptRepo/tree/\ptRelease}{PT 1.9.3 固定提交}。\href{\agentRepo}{Agent 产品仓库}与 \href{\agentRepo/blob/\agentRelease/docs/pt-chat-recommendations.md}{固定版接入说明}提供宿主代码、启动方式与验证记录。
 
 \href{\ptRepo/blob/\ptRelease/docs/results/pt-scoped-evidence-1.9.3.json}{逐例证据、消融和目录回放}保存 77 条判定的标签、文档哈希和证据链接。两版可用同一 \href{\ptRepo/blob/\ptRelease/scripts/evaluate_pt_evidence_scope.py}{评估脚本}复跑。\href{\ptRepo/blob/main/docs/results/pt-xinxin-live-2026-11-28.json}{历史浏览器记录}保存候选和交互观测。\href{\ptRepo/tree/main/docs/results}{完整实验索引}包括 R3 全量与分组实验、PT 1.7.0 回放及公开执行记录复算。
 

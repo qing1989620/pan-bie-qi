@@ -4,7 +4,7 @@
 
 ## 任务到推荐
 
-[中文双栏论文与 Agent 接入案例](pt-framework-study.pdf) · [PT 可编辑机制图](figures/pt-framework-v1.9.3.pptx) · [机制图矢量 PDF](figures/pt-framework-v1.9.3.pdf)
+[中文双栏论文与 Agent 接入案例](SCOPE-paper.pdf) · [SCOPE 可编辑机制图](figures/scope-framework.svg) · [机制图矢量 PDF](figures/scope-framework.pdf)
 
 | 模块 | 输入 | 返回 |
 | --- | --- | --- |
@@ -138,4 +138,4 @@ python scripts/evaluate_pt_live.py --base http://127.0.0.1:8853 --output tmp/pt-
 - [1.6.0 在线任务记录](results/pt-live-integration.json)
 - [1.7.0 方法复现、对照和失败案例](pt-2026-iteration.md)
 - [Xinxin Agent 1.8.3 点云案例与证据链接](results/pt-xinxin-live-2026-11-28.json)
-- [论文及设计依据](pt-framework-study.pdf)
+- [论文及设计依据](SCOPE-paper.pdf)
