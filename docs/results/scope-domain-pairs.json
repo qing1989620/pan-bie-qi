@@ -1,0 +1,69 @@
+{
+  "task": "数据分析",
+  "cases": [
+    {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/explore-data",
+      "category": "exploration",
+      "sha256": "af7590fa616360259da712b5ede5f79b817beb854c47a465f95774354988e8a2",
+      "untyped": [],
+      "typed": [
+        "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/explore-data/SKILL.md#L3"
+      ]
+    },
+    {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/analyze",
+      "category": "exploration",
+      "sha256": "4ee816363d944c7a959e43384576d979a414f37fff7071c0bfb8935aae10143e",
+      "untyped": [],
+      "typed": [
+        "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/analyze/SKILL.md#L3"
+      ]
+    },
+    {
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/exploratory-data-analysis",
+      "category": "exploration",
+      "sha256": "955c4cefa49106dd03b55cbd62603bab2d2fb678e627dd452ba62040c7128484",
+      "untyped": [],
+      "typed": [
+        "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/exploratory-data-analysis/SKILL.md#L3"
+      ]
+    },
+    {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/data-visualization",
+      "category": "related",
+      "sha256": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d",
+      "untyped": [],
+      "typed": []
+    },
+    {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/validate-data",
+      "category": "related",
+      "sha256": "1e424822043480375b80aef9416227b1c8083af749ca536568716265f79ca54b",
+      "untyped": [],
+      "typed": []
+    },
+    {
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/statistical-analysis",
+      "category": "related",
+      "sha256": "91a15cfc144efffcd622b09827362a73993a3ff30e3a78114801832477c9f8a0",
+      "untyped": [],
+      "typed": []
+    },
+    {
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/statistical-analysis",
+      "category": "related",
+      "sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997",
+      "untyped": [],
+      "typed": []
+    },
+    {
+      "url": "https://github.com/aj-geddes/useful-ai-prompts/tree/3f5182cfd739fc113f4af5244a1cf342ad7f7911/skills/exploratory-data-analysis",
+      "category": "exploration",
+      "sha256": "a16fcb3ebd676a27ae08d6f60bc4a78149b92530fba4d71ddb1de16f8b56437f",
+      "untyped": [],
+      "typed": [
+        "https://github.com/aj-geddes/useful-ai-prompts/blob/3f5182cfd739fc113f4af5244a1cf342ad7f7911/skills/exploratory-data-analysis/SKILL.md#L3"
+      ]
+    }
+  ]
+}
