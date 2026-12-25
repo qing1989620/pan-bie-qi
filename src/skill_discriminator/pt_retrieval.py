@@ -359,6 +359,58 @@ class Task:
     ranking_text: str
 
 
+# Domain queries are discovery intents, not promises to perform every subtask.
+_DATA = r"数据分析|分析数据|数据探索|探索性分析|\b(?:data[- ](?:analysis|analytics)|exploratory (?:data )?analysis|explore[- ]data|analyse data|analyze data|EDA)\b"
+_STATS = r"统计分析|描述统计|描述性统计|假设检验|\b(?:statistical (?:methods|analysis|tests?)|summary statistics|descriptive stat(?:istic)?s|hypothesis testing)\b"
+_VIZ = r"数据可视化|可视化数据|\b(?:data visuali[sz]ations?|visuali[sz]e data|create (?:effective )?charts?)\b"
+_MATH = r"数学建模|\b(?:mathematical model(?:l?ing|s?)|math model(?:l?ing)?|CUMCM)\b"
+_CLEAN = r"数据清洗|清洗数据|\b(?:data clean(?:ing|sing)|clean(?:ing)? (?:a |the )?data(?:sets?)?)\b"
+_DOMAIN = r"数据|统计|建模|\b(?:data|dataset|datasets|statistical|statistics|pandas|EDA|CUMCM|mathematical)\b"
+_ANALYSIS = requirement("data_analysis", "探索与分析数据", "exploratory data analysis",
+                        _DATA + r"|分析.{0,6}数据|explore a dataset|profile a dataset|answer data questions", context=_DOMAIN)
+_STATISTICS = requirement("data_statistics", "统计分析", "statistical analysis", _STATS, context=_DOMAIN)
+_VISUAL = requirement("data_visualization", "数据可视化", "data visualization", _VIZ, context=_DOMAIN)
+_MODEL = requirement("math_modeling", "数学建模", "mathematical modeling", _MATH, context=_DOMAIN)
+_CLEANING = requirement("data_cleaning", "清洗数据", "data-cleaning", _CLEAN, context=_DOMAIN)
+
+
+def _domain_plan(text: str) -> tuple[list[Requirement], list[str]]:
+    """Expand search terms separately from what the user actually requested."""
+    found, extra = [], []
+    def asks(pattern):
+        return re.search(pattern, text, re.IGNORECASE)
+
+    if asks(r"(?:不要|无需|不用|不做|不需要|不涉及|without |exclude )"):
+        return [], []
+    if asks(_MATH):
+        found.append(_MODEL)
+        extra.extend(["数学建模", "math modeling"])
+    if asks(_DATA + r"|分析.{0,6}数据") and not asks(_STATS):
+        found.append(_ANALYSIS)
+        extra.extend(["data analysis", "数据分析"])
+    if asks(_STATS):
+        found.append(_STATISTICS)
+    if asks(_VIZ) or (asks(r"数据|统计|分析") and asks("可视化")):
+        found.append(_VISUAL)
+    if asks(_CLEAN + r"|清洗.{0,8}(?:CSV|表格)"):
+        found.append(_CLEANING)
+        extra.append("data cleaning")
+    for pattern, item in (
+        (r"缺失值|空值|missing values?", requirement("data_missing", "检查缺失值", "data profiling",
+         r"缺失值|空值|\b(?:missing (?:values?|data)|null (?:counts?|rates?|values?)|isna|isnull)\b", context=_DOMAIN)),
+        (r"重复行|重复记录|duplicate rows?", requirement("data_duplicates", "检查重复行", "data quality",
+         r"重复行|重复记录|\b(?:duplicate (?:rows?|records?)|duplicated|drop_duplicates)\b", context=_DOMAIN)),
+    ):
+        if asks(pattern):
+            found.append(item)
+    if found:
+        for tool in ("pandas", "CSV"):
+            if asks(rf"\b{tool}\b"):
+                found.append(requirement("data_" + tool.lower(), f"涉及 {tool}", tool.lower(),
+                                         rf"\b{tool}\b", context=_DOMAIN))
+    return found, extra
+
+
 def plan(task: str) -> Task:
     normalized = " ".join(task.split())
     normalized = re.sub(
@@ -409,6 +461,8 @@ def plan(task: str) -> Task:
             found.append(implementation)
     typed, wider_queries = _typed_requirements(normalized)
     found.extend(typed)
+    if not found:
+        found, wider_queries = _domain_plan(normalized)
     queries = list(dict.fromkeys([*(item.query for item in found), *wider_queries]))
     if not queries:
         words = re.findall(r"[A-Za-z][A-Za-z0-9.+-]{1,23}", normalized)

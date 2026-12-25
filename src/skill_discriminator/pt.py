@@ -69,6 +69,39 @@ def _publish_evidence(files, number, source):
     return item
 
 
+def _pandas_example(raw: str) -> dict[str, int]:
+    """Read one fenced example; never run code or join different examples."""
+    best = {}
+    opener = None
+    block = {}
+    alias = ""
+    for number, line in enumerate(raw.splitlines(), 1):
+        if opener is None:
+            opener = re.fullmatch(r"\s*([~]{3,}|[\x60]{3,})(.*)", line)
+            if opener:
+                block, alias = {}, ""
+            continue
+        if line.strip() == opener[1]:
+            if len(block) > len(best):
+                best = block
+            opener = None
+            continue
+        if opener[2].strip().lower() not in {"py", "python", "python3"}:
+            continue
+        imp = re.fullmatch(r"import pandas(?: as (\w+))?", line.strip())
+        if imp:
+            alias = imp[1] or "pandas"
+            block["data_pandas"] = number
+        elif alias and not line.lstrip().startswith("#"):
+            if re.match(rf"^\s*\w+\s*=\s*{re.escape(alias)}\.read_csv\(", line):
+                block.setdefault("data_csv", number)
+            if re.search(r"\.\s*duplicated\(", line):
+                block.setdefault("data_duplicates", number)
+            if re.search(r"\.(?:isna|isnull)\(", line):
+                block.setdefault("data_missing", number)
+    return best
+
+
 def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[list[dict], set[str]]:
     raw = files["SKILL.md"]
     header = HEADER.match(raw)
@@ -80,6 +113,7 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
     scoped_sdk = {name for name in sdk_names if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", doc.name, re.IGNORECASE)}
     sdk_requested = any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", task.text, re.IGNORECASE) for name in scoped_sdk)
     matched, excluded_facets = [], set()
+    example = _pandas_example(raw) if any(r.id == "data_pandas" for r in task.requirements) else {}
     for item in task.requirements:
         domain = item.context or DOMAIN.get(item.id)
         if item.id in {"mermaid", "plantuml"} and any(
@@ -102,6 +136,11 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
         ):
             excluded_facets.add(item.id)
             continue
+        if item.id.startswith("data_") or item.id == "math_modeling":
+            if not domain.search(synopsis):
+                continue
+            if re.search(r"不支持|无法|不适用|不能|does not|not for|not supported|cannot|no support", synopsis, re.I) and item.evidence.search(synopsis):
+                continue
         if item.output:
             pair = paired_evidence(item, claims, synopsis)
             if pair is None:
@@ -115,11 +154,21 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
             ), None)
             output = None
             if support is None:
+                support = example.get(item.id)
+            if support is None:
                 continue
         witness = {"id": item.id, "label": item.label, "evidence": _publish_evidence(files, support, source)}
         if output is not None and output != support:
             witness["output_evidence"] = _publish_evidence(files, output, source)
         matched.append(witness)
+    if any(r.id.startswith("data_") or r.id == "math_modeling" for r in task.requirements):
+        # A file format or tool alone must never count as task evidence.
+        if not any(m["id"] not in {"data_pandas", "data_csv"} for m in matched):
+            matched.clear()
+        if any(r.id == "data_pandas" for r in task.requirements) and not any(
+            m["id"] == "data_pandas" for m in matched
+        ):
+            matched.clear()
     if not task.requirements:
         query_terms = set(terms(task.ranking_text))
         if len(query_terms) >= 2:
@@ -168,6 +217,8 @@ def _assess_candidate(candidate: Candidate, source: dict, task: Task, environmen
         notes.append(explicit_network)
     if hardware:
         notes.append("核对 NVIDIA GPU、驱动和所需软件版本")
+    if any(m["id"] == "data_pandas" for m in fit):
+        notes.append("仅核对文档与示例，未运行代码或验证实际数据")
     if not task.requirements:
         notes.append("说明与任务有关键词重合，采用前请确认具体输入和产出")
     if unsupported and fit:

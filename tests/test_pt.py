@@ -538,3 +538,42 @@ def test_deepseek_planner_accepts_terms_and_discards_urls(monkeypatch):
     terms, metadata = pt_model.suggestions("识别扫描 PDF", requested=True)
     assert terms == ["pdf ocr"]
     assert metadata["state"] == "used" and metadata["calls"] == 1 and metadata["tokens"] == 83
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("数据分析", {"data_analysis"}),
+    ("帮我分析销售数据", {"data_analysis"}),
+    ("数学建模", {"math_modeling"}),
+    ("数据分析和可视化", {"data_analysis", "data_visualization"}),
+    ("统计分析", {"data_statistics"}),
+    ("用 pandas 清洗 CSV，统计缺失值和重复行",
+     {"data_cleaning", "data_missing", "data_duplicates", "data_pandas", "data_csv"}),
+])
+def test_domain_plan_keeps_requested_scope(query, expected):
+    task = plan(query)
+    assert {r.id for r in task.requirements} == expected
+    assert pt_discovery._seeds(task)
+    assert any(q.isascii() for q in task.queries)
+
+
+@pytest.mark.parametrize("query, description, expected", [
+    ("数据分析", "Explore a dataset to identify anomalies and missing values.", True),
+    ("数据分析", "Perform exploratory data analysis for tabular inputs.", True),
+    ("数据分析", "Collect raw data for transfer to storage.", False),
+    ("数据分析", "Does not support data analysis.", False),
+    ("数学建模", "Domain modeling for software engineering.", False),
+    ("数学建模", "Mathematical modeling for real-world problems.", True),
+    ("用 pandas 清洗 CSV", "Use pandas to read CSV files.", False),
+    ("用 pandas 清洗 CSV", "Use R for data cleaning of CSV files.", False),
+])
+def test_domain_evidence_is_not_just_a_keyword(monkeypatch, query, description, expected):
+    install_collection(monkeypatch, guide=snapshot("guide", description, "Check input first."))
+    report = pt.recommend(query, {}, limit=3, search_online=False, use_model=False)
+    assert bool(report["recommendations"]) is expected
+
+
+def test_pandas_example_stays_in_one_block():
+    code = "~~~python\nimport pandas as pd\nx = pd.read_csv('input.csv')\n~~~\n"
+    other = "~~~python\nprint(x.duplicated())\n~~~"
+    assert pt._pandas_example(code + other) == {"data_pandas": 2, "data_csv": 3}
+    assert pt._pandas_example(code.replace("python", "text")) == {}

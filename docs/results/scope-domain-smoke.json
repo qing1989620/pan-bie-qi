@@ -1,0 +1,227 @@
+{
+  "protocol": "fixed GitHub references, live package reads, no model or directory search",
+  "cases": [
+    {
+      "task": "用 pandas 清洗 CSV，统计缺失值和重复行",
+      "queries": [
+        "data-cleaning",
+        "data profiling",
+        "data quality"
+      ],
+      "requirements": [
+        {
+          "id": "data_cleaning",
+          "label": "清洗数据",
+          "covered": true
+        },
+        {
+          "id": "data_missing",
+          "label": "检查缺失值",
+          "covered": true
+        },
+        {
+          "id": "data_duplicates",
+          "label": "检查重复行",
+          "covered": true
+        },
+        {
+          "id": "data_pandas",
+          "label": "涉及 pandas",
+          "covered": true
+        },
+        {
+          "id": "data_csv",
+          "label": "涉及 CSV",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "insufficient_task_evidence": 2,
+        "license_unconfirmed": 1,
+        "conditional": 1
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/aj-geddes/useful-ai-prompts/blob/3f5182cfd739fc113f4af5244a1cf342ad7f7911/skills/data-cleaning-pipeline/SKILL.md",
+          "matches": [
+            "data_cleaning",
+            "data_missing",
+            "data_duplicates",
+            "data_pandas",
+            "data_csv"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "数据分析",
+      "queries": [
+        "exploratory data analysis",
+        "data analysis",
+        "数据分析"
+      ],
+      "requirements": [
+        {
+          "id": "data_analysis",
+          "label": "探索与分析数据",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "eligible": 3
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/exploratory-data-analysis/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        },
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/analyze/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        },
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/explore-data/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "数学建模",
+      "queries": [
+        "mathematical modeling",
+        "数学建模",
+        "math modeling"
+      ],
+      "requirements": [
+        {
+          "id": "math_modeling",
+          "label": "数学建模",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "eligible": 1
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/Taron0323/CUMCM-2026-SKILL-Auto-Mathematical-Modeling-Workflow/blob/cabe3ea9c668dfbe98933cd310a7d7342d962484/SKILL.md",
+          "matches": [
+            "math_modeling"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "数据分析和可视化",
+      "queries": [
+        "exploratory data analysis",
+        "data visualization",
+        "data analysis"
+      ],
+      "requirements": [
+        {
+          "id": "data_analysis",
+          "label": "探索与分析数据",
+          "covered": true
+        },
+        {
+          "id": "data_visualization",
+          "label": "数据可视化",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "eligible": 4
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/exploratory-data-analysis/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        },
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/data-visualization/SKILL.md",
+          "matches": [
+            "data_visualization"
+          ]
+        },
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/analyze/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        },
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/explore-data/SKILL.md",
+          "matches": [
+            "data_analysis"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "统计分析",
+      "queries": [
+        "statistical analysis"
+      ],
+      "requirements": [
+        {
+          "id": "data_statistics",
+          "label": "统计分析",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "eligible": 2
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/statistical-analysis/SKILL.md",
+          "matches": [
+            "data_statistics"
+          ]
+        },
+        {
+          "source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/statistical-analysis/SKILL.md",
+          "matches": [
+            "data_statistics"
+          ]
+        }
+      ]
+    },
+    {
+      "task": "数据清洗",
+      "queries": [
+        "data-cleaning",
+        "data cleaning"
+      ],
+      "requirements": [
+        {
+          "id": "data_cleaning",
+          "label": "清洗数据",
+          "covered": true
+        }
+      ],
+      "counts": {
+        "insufficient_task_evidence": 2,
+        "license_unconfirmed": 1,
+        "eligible": 1
+      },
+      "recommendations": [
+        {
+          "source": "https://github.com/aj-geddes/useful-ai-prompts/blob/3f5182cfd739fc113f4af5244a1cf342ad7f7911/skills/data-cleaning-pipeline/SKILL.md",
+          "matches": [
+            "data_cleaning"
+          ]
+        }
+      ]
+    }
+  ]
+}

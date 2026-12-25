@@ -51,6 +51,23 @@ class Candidate:
 
 # Checked entry points complement live search when a relevant provider is absent from the first search page.
 SEEDS = (
+    (("data_cleaning", "data_missing", "data_duplicates"),
+     "https://github.com/aj-geddes/useful-ai-prompts/tree/3f5182cfd739fc113f4af5244a1cf342ad7f7911/skills/data-cleaning-pipeline"),
+    (("data_cleaning", "data_missing", "data_duplicates"),
+     "https://github.com/magnus919/agent-skills/tree/6308548cb7f53eacd5ab5feddd9e798e68457178/data-cleaning"),
+    (("data_cleaning", "data_missing", "data_duplicates"),
+     "https://github.com/genspark-ai/genoffice/tree/8363d1b27f7ea252d0a230e79f200760ae284b5f/skills/recommended/data-cleaning"),
+    (("data_analysis", "data_cleaning", "data_missing", "data_duplicates"),
+     "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/explore-data"),
+    (("data_visualization",),
+     "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/data-visualization"),
+    (("data_statistics",),
+     "https://github.com/K-Dense-AI/scientific-agent-skills/tree/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/statistical-analysis"),
+    (("data_analysis",),
+     "https://github.com/K-Dense-AI/scientific-agent-skills/tree/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/exploratory-data-analysis"),
+    (("data_analysis",), "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/analyze"),
+    (("data_statistics",), "https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data/skills/statistical-analysis"),
+    (("math_modeling",), "https://github.com/Taron0323/CUMCM-2026-SKILL-Auto-Mathematical-Modeling-Workflow/blob/cabe3ea9c668dfbe98933cd310a7d7342d962484/SKILL.md"),
     (("pdf", "pdf_table", "pdf_text", "ocr"),
      "https://github.com/NousResearch/hermes-agent/tree/a15b9710395aa1c4858fb6dd9e4c5014c5ced4e9/skills/productivity/pdf"),
     (("pdf", "pdf_table", "pdf_text", "ocr"),
