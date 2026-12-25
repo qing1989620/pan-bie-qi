@@ -1,0 +1,153 @@
+\documentclass[UTF8,fontset=fandol,12pt]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=21mm,bottom=21mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,graphicx,fancyhdr,amsmath}
+\usepackage[table]{xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{navy}{HTML}{153447}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{plum}{HTML}{593E78}
+\definecolor{grey}{HTML}{496478}
+\definecolor{pale}{HTML}{EFF5F6}
+\definecolor{mist}{HTML}{E5F4EF}
+\definecolor{light}{HTML}{DBE5E9}
+\hypersetup{pdftitle={SCOPE 开源技能推荐调研报告：市场能力、论文对照与实证边界},urlcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{navy}SCOPE\quad\textcolor{jade}{研究与产品调研}}
+\fancyhead[R]{\small\color{grey}开源技能检索、判别与推荐 \quad 2026.12.25}
+\fancyfoot[L]{\small\color{grey}SCOPE 1.9.4 \quad / \quad 公开资料与本地实验记录}
+\fancyfoot[R]{\color{navy}\bfseries \thepage\ / 6}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.36}
+\linespread{1.12}\raggedbottom\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\titleline}[3]{{\small\color{jade}\bfseries #1}\par\vspace{2pt}{\fontsize{21}{27}\selectfont\bfseries\color{navy}#2\par}\vspace{2pt}{\color{grey}#3\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}{\large\bfseries\color{navy}#1}\par}
+\newcommand{\tagg}[1]{\textcolor{jade}{\bfseries #1}}
+\newcommand{\note}[1]{\par{\small\color{grey}#1\par}}
+\newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{\color{navy}#1}}\par\endgroup}
+\newcommand{\thd}{\rowcolor{navy}}
+\newcommand{\wh}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\urlx}[2]{\href{#1}{\textbf{#2}}}
+\newcommand{\repo}{https://github.com/qing1989620/pan-bie-qi}
+\newcommand{\artifact}[2]{\href{\repo/blob/c60730df2c2b744bad84645c20b0cdd9ecb7f579/docs/results/#1.json}{#2}}
+\newcommand{\rad}{https://github.com/changchangidea-oss/SkillRadar/blob/7d01ca56e563993e6cc8b1daf79e1ee315e16c8d}
+\newcommand{\stat}[3]{\begin{minipage}[t]{.312\linewidth}\color{#1}\fontsize{23}{26}\selectfont\bfseries #2\par\small\mdseries\color{grey}#3\end{minipage}}
+\begin{document}\color{navy}
+\titleline{01 \quad 核心结论}{开源技能推荐市场与 SCOPE 的竞争位置}{调研覆盖 6 个公开产品或开源项目、8 项代表性研究，以及 SCOPE 的固定样本、模拟实验与智能体试用记录。}
+\panel{\textbf{同类产品和论文均已出现。} SkillRadar 已能根据任务给出互补推荐及理由，SkillSelect-Serve 也已将技能推荐建模为约束下的组合选择。SCOPE 最值得验证的贡献是把文档内部的工作流边界纳入能力判断，并允许推荐器撤换首项，纠正局部选择造成的覆盖损失。}
+\sub{三项结果，分别回答三个问题}
+\medskip
+\stat{jade}{2/5 → 0/5}{公开负例被误判为支持的数量。两个版本都识别出 9/10 个正例。}\hfill
+\stat{plum}{4.39\%}{在 27,000 个模拟池中，必须撤换贪心首项才能达到最大覆盖的池占比。}\hfill
+\stat{navy}{54.38}{历史词法融合基线的首项命中率落后本地复测 R3 模型的百分点。}
+\par\medskip
+\sub{可主张的优势与尚未成立的结论}
+{\small\begin{tabularx}{\linewidth}{@{}Z{26mm}YY@{}}
+\thd\wh{比较对象}&\wh{数据支持的判断}&\wh{仍需验证}\\
+旧版判别器 & 同一批公开材料判对 12/15 → 14/15。两个误推被纠正，漏判仍有一个。& 公开样本小，差值的重采样区间包含零。\\
+\rowcolor{pale}逐轮贪心选择 & 允许替换任意位置后，五组模拟的 27,000 个候选池中有 1,565 个覆盖增加。& 模拟按需求等权计数，未测执行成本和产物质量。\\
+公开推荐系统 & 可从来源版本、证据行、未满足需求追溯推荐理由。已有项目也提供可解释推荐。& 缺少统一任务与候选池下的产品横评，无法确定产品排名。\\
+\rowcolor{pale}强检索模型 & R3 检索模型在冻结基准上优势明显。SCOPE 的核查环节可与强检索器组合。& 未验证组合能否兼顾召回、拒绝错误候选和响应速度。\\
+\bottomrule\end{tabularx}}
+\sub{面向课题汇报的建议}
+将研究问题聚焦为“工作流证据能否降低错误推荐，并在有限名额内保留有效覆盖”。产品上优先补强跨语言召回和同名候选辨识。研究上优先比较同一检索器开启与关闭证据核查的效果。
+\note{口径：第 2 页为官方功能与源码核查，第 3 页为论文作者报告，第 4 至 5 页为本项目实测与新增模拟，第 6 页为应用边界和对照方案。文中绿色链接可直接打开原始来源。}
+\newpage
+\titleline{02 \quad 市场调研}{最接近的产品已经做到哪一步}{按用户从提出任务、选择技能到验证收益的顺序，核对产品文档、公开代码及基准记录。未披露的实现一律保留未知。}
+{\small\begin{tabularx}{\linewidth}{@{}Z{34mm}YY@{}}
+\thd\wh{产品或项目}&\wh{官方材料可确认的能力}&\wh{与 SCOPE 的关系}\\
+\urlx{\rad/README.md}{SkillRadar}\newline 开源技能路由 & 从任务推荐前三项，展示匹配信号、质量、安全等级和来源。离线注册表支持互补重排。& 功能重合度最高。公开网页排序代码保留首项。SCOPE 可在覆盖增加时重选首项。\\
+\rowcolor{pale}\urlx{https://github.com/buildbetter-app/skillrank}{SkillRank}\newline 开源命令行工具 & 按项目技术栈推荐；支持哈希校验安装和本机有无技能配对试验，记录成功、时间、成本。& 实际执行评测更直接。SCOPE 侧重选用前逐需求举证，尚未在同一任务集比较。\\
+\urlx{https://github.com/JasperHye/skill-recommender}{Skill Recommender}\newline 智能体扩展 & 支持按需寻找、评估公开技能，也可订阅定期推荐。& 与主动查找入口重合。SCOPE 另外展示未覆盖要求，允许用户围绕缺项补查。\\
+\rowcolor{pale}\urlx{https://www.skills.sh/vercel-labs/skills/find-skills}{Vercel skills.sh}\newline 目录与命令行 & 查找与安装技能，另有\href{https://www.skills.sh/docs/api}{多方安全审计接口}。部分审计在首次安装后生成。& 也是 SCOPE 的上游来源。审计结果和任务是否适用属于不同证据。\\
+\urlx{https://skillsmp.com/changelog}{SkillsMP}\newline 公共目录 & 官方变更记录说明当前公开搜索采用关键词与筛选，原 Cloudflare 语义搜索已停用。& 适合浏览与筛选。SCOPE 额外对候选包中的声明进行任务条件核查。\\
+\rowcolor{pale}\urlx{https://docs.openclaw.ai/clawhub/how-it-works}{OpenClaw ClawHub}\newline 技能注册表 & 支持公开搜索、版本发布、包详情及下载，并展示安全扫描与审核状态。& 版本与分发治理已有成熟实现。SCOPE 的研究重点是选择依据和能力边界。\\
+\bottomrule\end{tabularx}}
+\sub{为什么选择 SkillRadar 作为产品对照}
+在所查的 \href{\rad/assets/web-router.js\#L424}{SkillRadar 网页路由源码}中，\texttt{diversify} 先保留排序第一项，再从达到分数门槛的候选中选择后续项。它奖励未覆盖信号，惩罚相似候选和相同来源。该设计保留了首项相关性与来源多样性。SCOPE 的\href{\repo/blob/2254af388acbb23e9384aa062b04889b5b7501cb/src/skill_discriminator/pt.py\#L267}{组合复核代码}允许撤销早先选择，但仅以等权覆盖数作为替换条件。
+\panel{\textbf{关键区别是首项能否撤换。} 两者都考虑互补性。第 5 页把首项固定在同一个起点，再测量释放这一约束的收益。该实验只隔离一个设计选择，不等于复现 SkillRadar 的评分体系。}
+\note{SkillRadar 的\href{\rad/data/router-benchmark-latest.json}{公开基准快照}记录 7/7 个自定义案例通过。任务和判定条件不同，不能与 SCOPE 的 8 个公开候选池按百分比排位。其余产品按公开说明核查，未逐款安装或测试。}
+\newpage
+\titleline{03 \quad 学术调研}{已有研究覆盖了推荐、组合与执行评估}{下表各项数字均取自相应论文，使用各自的指标和基准。论文标题或方法名可点击查看原文。}
+{\small\begin{tabularx}{\linewidth}{@{}Z{35mm}YY@{}}
+\thd\wh{代表性工作}&\wh{原论文的方法与结果}&\wh{对 SCOPE 的含义}\\
+\urlx{https://arxiv.org/html/2607.00011v2}{SkillSelect-Serve}\newline Zheng 等，预印本 v2 & 从 35,353 个技能构建注册表，评估 586 个请求。以三项为限，命中率由 88.64\% 升至 90.91\%。& 与整体目标最接近。论文联合约束上下文成本、工具和风险。SCOPE 目前主要限制推荐名额。\\
+\rowcolor{pale}\urlx{https://arxiv.org/html/2609.05824v1}{Diverse Skill Routing}\newline Wang 等，预印本 & 用行列式点过程减少候选冗余。在 SkillRouter 基准上，前 20 项全覆盖率由 56.0\% 升至 57.3\%。& 已有集合级优化。SCOPE 直接计算原文支持的需求并集，需与该方法在同一候选集比较。\\
+\urlx{https://arxiv.org/abs/2610.11650}{SkillContrast}\newline Ding 等，预印本 & 对比相近候选的差异片段。1,235 条请求中，等输入长度下比 TF-IDF 多 54 至 72 次命中有用技能且避开风险近邻。& 它比较文档之间的差异。SCOPE 进一步考察一份文档内部的两条证据能否共同成立。\\
+\rowcolor{pale}\urlx{https://arxiv.org/abs/2606.03565v3}{Skill Is Not Document}\newline R3-Skill，预印本 v3 & 利用被拒绝的组合训练检索与重排模型。作者报告完整两阶段系统 Hit@1 为 75.21\%。& 比单项关键词匹配更关注组合兼容。第 4 页将完整模型与单独检索模型分列。\\
+\urlx{https://aclanthology.org/2026.emnlp-main.2614/}{Graph-of-Skills}\newline Liu 等，EMNLP 2026 & 利用技能依赖图召回。SkillsBench 上使用 GPT-5.2 Codex 时，较载入全部技能奖励提高 7.0 点，令牌减少 56.7\%。& 本地只调用其图排序组件。原论文使用依赖图和真实执行，不能拿本地筛选结果对比其奖励。\\
+\rowcolor{pale}\urlx{https://proceedings.colm.cc/paper_files/paper/2026/file/425ee25d6c22ef98b67328273b8f95d5-Paper-Conference.pdf}{SkillFlow}\newline Li 等，COLM 2026 & 分级检索使 SkillsBench 单次通过率由 9.2\% 升至 16.4\%，Terminal-Bench 未观察到同样收益。& 提醒我们区分检索成功、技能被采用和产物通过。这里引用的是 Li 等的检索系统。\\
+\urlx{https://arxiv.org/abs/2606.22613}{SkillAudit}\newline 以技能为中心的评估 & 从技能包生成适配任务，在沙箱中采集效用、成本和安全证据。作者报告受检技能中超过 7\% 存在风险。& 单包执行验证比当前 SCOPE 的文档核查更深入。不可把许可检查等同于安全认证。\\
+\rowcolor{pale}\urlx{https://arxiv.org/abs/2605.23657}{OpenSkillEval}\newline Ying 等，评估框架 & 在五类场景中生成超过 600 个任务，比较 30 个开源技能，观察到模型和宿主会改变技能收益。& 可用于下一步按宿主分层的执行评价，检验文档适用性是否预示执行收益。\\
+\bottomrule\end{tabularx}}
+\note{版本说明：SkillSelect-Serve 采用 v2 论文中的同名额命中率。SkillAudit 指 arXiv:2606.22613。DSR 使用双方都有相同列表长度的前 20 项结果。仅凭公开材料不能确认全球首创。}
+\newpage
+\titleline{04 \quad 同材料对照}{文档判别有局部收益，初始检索仍有差距}{以下按同一任务、同一批材料比较。各项实验的统计单位分别为文档配对、候选池和用户查询。}
+\sub{减少误推的机制证据来自哪里}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\thd\wh{固定材料与指标}&\wh{旧版 1.9.2}&\wh{1.9.3}&\wh{移除配对限制}\\
+受控负例误判为支持，越少越好 &21/27&\tagg{0/27}&12/27\\
+\rowcolor{pale}受控正例识别为支持 &25/25&25/25&25/25\\
+公开负例误判为支持，越少越好 &2/5&\tagg{0/5}&0/5\\
+\rowcolor{pale}公开正例识别为支持 &9/10&9/10&9/10\\
+\bottomrule\end{tabularx}}
+同一份指南有时在不同分支分别描述操作和交付条件。把分支里的词拼在一起，会错误确认一项能力。恢复跨章节自由配对后，27 个受控负例中有 12 个错误重现，而正例数未变。这是支持章节约束有效的直接证据。
+
+\textbf{公开材料的结果更有限。} 两版在 15 个配对上由 12 个判对增至 14 个，准确率差 13.33 个百分点。按九个来源组重采样 5,000 次，95\% 区间为 [0, 31.58] 个百分点。移除路径限制后这两项改善仍然保留，故不能将公开样本的全部提升归功于路径规则。编号扩展在 2,050 份 R3-Skill 文本中也未触发。
+\sub{两次首项决策为何被纠正}
+将上述材料按任务组成 8 个候选池，以自建相似图调用 Graph-of-Skills 的个性化 PageRank 排序组件。加入 SCOPE 核查，正确首选或正确弃权由 6/8 增至 8/8。一次是柱状图导出 HTML 的单候选任务，文档缺少对应证据，系统放弃推荐。另一次是 PlantUML 任务，系统跳过仅提及该工具的 Mermaid 指南，改选 PlantUML 指南。三个池仅有一项候选。
+\sub{冻结语料上的检索短板}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\thd\wh{R3-Skill 测试集，单位为 \%}&\wh{首项命中}&\wh{前十召回}&\wh{集合兼容}\\
+项目历史词法字段融合基线&17.71&29.52&4.36\\
+\rowcolor{pale}仅用标题与简介排序&18.79&33.68&4.95\\
+本地复测 R3-Embedding v3&\tagg{72.09}&91.75&28.12\\
+\rowcolor{pale}R3 检索与重排，论文报告&75.21&89.69&31.88\\
+\bottomrule\end{tabularx}}
+\note{共 5,696 条查询、2,050 份说明。集合兼容衡量多技能任务的正确集合是否恰好在等长前缀中找全。上表未全量重测 1.9.4 在线系统。资料：\artifact{pt-scoped-evidence-1.9.3}{判别消融}、\artifact{pt-structure-replay}{逐池回放}、\artifact{pt-r3-retrieval}{词法结果}、\artifact{pt-r3-v3-reproduced}{R3 复测与作者参照值}。}
+\newpage
+\titleline{05 \quad 新增机制实验}{保留第一名会损失多少覆盖？}{SkillRadar 网页路由保留首项。为隔离这一条件，三种策略共享同一能力矩阵、首轮贪心排序与名额。}
+\panel{\textbf{27,000 个模拟候选池中，有 1,184 个必须换掉首项才能达到最大覆盖。} 即使允许保留首项的算法把其余名额分配到最优，仍有 4.39\% 的候选池留下可补缺口。该差异来自选择自由度，不能推断两款产品的线上胜率。}
+\sub{从一组反例看首项锁定的代价}
+三个候选分别覆盖甲 $\{1,2\}$、乙 $\{1,3\}$、丙 $\{2,4\}$。在两个名额下，按相同的平局规则先取甲，余下无论选谁都只能覆盖三项需求。允许替换首项后，乙和丙合计覆盖四项。这里假定所有需求等权，且每个覆盖关系都正确。
+\sub{三种策略的差异}
+\textbf{G 逐轮贪心}每轮选新增覆盖最多的技能。\textbf{F 固定首项}保留 G 的首项，对剩余全部组合做最优选择。\textbf{S 自由复核}调用 SCOPE 的 \texttt{complete\_coverage}，允许替换任意位置。F 是在指定首项下可取得的覆盖上限，不含竞品原始打分和候选门槛。
+\par
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\thd\wh{名额}&\wh{G 平均覆盖}&\wh{F 平均覆盖}&\wh{S 平均覆盖}&\wh{S 优于 G}&\wh{S 优于 F}\\
+2 项&7.070&7.070&7.131&104/1,800&104/1,800\\
+\rowcolor{pale}3 项&8.094&8.117&8.167&129/1,800&87/1,800\\
+4 项&8.626&8.642&8.661&63/1,800&33/1,800\\
+\bottomrule\end{tabularx}}
+\note{原始随机种子 581，合计 5,400 池。G 与 S 复核出原实验的 296 次改善。S 优于 F 的 224 次约占这 296 次的 75.7\%。}
+\sub{五个随机种子的复核}
+\newcommand{\brow}[3]{\makebox[36mm][l]{#1}\textcolor{#3}{\rule{#2mm}{8pt}}}
+{\small
+\brow{S 优于逐轮贪心}{84.05}{jade}\quad \textbf{5.80\%} \quad 1,565 池\par
+\brow{S 优于固定首项}{63.59}{plum}\quad \textbf{4.39\%} \quad 1,184 池\par}
+每池 10 个候选、5 至 14 项需求，单项覆盖概率取 0.16、0.28、0.44。每种名额与概率组合生成 600 个池。种子 581 至 585 中，S 优于 F 的池数依次为 224、237、225、249、249。在全部 1,565 个优于贪心的池中，75.65\% 必须替换首项才能达到最优。
+\note{两条横条按同一比例绘制，第二组包含在第一组内。S 的可行组合包含 F 与 G，覆盖不回退由算法保证。独立随机矩阵未模拟工具依赖、相关性偏好与运行成本。数据：\href{\repo/blob/main/scripts/scope_first_choice_control.py}{复核脚本}、\href{\repo/blob/main/docs/results/scope-first-choice-control.json}{逐种子统计}、\artifact{pt-2026-controls}{原实验}。}
+\newpage
+\titleline{06 \quad 应用边界与研究建议}{用户能获得什么，还需要证明什么}{产品价值在于让用户核对某项推荐的依据和适用边界。要证明对真实任务有用，还需观察采用后的结果。}
+\sub{在智能体对话中的实测}
+{\small\begin{tabularx}{\linewidth}{@{}YrrrZ{49mm}@{}}
+\thd\wh{原始输入}&\wh{候选}&\wh{已核查}&\wh{展示}&\wh{结果解读}\\
+数据分析 &10&9&5&三张卡片同名，选择数不等于能力种类。\\
+\rowcolor{pale}数学建模&10&10&3&主题匹配仍需结合题目约束判断。\\
+用 pandas 清洗 CSV，统计缺失值和重复行&10&9&4&两项具有全部五项依据，另两项只覆盖部分要求。\\
+\bottomrule\end{tabularx}}
+每条输入各试用一次，均能选中首项且原提示词保留。本轮没有执行三条任务。另在相同的 8 份英文指南上关闭模型扩词，只改变“数据分析”的匹配规则，匹配数量由 0 变为 4。该材料由开发者选取，4/8 仅反映匹配比例。
+\par
+\textbf{产品优先级。} 对只输入领域名的用户，先展示可选方向及代表来源，合并同源副本并保留不同版本入口。对已指定操作和交付物的用户，分项标明“有原文依据”“所需条件未确认”“已在相同环境执行验证”。检索失败、来源读取不完整和全部候选不符合要求应分别计数。
+\sub{下一轮公平横评的最小设计}
+{\small\begin{tabularx}{\linewidth}{@{}Z{29mm}YY@{}}
+\thd\wh{研究问题}&\wh{保持一致的条件与对照}&\wh{主要指标}\\
+是否找得全 & 同一双语查询和固定语料，比较词法、R3 检索器及其接入 SCOPE 后的结果。& 前十召回、首项命中、多技能找全率，按语言方向分组。\\
+\rowcolor{pale}是否少误推 & 同一候选池，比较原始排序、SkillContrast 重排、加入工作流约束与移除该约束。& 误推率、漏判率、正确弃权率。按来源分组，独立双人标注。\\
+是否组合更好 & 同一排名、名额与可用工具，比较原生 SkillRadar、DSR、固定首项和 SCOPE。& 有效需求覆盖、重复率、上下文开销、第 95 百分位延迟。\\
+\rowcolor{pale}用户能否受益 & 对相同输入、模型、宿主和权限，比较无技能、直接取前三与 SCOPE 推荐。& 独立产物验收通过率、成本、耗时及未授权副作用。\\
+\bottomrule\end{tabularx}}
+\note{试用依据：\href{https://github.com/qing1989620/xinxin-local/blob/37b46edf58ec1e404a74fe9f643c09c7445cb7ce/docs/pt-chat-recommendations.md}{智能体接入记录}、\artifact{scope-domain-pairs}{英文指南配对}、\artifact{scope-domain-smoke}{固定来源核查}、\href{\repo/blob/c60730df2c2b744bad84645c20b0cdd9ecb7f579/docs/SCOPE-paper.pdf}{完整论文}。调研限于公开可核查资料，未涵盖闭源产品的内部实现。以上四项为建议的后续实验。}
+\end{document}
