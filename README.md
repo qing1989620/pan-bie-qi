@@ -1,6 +1,6 @@
 # 开源 Skill 判别器
 
-> 当前实验进度见[双池成绩表](docs/SCOPE-live.md)。已完成的高预算集成使用 Fabric 三次公开预测，未验证独立单次推理超越基线。
+> [双池实验已完成](docs/SCOPE-live.md)。Hard 池双路融合在前十找全 41/75 题，同池 SR-Rank Top50 找全 34 题。双路使用 Fabric 公开候选。另有依赖三次公开预测的高预算实验，两类成绩分开报告。
 
 [官方基线与复算边界](docs/SCOPE-official.md) · [双池实验成绩](docs/SCOPE-live.md) · [分组验证与跨库结果](docs/SCOPE-validity.md) · [复现实验](docs/SCOPE-reproduce.md)
 

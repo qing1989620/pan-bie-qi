@@ -197,10 +197,24 @@ def dense():
         if f.exists():
             block = torch.load(f, map_location="cpu", weights_only=True)
         else:
-            block = enc(chunk, 8)
+            # Minimize padding inside a cache block without changing its output order.
+            lengths = tok(chunk, truncation=True, max_length=4096, return_length=True)[
+                "length"
+            ]
+            perm = sorted(range(len(chunk)), key=lengths.__getitem__)
+            batches = []
+            cursor = 0
+            while cursor < len(perm):
+                n = min(8, len(perm) - cursor)
+                while n > 1 and n * lengths[perm[cursor + n - 1]] > 8192:
+                    n -= 1
+                batches.append(enc([chunk[j] for j in perm[cursor : cursor + n]], n))
+                cursor += n
+            block = torch.cat(batches)[np.argsort(perm)]
             assert torch.isfinite(block).all() and len(block) == len(chunk)
             torch.save(block, f.with_suffix(".tmp"))
             f.with_suffix(".tmp").replace(f)
+        assert block.shape == (len(chunk), Q.shape[1]) and torch.isfinite(block).all()
         blocks.append(block)
         print(
             "encoded",

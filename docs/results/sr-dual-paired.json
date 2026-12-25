@@ -1,0 +1,717 @@
+{
+ "all5": {
+  "means": {
+   "20": [
+    55.580952380952375,
+    38.0
+   ],
+   "50": [
+    57.60317460317461,
+    42.0
+   ],
+   "DSR": [
+    60.542857142857144,
+    42.66666666666667
+   ],
+   "retrieval": [
+    52.41428571428571,
+    33.33333333333333
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    2.93968253968254,
+    0.6666666666666667
+   ],
+   "ci": [
+    [
+     0.821917808219178,
+     0.0
+    ],
+    [
+     5.617970059534128,
+     2.112676056338028
+    ]
+   ],
+   "win": [
+    "find-topk-similiar-chemicals"
+   ],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    2.022222222222222,
+    4.0
+   ],
+   "ci": [
+    [
+     -1.6672374429223746,
+     -1.449808184143222
+    ],
+    [
+     5.801944714919395,
+     11.11111111111111
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": [
+    "find-topk-similiar-chemicals"
+   ]
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    2.857142857142857,
+    2.666666666666667
+   ],
+   "ci": [
+    [
+     -0.5787254594820385,
+     0.0
+    ],
+    [
+     6.9704458635873205,
+     6.756756756756757
+    ]
+   ],
+   "win": [
+    "earthquake-phase-association",
+    "invoice-fraud-detection"
+   ],
+   "loss": []
+  }
+ },
+ "all10": {
+  "means": {
+   "20": [
+    59.849206349206355,
+    42.0
+   ],
+   "50": [
+    63.18730158730157,
+    45.33333333333333
+   ],
+   "DSR": [
+    63.44920634920634,
+    46.0
+   ],
+   "retrieval": [
+    57.12698412698411,
+    40.666666666666664
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.2619047619047619,
+    0.6666666666666667
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.6722757284732073,
+     2.027027027027027
+    ]
+   ],
+   "win": [
+    "seismic-phase-picking"
+   ],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    3.3380952380952373,
+    3.3333333333333335
+   ],
+   "ci": [
+    [
+     0.02110792947315906,
+     -2.816901408450704
+    ],
+    [
+     7.260548033943149,
+     10.715415913200706
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": [
+    "seismic-phase-picking",
+    "suricata-custom-exfil"
+   ]
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    7.647619047619049,
+    9.333333333333334
+   ],
+   "ci": [
+    [
+     2.2892535392535396,
+     3.8461538461538463
+    ],
+    [
+     13.81601439496176,
+     16.049382716049383
+    ]
+   ],
+   "win": [
+    "citation-check",
+    "energy-market-pricing",
+    "enterprise-information-search",
+    "invoice-fraud-detection",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting",
+    "simpo-code-reproduction"
+   ],
+   "loss": []
+  }
+ },
+ "all20": {
+  "means": {
+   "20": [
+    62.30634920634921,
+    43.333333333333336
+   ],
+   "50": [
+    67.46825396825399,
+    49.333333333333336
+   ],
+   "DSR": [
+    67.86349206349207,
+    49.333333333333336
+   ],
+   "retrieval": [
+    62.30634920634921,
+    43.333333333333336
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.39523809523809544,
+    0.0
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9104627766599601,
+     0.0
+    ]
+   ],
+   "win": [],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    5.161904761904761,
+    6.0
+   ],
+   "ci": [
+    [
+     2.056250751563252,
+     0.704225352112676
+    ],
+    [
+     8.837362277446864,
+     12.804878048780488
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "seismic-phase-picking",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": []
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    9.31111111111111,
+    12.0
+   ],
+   "ci": [
+    [
+     3.67965367965368,
+     5.333333333333333
+    ],
+    [
+     15.745670265407108,
+     19.444444444444443
+    ]
+   ],
+   "win": [
+    "citation-check",
+    "crystallographic-wyckoff-position-analysis",
+    "energy-market-pricing",
+    "enterprise-information-search",
+    "invoice-fraud-detection",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting",
+    "simpo-code-reproduction",
+    "software-dependency-audit"
+   ],
+   "loss": []
+  }
+ },
+ "all50": {
+  "means": {
+   "20": [
+    62.30634920634921,
+    43.333333333333336
+   ],
+   "50": [
+    70.48095238095239,
+    52.0
+   ],
+   "DSR": [
+    70.48095238095239,
+    52.0
+   ],
+   "retrieval": [
+    70.48095238095239,
+    52.0
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.0,
+    0.0
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "win": [],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    8.174603174603174,
+    8.666666666666668
+   ],
+   "ci": [
+    [
+     4.305456349206349,
+     2.7027027027027026
+    ],
+    [
+     12.58051383944241,
+     15.822784810126583
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "gh-repo-analytics",
+    "lean4-proof",
+    "python-scala-translation",
+    "seismic-phase-picking",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": []
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    12.066666666666666,
+    14.666666666666666
+   ],
+   "ci": [
+    [
+     5.2477477477477485,
+     6.4935064935064934
+    ],
+    [
+     19.57220688998858,
+     23.61111111111111
+    ]
+   ],
+   "win": [
+    "citation-check",
+    "crystallographic-wyckoff-position-analysis",
+    "energy-market-pricing",
+    "enterprise-information-search",
+    "flink-query",
+    "hvac-control",
+    "invoice-fraud-detection",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting",
+    "simpo-code-reproduction",
+    "software-dependency-audit",
+    "travel-planning"
+   ],
+   "loss": [
+    "gh-repo-analytics"
+   ]
+  }
+ },
+ "multi5": {
+  "means": {
+   "20": [
+    46.442577030812316,
+    20.588235294117645
+   ],
+   "50": [
+    49.41643323996264,
+    26.47058823529412
+   ],
+   "DSR": [
+    53.739495798319325,
+    27.450980392156865
+   ],
+   "retrieval": [
+    41.785714285714285,
+    13.725490196078432
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    4.323062558356677,
+    0.9803921568627451
+   ],
+   "ci": [
+    [
+     1.185611086539879,
+     0.0
+    ],
+    [
+     8.375393014348594,
+     3.125
+    ]
+   ],
+   "win": [
+    "find-topk-similiar-chemicals"
+   ],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    2.9738562091503264,
+    5.88235294117647
+   ],
+   "ci": [
+    [
+     -2.318840579710145,
+     -2.2222222222222223
+    ],
+    [
+     8.525641025641026,
+     16.363636363636363
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": [
+    "find-topk-similiar-chemicals"
+   ]
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    2.2408963585434174,
+    1.9607843137254901
+   ],
+   "ci": [
+    [
+     -1.7492711370262393,
+     0.0
+    ],
+    [
+     6.212308949553844,
+     6.0
+    ]
+   ],
+   "win": [
+    "earthquake-phase-association"
+   ],
+   "loss": []
+  }
+ },
+ "multi10": {
+  "means": {
+   "20": [
+    52.71942110177403,
+    26.47058823529412
+   ],
+   "50": [
+    57.628384687208225,
+    31.372549019607842
+   ],
+   "DSR": [
+    58.01353874883287,
+    32.35294117647059
+   ],
+   "retrieval": [
+    48.71615312791783,
+    24.509803921568626
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.38515406162464993,
+    0.9803921568627451
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9839964310847491,
+     3.0
+    ]
+   ],
+   "win": [
+    "seismic-phase-picking"
+   ],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    4.908963585434173,
+    4.901960784313726
+   ],
+   "ci": [
+    [
+     -0.00023809523809560716,
+     -4.3478260869565215
+    ],
+    [
+     10.43204970667512,
+     15.454545454545455
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": [
+    "seismic-phase-picking",
+    "suricata-custom-exfil"
+   ]
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    3.4033613445378164,
+    5.88235294117647
+   ],
+   "ci": [
+    [
+     -1.0235514518934827,
+     0.0
+    ],
+    [
+     7.913193277310923,
+     12.280701754385966
+    ]
+   ],
+   "win": [
+    "energy-market-pricing",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting"
+   ],
+   "loss": []
+  }
+ },
+ "multi20": {
+  "means": {
+   "20": [
+    56.332866479925315,
+    28.431372549019606
+   ],
+   "50": [
+    63.923902894491135,
+    37.254901960784316
+   ],
+   "DSR": [
+    64.50513538748834,
+    37.254901960784316
+   ],
+   "retrieval": [
+    56.332866479925315,
+    28.431372549019606
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.5812324929971993,
+    0.0
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.3428649068322982,
+     0.0
+    ]
+   ],
+   "win": [],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    7.591036414565826,
+    8.823529411764707
+   ],
+   "ci": [
+    [
+     3.051988348530901,
+     1.0416666666666667
+    ],
+    [
+     12.614468864468863,
+     18.26923076923077
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "seismic-phase-picking",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": []
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    5.849673202614379,
+    9.803921568627452
+   ],
+   "ci": [
+    [
+     1.0067708333333334,
+     2.0833333333333335
+    ],
+    [
+     11.111413043478258,
+     18.0
+    ]
+   ],
+   "win": [
+    "crystallographic-wyckoff-position-analysis",
+    "energy-market-pricing",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting",
+    "software-dependency-audit"
+   ],
+   "loss": []
+  }
+ },
+ "multi50": {
+  "means": {
+   "20": [
+    56.332866479925315,
+    28.431372549019606
+   ],
+   "50": [
+    66.3935574229692,
+    39.21568627450981
+   ],
+   "DSR": [
+    66.3935574229692,
+    39.21568627450981
+   ],
+   "retrieval": [
+    66.3935574229692,
+    39.21568627450981
+   ]
+  },
+  "DSR_vs_50": {
+   "delta": [
+    0.0,
+    0.0
+   ],
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "win": [],
+   "loss": []
+  },
+  "50_vs_20": {
+   "delta": [
+    10.060690943043884,
+    10.784313725490197
+   ],
+   "ci": [
+    [
+     5.508942337341968,
+     3.0
+    ],
+    [
+     15.109772274294334,
+     20.37037037037037
+    ]
+   ],
+   "win": [
+    "dynamic-object-aware-egomotion",
+    "energy-ac-optimal-power-flow",
+    "lean4-proof",
+    "python-scala-translation",
+    "seismic-phase-picking",
+    "threejs-structure-parser",
+    "threejs-to-obj"
+   ],
+   "loss": []
+  },
+  "hard_hybrid_vs_50": {
+   "delta": [
+    9.901960784313726,
+    13.725490196078432
+   ],
+   "ci": [
+    [
+     4.743589743589744,
+     5.660377358490566
+    ],
+    [
+     15.754716981132075,
+     23.404255319148938
+    ]
+   ],
+   "win": [
+    "crystallographic-wyckoff-position-analysis",
+    "energy-market-pricing",
+    "hvac-control",
+    "mhc-layer-impl",
+    "pedestrian-traffic-counting",
+    "software-dependency-audit",
+    "travel-planning"
+   ],
+   "loss": []
+  }
+ }
+}

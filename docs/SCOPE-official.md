@@ -1,6 +1,8 @@
 # SkillRouter Hard · 复现与超过基线的证据
 
-**本轮完成的高预算方案**使用 Fabric 已发布的三份 Top10 路由清单，并增加一份由本地 SR-Rank 生成的清单。官方 SkillRouter 评分器确认，75 题中有 46 题在前十找到全部必要技能。论文报告的 60% 折算为 45 题。差距只有一题，且计算预算不同，尚不足以宣布 SOTA。
+**双池主实验已完成。** [双池结果与逐题统计](SCOPE-live.md)显示，未使用 Fabric 最终预测的双路方案在 Hard 池前十找全 41/75，低于论文的 45/75。下表专门比较此前的高预算方案。
+
+**高预算方案**使用 Fabric 已发布的三份 Top10 路由清单，并增加一份由本地 SR-Rank 生成的清单。官方 SkillRouter 评分器确认，75 题中有 46 题在前十找到全部必要技能。论文报告的 60% 折算为 45 题。差距只有一题，且计算预算不同，尚不足以宣布 SOTA。
 
 |方案|召回@5|找全@5|召回@10|找全@10|
 |---|---:|---:|---:|---:|
@@ -28,6 +30,6 @@
 2. [Fabric 仓库](https://github.com/zjunlp/SkillNet-Fabric/tree/d82228c24bfe5d14032533000368666b2182e1ea) 与 [SkillNet 论文 v3](https://arxiv.org/html/2603.04448v3) 分列。复算了 K=5 和 10 各三轮 75 题，450 条记录全部匹配。Windows 适配仅替换 Linux 文件读取函数。未配置原实验所需 BGE-M3 服务与指定 Responses 模型，未重跑 Explorer。
 3. [DSR 论文](https://arxiv.org/html/2609.05824v1) 按式 (8) 实现平移余弦核，残差混合 0.85。100 个随机小矩阵的增量 Cholesky 贪心顺序与直接求行列式一致。针对每个 K 取贪心前缀，选出后按质量重排不改变该 K 的集合指标。未获得原作者代码。之前用未平移核与词法向量的实验保留为单独对照。
 
-[双池运行结果，完成后分项写入](SCOPE-live.md) · [官方评分器输出](results/sr-high-budget-official.json) · [逐题预测](results/sr-high-budget.json) · [候选对照](results/scope-replay.json) · [配对统计](results/sr-paired.json)
+[双池运行结果](SCOPE-live.md) · [官方评分器输出](results/sr-high-budget-official.json) · [逐题预测](results/sr-high-budget.json) · [候选对照](results/scope-replay.json) · [配对统计](results/sr-paired.json)
 
 复跑入口为 scripts/scope_run_dense.ps1。已下载的权重、原始数据和缓存放在 tmp 下。scripts/scope_upstream.py fusion 运行融合候选的重排，dense 运行完整编码、双池检索与 DSR。scripts/scope_ensemble.py 和 scripts/scope_paired_replay.py 生成投票与配对统计。未推送或提交榜单。

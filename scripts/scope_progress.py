@@ -18,7 +18,7 @@ def refresh():
     ]
     for name, label in [
         ("retrieve-{}", "SR-Emb"),
-        ("dense-{}20", "SkillRouter 原版 Top20"),
+        ("dense-{}20", "SkillRouter 本地 Top20"),
         ("dense-{}50", "SR-Rank Top50"),
         ("dense-{}DSR", "DSR 公式复现"),
         ("fusion{}20", "融合检索 + SR-Rank Top20"),
@@ -56,6 +56,7 @@ def refresh():
         "",
         "本地模型按长度分批，重复输入复用向量，批次与数值精度可能影响同分排序。没有将官方记录的投票视为本地独立推理。",
     ]
+    s.extend(["", "[双路融合与基线对比，含固定实验快照和统计区间](SCOPE-dual-analysis.md)"])
     (D.parent / "SCOPE-live.md").write_text("\n".join(s) + "\n", encoding="utf8")
 
 
