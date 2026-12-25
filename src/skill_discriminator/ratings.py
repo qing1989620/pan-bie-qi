@@ -218,10 +218,10 @@ def build(report: dict, files: dict[str, str], inventory: list[str]) -> dict:
         status = "environment_mismatch"
     elif any(item["kind"] == "embedded_credential" for item in report["package"]["review_items"]):
         status = "sensitive_material_review"
-    elif any(item["state"] == "unknown" for item in report["conditions"]):
-        status = "configuration_unknown"
     elif report["decision"] == "task_contract_review":
         status = "task_review_required"
+    elif any(item["state"] == "unknown" for item in report["conditions"]):
+        status = "configuration_unknown"
     elif task["score"] is not None:
         status = "measured_scope_available"
     else:

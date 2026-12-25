@@ -1,5 +1,9 @@
 # 开源 Skill 判别器
 
+> 当前实验进度见[双池成绩表](docs/SCOPE-live.md)。已完成的高预算集成使用 Fabric 三次公开预测，未验证独立单次推理超越基线。
+
+[官方基线与复算边界](docs/SCOPE-official.md) · [双池实验成绩](docs/SCOPE-live.md) · [分组验证与跨库结果](docs/SCOPE-validity.md) · [复现实验](docs/SCOPE-reproduce.md)
+
 粘贴一个公开 Skill 链接，查看说明有多少字符、适合做什么、实测做到了哪一步、在哪些输入上失效，以及和同类公开 Skill 的差别。报告给出限定于证据范围的质量结论，每项依据可查到说明原文、版本指纹或产物验收结果。
 
 PT 推荐页从任务出发。它搜索公开目录，核对候选的固定版本、许可证和任务要求，给出推荐理由与来源。[推荐页](http://127.0.0.1:8853/recommend) · [PT 使用和复核](docs/pt-framework.md)

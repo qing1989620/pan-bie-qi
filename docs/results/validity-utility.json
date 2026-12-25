@@ -1,0 +1,2548 @@
+{
+  "revision": "252ba53487b73eaafbfcccf3e750c7b350b93db9",
+  "n": 113,
+  "groups": 43,
+  "line_endings_changed_rows": 0,
+  "axis": {
+    "scope": {
+      "mean": 71.46017699115045,
+      "unique": 4,
+      "rho": 0.25140418985546836
+    },
+    "workflow": {
+      "mean": 74.5575221238938,
+      "unique": 5,
+      "rho": 0.08893135982487253
+    },
+    "setup": {
+      "mean": 50.663716814159294,
+      "unique": 5,
+      "rho": -0.055526964841324966
+    },
+    "acceptance": {
+      "mean": 35.84070796460177,
+      "unique": 4,
+      "rho": 0.05941259254870229
+    }
+  },
+  "mae_pp": {
+    "median": 14.019734513274337,
+    "length": 13.054010989872127,
+    "equal": 13.393663689010022,
+    "four": 13.129091654432234,
+    "drop_scope": 13.407509024591048,
+    "drop_workflow": 13.147642685592706,
+    "drop_setup": 13.206918479346557,
+    "drop_acceptance": 13.103429824380122
+  },
+  "four_minus_median_ci": [
+    -1.994978159857326,
+    0.48830405737304877
+  ],
+  "drop_minus_full_ci": {
+    "scope": [
+      -0.3715078644356659,
+      0.8836420806805924
+    ],
+    "workflow": [
+      -0.15822404808444757,
+      0.18893160408533452
+    ],
+    "setup": [
+      -0.3296759833473248,
+      0.44591180511008766
+    ],
+    "acceptance": [
+      -0.07373721052466654,
+      0.030201235393453388
+    ]
+  },
+  "predictions": [
+    {
+      "path": "skills/accelerated-computing-cudf/SKILL.md",
+      "group": "cuDF",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 3.6000000000000005,
+      "predictions": {
+        "median": 19.3,
+        "length": 22.551006934190543,
+        "equal": 24.606335751804767,
+        "four": 24.103421022787916,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 23.86007918369359,
+        "drop_setup": 23.077423258845357,
+        "drop_acceptance": 24.339963358468626
+      }
+    },
+    {
+      "path": "skills/cdf-anomalygen/SKILL.md",
+      "group": "CDF AnomalyGen",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 75
+      },
+      "actual": 16.2,
+      "predictions": {
+        "median": 18.85,
+        "length": 29.121195207768118,
+        "equal": 23.334900715338435,
+        "four": 23.016144765522373,
+        "drop_scope": 21.038339329370167,
+        "drop_workflow": 23.568083102142232,
+        "drop_setup": 23.23395587780481,
+        "drop_acceptance": 23.39238673175705
+      }
+    },
+    {
+      "path": "skills/cdf-augmentation/SKILL.md",
+      "group": "CDF Augmentation",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 31.900000000000002,
+      "predictions": {
+        "median": 21.7,
+        "length": 26.373184372991958,
+        "equal": 24.500354547363997,
+        "four": 20.90108080635387,
+        "drop_scope": 22.105228772667758,
+        "drop_workflow": 21.30271615285987,
+        "drop_setup": 22.843659229452065,
+        "drop_acceptance": 20.983412013795203
+      }
+    },
+    {
+      "path": "skills/cdf-auto-labeling/SKILL.md",
+      "group": "CDF Auto-Labeling",
+      "fold": 3,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 71.3,
+      "predictions": {
+        "median": 23.1,
+        "length": 23.891541752230005,
+        "equal": 24.844860783702742,
+        "four": 25.837637983357972,
+        "drop_scope": 25.197491778732065,
+        "drop_workflow": 25.8037708516605,
+        "drop_setup": 25.94756744450248,
+        "drop_acceptance": 25.28161218724504
+      }
+    },
+    {
+      "path": "skills/cdf-autonomous-vehicle-dataset-generation/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 56.8,
+      "predictions": {
+        "median": 21.7,
+        "length": 23.494508866377274,
+        "equal": 22.383418441503885,
+        "four": 21.352878381511132,
+        "drop_scope": 20.414504757616427,
+        "drop_workflow": 23.55764813275392,
+        "drop_setup": 21.038740650685853,
+        "drop_acceptance": 21.49775314869525
+      }
+    },
+    {
+      "path": "skills/cdf-curation-and-retrieval/SKILL.md",
+      "group": "CDF Curation and Retrieval",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 34.3,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.085441434074564,
+        "equal": 25.573789367489027,
+        "four": 27.0151354726185,
+        "drop_scope": 23.224256907455217,
+        "drop_workflow": 27.127294373032154,
+        "drop_setup": 27.9009937349456,
+        "drop_acceptance": 27.083644204541805
+      }
+    },
+    {
+      "path": "skills/cdf-defect-image-generation/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 39.5,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.632507678652118,
+        "equal": 26.61729065322411,
+        "four": 27.490687214550917,
+        "drop_scope": 25.13930472250639,
+        "drop_workflow": 26.355245117679864,
+        "drop_setup": 28.488557423785476,
+        "drop_acceptance": 27.50659386220257
+      }
+    },
+    {
+      "path": "skills/cdf-event-video-generation/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 30.599999999999998,
+      "predictions": {
+        "median": 21.7,
+        "length": 28.09519699887639,
+        "equal": 21.32495038857383,
+        "four": 19.152463734679408,
+        "drop_scope": 22.194283253967402,
+        "drop_workflow": 18.435162502274995,
+        "drop_setup": 20.005672528262824,
+        "drop_acceptance": 19.098363056360473
+      }
+    },
+    {
+      "path": "skills/cdf-image-attribute-augmentation/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 32.8,
+      "predictions": {
+        "median": 21.7,
+        "length": 27.325361027392898,
+        "equal": 20.266482335643772,
+        "four": 21.683606009414703,
+        "drop_scope": 23.537635188754706,
+        "drop_workflow": 20.690094482169044,
+        "drop_setup": 20.005672528262824,
+        "drop_acceptance": 21.674600069296815
+      }
+    },
+    {
+      "path": "skills/cdf-orchestration-preflight/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 28.4,
+      "predictions": {
+        "median": 21.7,
+        "length": 22.82323058454941,
+        "equal": 22.383418441503885,
+        "four": 19.052238468985088,
+        "drop_scope": 17.816855369341468,
+        "drop_workflow": 21.23275948720094,
+        "drop_setup": 22.04073356506381,
+        "drop_acceptance": 18.921516135758907
+      }
+    },
+    {
+      "path": "skills/cdf-orchestration-setup/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 25.900000000000002,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.40564161623243,
+        "equal": 23.44188649443394,
+        "four": 25.74207014287645,
+        "drop_scope": 25.228359203806036,
+        "drop_workflow": 23.48769146709499,
+        "drop_setup": 25.650570722596235,
+        "drop_acceptance": 25.62154490476784
+      }
+    },
+    {
+      "path": "skills/cdf-orchestration-write-dag/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 51.5,
+      "predictions": {
+        "median": 21.7,
+        "length": 29.78774536868077,
+        "equal": 23.44188649443394,
+        "four": 28.172987151917425,
+        "drop_scope": 22.194283253967402,
+        "drop_workflow": 28.54022043191499,
+        "drop_setup": 27.685631759397218,
+        "drop_acceptance": 28.020934997102614
+      }
+    },
+    {
+      "path": "skills/cdf-simulation/SKILL.md",
+      "group": "CDF Simulation",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 32.3,
+      "predictions": {
+        "median": 18.85,
+        "length": 28.855346029064876,
+        "equal": 22.72929767425141,
+        "four": 25.684450003124205,
+        "drop_scope": 22.854618077166638,
+        "drop_workflow": 25.281277131472663,
+        "drop_setup": 24.64048428579467,
+        "drop_acceptance": 25.793099274926618
+      }
+    },
+    {
+      "path": "skills/cdf-video-data-augmentation/SKILL.md",
+      "group": "Cosmos Data Factory Orchestration",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 39.08,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.56006389509376,
+        "equal": 22.383418441503885,
+        "four": 23.662725443298417,
+        "drop_scope": 22.194283253967402,
+        "drop_workflow": 23.48769146709499,
+        "drop_setup": 23.845652143830023,
+        "drop_acceptance": 23.559649026731545
+      }
+    },
+    {
+      "path": "skills/compute-sanitizer-diagnose-cuda-bugs/SKILL.md",
+      "group": "Nsight",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 15.4,
+      "predictions": {
+        "median": 18.85,
+        "length": 22.722221785219627,
+        "equal": 21.518091592077354,
+        "four": 21.685688264038937,
+        "drop_scope": 21.299440461829814,
+        "drop_workflow": 21.79017243933589,
+        "drop_setup": 21.259772812562534,
+        "drop_acceptance": 21.859197393828307
+      }
+    },
+    {
+      "path": "skills/cudaq-importing/SKILL.md",
+      "group": "CUDA-Q",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 16.4,
+      "predictions": {
+        "median": 25.6,
+        "length": 21.417719552080513,
+        "equal": 24.80222511747135,
+        "four": 21.52113718682958,
+        "drop_scope": 22.710798201356738,
+        "drop_workflow": 22.80173816158323,
+        "drop_setup": 23.130800977179376,
+        "drop_acceptance": 21.989476184489096
+      }
+    },
+    {
+      "path": "skills/cuopt-multi-objective-exploration/SKILL.md",
+      "group": "cuOpt",
+      "fold": 1,
+      "scores": {
+        "scope": 50,
+        "workflow": 50,
+        "setup": 0,
+        "acceptance": 0
+      },
+      "actual": -3.0,
+      "predictions": {
+        "median": 18.85,
+        "length": 23.188190090017667,
+        "equal": 17.884473345555197,
+        "four": 21.532220913291493,
+        "drop_scope": 20.26646511141228,
+        "drop_workflow": 21.725455805859983,
+        "drop_setup": 19.641926988186857,
+        "drop_acceptance": 21.265931986917774
+      }
+    },
+    {
+      "path": "skills/deepstream-run-mv3dt/SKILL.md",
+      "group": "DeepStream",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 16.5,
+      "predictions": {
+        "median": 21.7,
+        "length": 23.97444722973582,
+        "equal": 22.383418441503885,
+        "four": 21.352878381511132,
+        "drop_scope": 20.414504757616427,
+        "drop_workflow": 23.55764813275392,
+        "drop_setup": 21.038740650685853,
+        "drop_acceptance": 21.49775314869525
+      }
+    },
+    {
+      "path": "skills/g-assist-mcp-skill/SKILL.md",
+      "group": "G-Assist",
+      "fold": 3,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 38.1,
+      "predictions": {
+        "median": 23.1,
+        "length": 25.828477490954608,
+        "equal": 26.059685934931515,
+        "four": 28.900831902238345,
+        "drop_scope": 26.627370461849143,
+        "drop_workflow": 28.333740282265786,
+        "drop_setup": 27.90485290926088,
+        "drop_acceptance": 29.217252565732384
+      }
+    },
+    {
+      "path": "skills/holoscan-app-debug-build-run/SKILL.md",
+      "group": "HoloHub",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 3.8,
+      "predictions": {
+        "median": 19.3,
+        "length": 22.417999307267102,
+        "equal": 25.573789367489027,
+        "four": 29.70684036751311,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 29.555174611146697,
+        "drop_setup": 27.950732460340845,
+        "drop_acceptance": 29.837123481934547
+      }
+    },
+    {
+      "path": "skills/holoscan-install-conda/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 50,
+        "setup": 0,
+        "acceptance": 0
+      },
+      "actual": 22.5,
+      "predictions": {
+        "median": 25.6,
+        "length": 15.28363567016734,
+        "equal": 18.264122092342344,
+        "four": 17.6237846619585,
+        "drop_scope": 22.065183131670253,
+        "drop_workflow": 17.660875797085076,
+        "drop_setup": 16.357216617759658,
+        "drop_acceptance": 16.89871631316595
+      }
+    },
+    {
+      "path": "skills/holoscan-install-container/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 18.9,
+      "predictions": {
+        "median": 25.6,
+        "length": 18.968083641666446,
+        "equal": 22.000180963844635,
+        "four": 14.572555173401561,
+        "drop_scope": 24.011531767390988,
+        "drop_workflow": 14.274680632431654,
+        "drop_setup": 15.496192400031248,
+        "drop_acceptance": 14.604551392033887
+      }
+    },
+    {
+      "path": "skills/holoscan-install-debian/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 25,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 7.5,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.317606209629588,
+        "equal": 21.06616624596906,
+        "four": 11.62193629480023,
+        "drop_scope": 21.15702134739491,
+        "drop_workflow": 13.202395694735905,
+        "drop_setup": 12.939325279311795,
+        "drop_acceptance": 12.91317918280894
+      }
+    },
+    {
+      "path": "skills/holoscan-install-source/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 50,
+        "workflow": 25,
+        "setup": 25,
+        "acceptance": 0
+      },
+      "actual": 16.7,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.08657365814816,
+        "equal": 19.198136810217918,
+        "four": 20.51620226713512,
+        "drop_scope": 20.232349290045775,
+        "drop_workflow": 21.88206947376932,
+        "drop_setup": 20.605033015197925,
+        "drop_acceptance": 19.38337290065118
+      }
+    },
+    {
+      "path": "skills/holoscan-install-wheel/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 25,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 17.5,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.214047185385446,
+        "equal": 22.000180963844635,
+        "four": 10.216944197589662,
+        "drop_scope": 21.017492853563585,
+        "drop_workflow": 12.045440581257067,
+        "drop_setup": 12.939325279311795,
+        "drop_acceptance": 11.343253669936674
+      }
+    },
+    {
+      "path": "skills/holoscan-module-lifecycle/SKILL.md",
+      "group": "HoloHub",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 75
+      },
+      "actual": 17.1,
+      "predictions": {
+        "median": 19.3,
+        "length": 22.837856188845947,
+        "equal": 25.573789367489027,
+        "four": 29.036437174103014,
+        "drop_scope": 26.042400829420416,
+        "drop_workflow": 29.137577814435506,
+        "drop_setup": 26.722545566618034,
+        "drop_acceptance": 29.60214635791576
+      }
+    },
+    {
+      "path": "skills/holoscan-setup/SKILL.md",
+      "group": "Holoscan SDK",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 15.0,
+      "predictions": {
+        "median": 25.6,
+        "length": 18.496531872682574,
+        "equal": 21.06616624596906,
+        "four": 13.669430645246385,
+        "drop_scope": 22.318226419597835,
+        "drop_workflow": 14.274680632431654,
+        "drop_setup": 14.930911432367568,
+        "drop_acceptance": 13.758865287421415
+      }
+    },
+    {
+      "path": "skills/jetson-video-benchmark/SKILL.md",
+      "group": "Jetson Device",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 0
+      },
+      "actual": 58.20000000000001,
+      "predictions": {
+        "median": 18.85,
+        "length": 17.9077061448768,
+        "equal": 20.306885509903303,
+        "four": 22.324867474695406,
+        "drop_scope": 20.242687958683423,
+        "drop_workflow": 22.275899506022757,
+        "drop_setup": 23.022638461418996,
+        "drop_acceptance": 21.859197393828307
+      }
+    },
+    {
+      "path": "skills/jetson-video-capability/SKILL.md",
+      "group": "Jetson Device",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 75,
+        "acceptance": 0
+      },
+      "actual": 5.9,
+      "predictions": {
+        "median": 18.85,
+        "length": 19.02856061400081,
+        "equal": 20.306885509903303,
+        "four": 19.97615184242181,
+        "drop_scope": 17.898032959313753,
+        "drop_workflow": 20.805569010035757,
+        "drop_setup": 22.497542877857367,
+        "drop_acceptance": 19.45848485065874
+      }
+    },
+    {
+      "path": "skills/jetson-video-pipeline/SKILL.md",
+      "group": "Jetson Device",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 54.6,
+      "predictions": {
+        "median": 18.85,
+        "length": 19.87962319410529,
+        "equal": 19.701282468816277,
+        "four": 22.86267741477493,
+        "drop_scope": 20.005363978952637,
+        "drop_workflow": 23.50336646866632,
+        "drop_setup": 21.616110053429136,
+        "drop_acceptance": 22.79912132484652
+      }
+    },
+    {
+      "path": "skills/jetson-video-recipe/SKILL.md",
+      "group": "Jetson Device",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 57.70000000000001,
+      "predictions": {
+        "median": 18.85,
+        "length": 16.430159154131754,
+        "equal": 20.91248855099033,
+        "four": 22.005277869367173,
+        "drop_scope": 20.77106421025662,
+        "drop_workflow": 22.033035972679325,
+        "drop_setup": 22.141205636990765,
+        "drop_acceptance": 21.859197393828307
+      }
+    },
+    {
+      "path": "skills/jetson-video-setup/SKILL.md",
+      "group": "Jetson Device",
+      "fold": 1,
+      "scores": {
+        "scope": 50,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 37.6,
+      "predictions": {
+        "median": 18.85,
+        "length": 20.326520853643444,
+        "equal": 20.306885509903303,
+        "four": 21.10088980598842,
+        "drop_scope": 23.115719209626285,
+        "drop_workflow": 20.012261776529552,
+        "drop_setup": 19.810685330881885,
+        "drop_acceptance": 21.056402361975238
+      }
+    },
+    {
+      "path": "skills/nemo-automodel-model-onboarding/SKILL.md",
+      "group": "NeMo AutoModel",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 32.3,
+      "predictions": {
+        "median": 18.85,
+        "length": 25.71464821743715,
+        "equal": 22.123694633164384,
+        "four": 21.147878323959414,
+        "drop_scope": 21.5367644415606,
+        "drop_workflow": 20.562705476692326,
+        "drop_setup": 22.666301220552395,
+        "drop_acceptance": 20.919273462810093
+      }
+    },
+    {
+      "path": "skills/nemo-automodel-recipe-development/SKILL.md",
+      "group": "NeMo AutoModel",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 53.7,
+      "predictions": {
+        "median": 18.85,
+        "length": 21.66770712940028,
+        "equal": 20.306885509903303,
+        "four": 23.60833545820785,
+        "drop_scope": 21.56054159428946,
+        "drop_workflow": 23.50336646866632,
+        "drop_setup": 22.141205636990765,
+        "drop_acceptance": 23.529515630922198
+      }
+    },
+    {
+      "path": "skills/nemo-fabric-build-adapter/SKILL.md",
+      "group": "NeMo Fabric",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 18.1,
+      "predictions": {
+        "median": 21.7,
+        "length": 24.83009538773524,
+        "equal": 23.44188649443394,
+        "four": 25.74207014287645,
+        "drop_scope": 25.228359203806036,
+        "drop_workflow": 23.48769146709499,
+        "drop_setup": 25.650570722596235,
+        "drop_acceptance": 25.62154490476784
+      }
+    },
+    {
+      "path": "skills/nemo-relay-get-started/SKILL.md",
+      "group": "NeMo Relay",
+      "fold": 4,
+      "scores": {
+        "scope": 50,
+        "workflow": 25,
+        "setup": 25,
+        "acceptance": 0
+      },
+      "actual": 16.8,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.546175035537388,
+        "equal": 19.198136810217918,
+        "four": 20.51620226713512,
+        "drop_scope": 20.232349290045775,
+        "drop_workflow": 21.88206947376932,
+        "drop_setup": 20.605033015197925,
+        "drop_acceptance": 19.38337290065118
+      }
+    },
+    {
+      "path": "skills/nemo-relay-install/SKILL.md",
+      "group": "NeMo Relay",
+      "fold": 4,
+      "scores": {
+        "scope": 50,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 26.0,
+      "predictions": {
+        "median": 25.6,
+        "length": 20.12611454102155,
+        "equal": 22.000180963844635,
+        "four": 18.869964875788753,
+        "drop_scope": 22.318226419597835,
+        "drop_workflow": 19.652829422594735,
+        "drop_setup": 19.74400879746952,
+        "drop_acceptance": 18.65913349239139
+      }
+    },
+    {
+      "path": "skills/nemo-retriever/SKILL.md",
+      "group": "NeMo Retriever",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 0,
+        "setup": 0,
+        "acceptance": 0
+      },
+      "actual": 19.5,
+      "predictions": {
+        "median": 19.3,
+        "length": 16.334260163227075,
+        "equal": 16.866706826330663,
+        "four": 28.88098760671403,
+        "drop_scope": 16.9074061347346,
+        "drop_workflow": 29.55103325334506,
+        "drop_setup": 25.23536469391951,
+        "drop_acceptance": 28.4370591691414
+      }
+    },
+    {
+      "path": "skills/nemo-retriever-mcp/SKILL.md",
+      "group": "NeMo Retriever",
+      "fold": 0,
+      "scores": {
+        "scope": 50,
+        "workflow": 25,
+        "setup": 0,
+        "acceptance": 50
+      },
+      "actual": 15.8,
+      "predictions": {
+        "median": 19.3,
+        "length": 14.550609748283724,
+        "equal": 18.80161405769919,
+        "four": 22.66675547242488,
+        "drop_scope": 22.429292530741932,
+        "drop_workflow": 23.020744232469568,
+        "drop_setup": 18.05489788116413,
+        "drop_acceptance": 23.17487616969426
+      }
+    },
+    {
+      "path": "skills/nemotron-asr-finetune/SKILL.md",
+      "group": "Nemotron Speech",
+      "fold": 1,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 28.6,
+      "predictions": {
+        "median": 18.85,
+        "length": 21.608310284955575,
+        "equal": 20.91248855099033,
+        "four": 22.005277869367173,
+        "drop_scope": 20.77106421025662,
+        "drop_workflow": 22.033035972679325,
+        "drop_setup": 22.141205636990765,
+        "drop_acceptance": 21.859197393828307
+      }
+    },
+    {
+      "path": "skills/nemotron-speech/SKILL.md",
+      "group": "Nemotron Speech",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 100,
+        "acceptance": 25
+      },
+      "actual": 27.3,
+      "predictions": {
+        "median": 18.85,
+        "length": 21.65409057401067,
+        "equal": 22.72929767425141,
+        "four": 22.052266387338168,
+        "drop_scope": 19.192109442190933,
+        "drop_workflow": 22.583479672842095,
+        "drop_setup": 24.99682152666127,
+        "drop_acceptance": 21.72206849466316
+      }
+    },
+    {
+      "path": "skills/nvflare-autofl/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 19.3,
+      "predictions": {
+        "median": 25.6,
+        "length": 25.709746091796532,
+        "equal": 26.6702545532225,
+        "four": 29.932912570892874,
+        "drop_scope": 26.23693739077437,
+        "drop_workflow": 29.33684206522515,
+        "drop_setup": 29.07446027760869,
+        "drop_acceptance": 30.151042111556283
+      }
+    },
+    {
+      "path": "skills/nvflare-convert-lightning/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 13.600000000000001,
+      "predictions": {
+        "median": 25.6,
+        "length": 24.720864224953083,
+        "equal": 25.736239835346925,
+        "four": 24.47175606543091,
+        "drop_scope": 25.565308621352816,
+        "drop_workflow": 23.874023099278975,
+        "drop_setup": 25.68766809789883,
+        "drop_acceptance": 23.68084839371404
+      }
+    },
+    {
+      "path": "skills/nvflare-convert-pytorch/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": -4.1,
+      "predictions": {
+        "median": 25.6,
+        "length": 23.448075317697107,
+        "equal": 24.80222511747135,
+        "four": 23.56863153727573,
+        "drop_scope": 23.872003273559663,
+        "drop_workflow": 23.874023099278975,
+        "drop_setup": 25.12238713023515,
+        "drop_acceptance": 22.835162289101568
+      }
+    },
+    {
+      "path": "skills/nvflare-diagnose-job/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 50,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 9.6,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.010597502828787,
+        "equal": 23.86821039959578,
+        "four": 20.67621393209911,
+        "drop_scope": 25.70483711518414,
+        "drop_workflow": 19.652829422594735,
+        "drop_setup": 20.87457073279688,
+        "drop_acceptance": 20.350505701616335
+      }
+    },
+    {
+      "path": "skills/nvflare-fed-stats/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 19.3,
+      "predictions": {
+        "median": 25.6,
+        "length": 24.25211740710859,
+        "equal": 23.86821039959578,
+        "four": 22.665507009120557,
+        "drop_scope": 22.17869792576651,
+        "drop_workflow": 23.874023099278975,
+        "drop_setup": 24.55710616257147,
+        "drop_acceptance": 21.989476184489096
+      }
+    },
+    {
+      "path": "skills/nvflare-orient/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 28.300000000000004,
+      "predictions": {
+        "median": 25.6,
+        "length": 16.153267063340365,
+        "equal": 23.86821039959578,
+        "four": 24.9736236344863,
+        "drop_scope": 24.011531767390988,
+        "drop_workflow": 25.030978212757816,
+        "drop_setup": 25.12238713023515,
+        "drop_acceptance": 24.405087801973835
+      }
+    },
+    {
+      "path": "skills/nvflare-shared/SKILL.md",
+      "group": "NVIDIA FLARE",
+      "fold": 4,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 32.0,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.28964868967291,
+        "equal": 25.736239835346925,
+        "four": 28.7691657678181,
+        "drop_scope": 23.872003273559663,
+        "drop_workflow": 29.25217188944206,
+        "drop_setup": 29.9354844953371,
+        "drop_acceptance": 27.735430494071544
+      }
+    },
+    {
+      "path": "skills/nvidia-app/SKILL.md",
+      "group": "NVIDIA App",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 5.5,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.26356905464589,
+        "equal": 25.558822600294054,
+        "four": 22.980425505931905,
+        "drop_scope": 25.13930472250639,
+        "drop_workflow": 21.30271615285987,
+        "drop_setup": 24.648577808218278,
+        "drop_acceptance": 23.0453078918315
+      }
+    },
+    {
+      "path": "skills/nvidia-broadcast/SKILL.md",
+      "group": "NVIDIA Broadcast",
+      "fold": 3,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 100,
+        "acceptance": 50
+      },
+      "actual": 6.7,
+      "predictions": {
+        "median": 23.1,
+        "length": 28.374743203673734,
+        "equal": 26.869569369084033,
+        "four": 24.639332459868076,
+        "drop_scope": 24.058334799523788,
+        "drop_workflow": 24.121606853808018,
+        "drop_setup": 27.90485290926088,
+        "drop_acceptance": 24.547726641512316
+      }
+    },
+    {
+      "path": "skills/nvshmem-collect-performance-data/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 41.4,
+      "predictions": {
+        "median": 18.85,
+        "length": 24.07397838210849,
+        "equal": 23.334900715338435,
+        "four": 24.081392414283528,
+        "drop_scope": 22.065140693133795,
+        "drop_workflow": 23.810946635485664,
+        "drop_setup": 24.64048428579467,
+        "drop_acceptance": 24.122781037832727
+      }
+    },
+    {
+      "path": "skills/nvshmem-configure-nic-pe-mapping/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 34.5,
+      "predictions": {
+        "median": 18.85,
+        "length": 23.09856967192511,
+        "equal": 23.334900715338435,
+        "four": 24.081392414283528,
+        "drop_scope": 22.065140693133795,
+        "drop_workflow": 23.810946635485664,
+        "drop_setup": 24.64048428579467,
+        "drop_acceptance": 24.122781037832727
+      }
+    },
+    {
+      "path": "skills/nvshmem-docs/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 22.0,
+      "predictions": {
+        "median": 18.85,
+        "length": 18.17058181363777,
+        "equal": 22.123694633164384,
+        "four": 24.938791959691287,
+        "drop_scope": 21.299440461829814,
+        "drop_workflow": 25.281277131472663,
+        "drop_setup": 24.11538870223304,
+        "drop_acceptance": 25.06270496885094
+      }
+    },
+    {
+      "path": "skills/nvshmem-enable-tma/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 50,
+        "setup": 75,
+        "acceptance": 75
+      },
+      "actual": 38.8,
+      "predictions": {
+        "median": 18.85,
+        "length": 20.073730558554672,
+        "equal": 22.72929767425141,
+        "four": 22.270486722089455,
+        "drop_scope": 19.483161714033344,
+        "drop_workflow": 23.568083102142232,
+        "drop_setup": 22.70886029424318,
+        "drop_acceptance": 22.661992425681373
+      }
+    },
+    {
+      "path": "skills/nvshmem-get-started/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 37.8,
+      "predictions": {
+        "median": 18.85,
+        "length": 24.059730166053296,
+        "equal": 22.72929767425141,
+        "four": 23.33573437085061,
+        "drop_scope": 20.50996307779697,
+        "drop_workflow": 23.810946635485664,
+        "drop_setup": 24.11538870223304,
+        "drop_acceptance": 23.39238673175705
+      }
+    },
+    {
+      "path": "skills/nvshmem-install/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 75
+      },
+      "actual": 37.9,
+      "predictions": {
+        "median": 18.85,
+        "length": 24.14086478903982,
+        "equal": 22.72929767425141,
+        "four": 24.61920235436305,
+        "drop_scope": 21.82781671340301,
+        "drop_workflow": 25.03841359812923,
+        "drop_setup": 23.23395587780481,
+        "drop_acceptance": 25.06270496885094
+      }
+    },
+    {
+      "path": "skills/nvshmem-select-remote-transport/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 21.4,
+      "predictions": {
+        "median": 18.85,
+        "length": 23.656110814577772,
+        "equal": 22.123694633164384,
+        "four": 24.938791959691287,
+        "drop_scope": 21.299440461829814,
+        "drop_workflow": 25.281277131472663,
+        "drop_setup": 24.11538870223304,
+        "drop_acceptance": 25.06270496885094
+      }
+    },
+    {
+      "path": "skills/nvshmem-troubleshoot-and-report-bugs/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 28.7,
+      "predictions": {
+        "median": 18.85,
+        "length": 23.17710899962442,
+        "equal": 22.123694633164384,
+        "four": 24.938791959691287,
+        "drop_scope": 21.299440461829814,
+        "drop_workflow": 25.281277131472663,
+        "drop_setup": 24.11538870223304,
+        "drop_acceptance": 25.06270496885094
+      }
+    },
+    {
+      "path": "skills/nvshmem-tune-performance/SKILL.md",
+      "group": "NVSHMEM",
+      "fold": 1,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 50
+      },
+      "actual": 41.0,
+      "predictions": {
+        "median": 18.85,
+        "length": 19.11656329371696,
+        "equal": 21.518091592077354,
+        "four": 26.541849548531964,
+        "drop_scope": 22.088917845862657,
+        "drop_workflow": 26.751607627459663,
+        "drop_setup": 24.11538870223304,
+        "drop_acceptance": 26.733023205944832
+      }
+    },
+    {
+      "path": "skills/ovnewton-usage/SKILL.md",
+      "group": "ovnewton",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 30.4,
+      "predictions": {
+        "median": 21.7,
+        "length": 19.38708267747658,
+        "equal": 22.383418441503885,
+        "four": 23.662725443298417,
+        "drop_scope": 22.194283253967402,
+        "drop_workflow": 23.48769146709499,
+        "drop_setup": 23.845652143830023,
+        "drop_acceptance": 23.559649026731545
+      }
+    },
+    {
+      "path": "skills/portfolio-optimization/SKILL.md",
+      "group": "Portfolio Optimization",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 100,
+        "acceptance": 50
+      },
+      "actual": 14.099999999999998,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.990949636670088,
+        "equal": 27.675758706154166,
+        "four": 24.959544939815622,
+        "drop_scope": 23.795952787719088,
+        "drop_workflow": 24.100313137785815,
+        "drop_setup": 28.488557423785476,
+        "drop_acceptance": 24.93035684926623
+      }
+    },
+    {
+      "path": "skills/rtx-remix-modding/SKILL.md",
+      "group": "RTX Remix",
+      "fold": 3,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 25.7,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.43630953717612,
+        "equal": 25.249802500779,
+        "four": 26.655069936191715,
+        "drop_scope": 26.806777806706712,
+        "drop_workflow": 25.8037708516605,
+        "drop_setup": 26.709426739891533,
+        "drop_acceptance": 26.049064348790278
+      }
+    },
+    {
+      "path": "skills/runai-diagnose-failed-workload/SKILL.md",
+      "group": "Run:ai",
+      "fold": 3,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 14.400000000000002,
+      "predictions": {
+        "median": 23.1,
+        "length": 25.66571333226873,
+        "equal": 26.059685934931515,
+        "four": 23.328577914333078,
+        "drop_scope": 25.342852630686465,
+        "drop_workflow": 22.555986682610552,
+        "drop_setup": 25.01718295333783,
+        "drop_acceptance": 23.71430138668024
+      }
+    },
+    {
+      "path": "skills/runai-get-utilization-overview/SKILL.md",
+      "group": "Run:ai",
+      "fold": 3,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 23.5,
+      "predictions": {
+        "median": 23.1,
+        "length": 26.403959595380364,
+        "equal": 26.059685934931515,
+        "four": 28.900831902238345,
+        "drop_scope": 26.627370461849143,
+        "drop_workflow": 28.333740282265786,
+        "drop_setup": 27.90485290926088,
+        "drop_acceptance": 29.217252565732384
+      }
+    },
+    {
+      "path": "skills/runai-get-workload-health-summary/SKILL.md",
+      "group": "Run:ai",
+      "fold": 3,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 30.2,
+      "predictions": {
+        "median": 23.1,
+        "length": 26.325423021624605,
+        "equal": 26.464627652007774,
+        "four": 26.770082181053212,
+        "drop_scope": 25.342852630686465,
+        "drop_workflow": 26.227673568036902,
+        "drop_setup": 27.90485290926088,
+        "drop_acceptance": 26.88248960362235
+      }
+    },
+    {
+      "path": "skills/tao-finetune-cosmos-reason/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 25,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 27.200000000000003,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.346155376840738,
+        "equal": 22.67142852043624,
+        "four": 12.896582333337532,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 12.469888328787368,
+        "drop_setup": 13.330804855854382,
+        "drop_acceptance": 13.345643111536782
+      }
+    },
+    {
+      "path": "skills/tao-finetune-huggingface-model/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 25.4,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.275208370461353,
+        "equal": 24.606335751804767,
+        "four": 24.103421022787916,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 23.86007918369359,
+        "drop_setup": 23.077423258845357,
+        "drop_acceptance": 24.339963358468626
+      }
+    },
+    {
+      "path": "skills/tao-finetune-video-clip/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 25,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 0
+      },
+      "actual": 14.499999999999998,
+      "predictions": {
+        "median": 19.3,
+        "length": 23.806477802129237,
+        "equal": 19.769067673383454,
+        "four": 13.507395122901483,
+        "drop_scope": 20.65927088120307,
+        "drop_workflow": 13.305081922209753,
+        "drop_setup": 15.63796246711427,
+        "drop_acceptance": 13.110665987517999
+      }
+    },
+    {
+      "path": "skills/tao-run-deft-aoi/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 35.8,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.35250771541296,
+        "equal": 22.67142852043624,
+        "four": 26.9788667129218,
+        "drop_scope": 25.41054790036404,
+        "drop_workflow": 26.705556218519323,
+        "drop_setup": 24.255871427172927,
+        "drop_acceptance": 26.858465511842578
+      }
+    },
+    {
+      "path": "skills/tao-run-deft-aoi-cosmos3/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 0
+      },
+      "actual": 53.29999999999999,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.321502381521732,
+        "equal": 22.67142852043624,
+        "four": 24.957565011437282,
+        "drop_scope": 22.59240397839884,
+        "drop_workflow": 24.69527277711597,
+        "drop_setup": 25.434319595500494,
+        "drop_acceptance": 24.339963358468626
+      }
+    },
+    {
+      "path": "skills/tao-run-deft-cr-its-mining/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 75
+      },
+      "actual": 25.6,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.364128823233628,
+        "equal": 24.606335751804767,
+        "four": 23.43301782937782,
+        "drop_scope": 26.042400829420416,
+        "drop_workflow": 23.442482386982395,
+        "drop_setup": 21.849236365122547,
+        "drop_acceptance": 24.10498623444984
+      }
+    },
+    {
+      "path": "skills/tao-run-deft-object-detection/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 45.6,
+      "predictions": {
+        "median": 19.3,
+        "length": 23.854474962746934,
+        "equal": 22.67142852043624,
+        "four": 26.9788667129218,
+        "drop_scope": 25.41054790036404,
+        "drop_workflow": 26.705556218519323,
+        "drop_setup": 24.255871427172927,
+        "drop_acceptance": 26.858465511842578
+      }
+    },
+    {
+      "path": "skills/tao-run-deft-pas/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 30.4,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.327253488003905,
+        "equal": 21.703974904751977,
+        "four": 26.735535513836385,
+        "drop_scope": 23.47741480316827,
+        "drop_workflow": 26.705556218519323,
+        "drop_setup": 24.20613270177768,
+        "drop_acceptance": 26.623488387823794
+      }
+    },
+    {
+      "path": "skills/tao-run-dinov3-ssl-deft/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 50,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 50
+      },
+      "actual": 23.1,
+      "predictions": {
+        "median": 19.3,
+        "length": 21.18165557330867,
+        "equal": 22.67142852043624,
+        "four": 20.948375373871922,
+        "drop_scope": 27.20492454976982,
+        "drop_workflow": 20.59286399435502,
+        "drop_setup": 18.20411405734987,
+        "drop_acceptance": 21.361305388376657
+      }
+    },
+    {
+      "path": "skills/tao-train-sparse4d/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 35.9,
+      "predictions": {
+        "median": 19.3,
+        "length": 23.69471455209767,
+        "equal": 24.606335751804767,
+        "four": 24.103421022787916,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 23.86007918369359,
+        "drop_setup": 23.077423258845357,
+        "drop_acceptance": 24.339963358468626
+      }
+    },
+    {
+      "path": "skills/tao-validate-recipe-transfer/SKILL.md",
+      "group": "TAO Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 26.400000000000002,
+      "predictions": {
+        "median": 19.3,
+        "length": 24.591560506586703,
+        "equal": 22.67142852043624,
+        "four": 18.256670478977313,
+        "drop_scope": 24.248024180014635,
+        "drop_workflow": 18.164983756240478,
+        "drop_setup": 18.154375331954625,
+        "drop_acceptance": 18.60782611098392
+      }
+    },
+    {
+      "path": "skills/tilegym-converting-cutile-to-triton/SKILL.md",
+      "group": "TileGym",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 25,
+        "acceptance": 75
+      },
+      "actual": 9.0,
+      "predictions": {
+        "median": 21.7,
+        "length": 25.21530841886852,
+        "equal": 22.383418441503885,
+        "four": 23.653518294037177,
+        "drop_scope": 23.012154145891387,
+        "drop_workflow": 25.8825367783069,
+        "drop_setup": 20.0367477363079,
+        "drop_acceptance": 24.07399016163159
+      }
+    },
+    {
+      "path": "skills/tilegym-cutile-python/SKILL.md",
+      "group": "TileGym",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 50
+      },
+      "actual": -0.3,
+      "predictions": {
+        "median": 21.7,
+        "length": 26.074193877809932,
+        "equal": 23.44188649443394,
+        "four": 28.042710055402495,
+        "drop_scope": 27.826008592081,
+        "drop_workflow": 25.81258011264797,
+        "drop_setup": 24.648577808218278,
+        "drop_acceptance": 28.19778191770418
+      }
+    },
+    {
+      "path": "skills/vss-build-vision-ai/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 12.8,
+      "predictions": {
+        "median": 21.7,
+        "length": 31.821766771729436,
+        "equal": 24.500354547363997,
+        "four": 23.210927868141155,
+        "drop_scope": 23.885007269018736,
+        "drop_workflow": 21.23275948720094,
+        "drop_setup": 25.650570722596235,
+        "drop_acceptance": 23.0453078918315
+      }
+    },
+    {
+      "path": "skills/compileiq-author-objective/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 38.4,
+      "predictions": {
+        "median": 23.1,
+        "length": 25.012869149169287,
+        "equal": 24.439919066626484,
+        "four": 20.382959463130597,
+        "drop_scope": 23.408798405899844,
+        "drop_workflow": 20.990366511413086,
+        "drop_setup": 20.60579440663667,
+        "drop_acceptance": 21.3459718087577
+      }
+    },
+    {
+      "path": "skills/compileiq-booster-pack/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 29.600000000000005,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.56683206037586,
+        "equal": 24.844860783702742,
+        "four": 21.20039141596434,
+        "drop_scope": 25.018084433874492,
+        "drop_workflow": 20.990366511413086,
+        "drop_setup": 21.367653702025724,
+        "drop_acceptance": 22.113423970302936
+      }
+    },
+    {
+      "path": "skills/compileiq-bootstrap/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 100,
+        "setup": 100,
+        "acceptance": 25
+      },
+      "actual": 6.800000000000001,
+      "predictions": {
+        "median": 23.1,
+        "length": 22.952405230226088,
+        "equal": 25.65474421785526,
+        "four": 18.952066227101316,
+        "drop_scope": 24.237742144381357,
+        "drop_workflow": 17.91995053777638,
+        "drop_setup": 23.821756783968482,
+        "drop_acceptance": 18.2113502076281
+      }
+    },
+    {
+      "path": "skills/compileiq-debug/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 8.8,
+      "predictions": {
+        "median": 23.1,
+        "length": 25.419924641513703,
+        "equal": 26.059685934931515,
+        "four": 23.328577914333078,
+        "drop_scope": 25.342852630686465,
+        "drop_workflow": 22.555986682610552,
+        "drop_setup": 25.01718295333783,
+        "drop_acceptance": 23.71430138668024
+      }
+    },
+    {
+      "path": "skills/compileiq-run-search/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 50
+      },
+      "actual": 17.2,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.589696527338514,
+        "equal": 24.844860783702742,
+        "four": 24.148573089983216,
+        "drop_scope": 27.91188829301182,
+        "drop_workflow": 23.09643322564197,
+        "drop_setup": 22.12951299741478,
+        "drop_acceptance": 25.215639093958202
+      }
+    },
+    {
+      "path": "skills/compileiq-search-space/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 0,
+        "setup": 0,
+        "acceptance": 0
+      },
+      "actual": 9.9,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.188981391690998,
+        "equal": 22.010268764168934,
+        "four": 25.40107960118038,
+        "drop_scope": 23.118076701991047,
+        "drop_workflow": 27.485934849512983,
+        "drop_setup": 22.46656338896597,
+        "drop_acceptance": 24.4805934098873
+      }
+    },
+    {
+      "path": "skills/compileiq-validate-result/SKILL.md",
+      "group": "CompileIQ",
+      "fold": 3,
+      "scores": {
+        "scope": 25,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 0
+      },
+      "actual": 33.1,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.40924687986663,
+        "equal": 23.630035632473966,
+        "four": 23.098553424610092,
+        "drop_scope": 28.270702982726963,
+        "drop_workflow": 21.70818124985775,
+        "drop_setup": 22.626330614599134,
+        "drop_acceptance": 22.047450877016097
+      }
+    },
+    {
+      "path": "skills/cudaq-guide/SKILL.md",
+      "group": "CUDA-Q",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 25,
+        "setup": 100,
+        "acceptance": 50
+      },
+      "actual": 17.5,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.16270788007037,
+        "equal": 24.80222511747135,
+        "four": 19.213020561463832,
+        "drop_scope": 20.87796435973226,
+        "drop_workflow": 21.64478304810439,
+        "drop_setup": 22.565520009515698,
+        "drop_acceptance": 19.573864567004357
+      }
+    },
+    {
+      "path": "skills/cudnn-compile-and-serialize/SKILL.md",
+      "group": "cuDNN Frontend",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 75,
+        "setup": 0,
+        "acceptance": 25
+      },
+      "actual": 10.4,
+      "predictions": {
+        "median": 25.6,
+        "length": 24.686230446544112,
+        "equal": 20.132151528093488,
+        "four": 17.3825393678227,
+        "drop_scope": 24.290588755053637,
+        "drop_workflow": 16.58859085938933,
+        "drop_setup": 15.496192400031248,
+        "drop_acceptance": 17.74440241777842
+      }
+    },
+    {
+      "path": "skills/cudnn-install/SKILL.md",
+      "group": "cuDNN Frontend",
+      "fold": 4,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 1.2,
+      "predictions": {
+        "median": 25.6,
+        "length": 23.942919055893142,
+        "equal": 22.934195681720208,
+        "four": 19.77308940394393,
+        "drop_scope": 24.011531767390988,
+        "drop_workflow": 19.652829422594735,
+        "drop_setup": 20.309289765133197,
+        "drop_acceptance": 19.504819597003863
+      }
+    },
+    {
+      "path": "skills/fastgen-add-method/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 25,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": -15.7,
+      "predictions": {
+        "median": 23.1,
+        "length": 22.41849455367392,
+        "equal": 23.630035632473966,
+        "four": 21.085379171102844,
+        "drop_scope": 26.482009609894742,
+        "drop_workflow": 20.566463795036686,
+        "drop_setup": 20.172227532656375,
+        "drop_acceptance": 21.279998715470864
+      }
+    },
+    {
+      "path": "skills/fastgen-configure/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": -12.5,
+      "predictions": {
+        "median": 23.1,
+        "length": 22.488342337024818,
+        "equal": 24.439919066626484,
+        "four": 22.39613371663784,
+        "drop_scope": 25.197491778732065,
+        "drop_workflow": 22.13208396623415,
+        "drop_setup": 23.059897488579427,
+        "drop_acceptance": 22.113423970302936
+      }
+    },
+    {
+      "path": "skills/fastgen-develop/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 50,
+        "workflow": 50,
+        "setup": 0,
+        "acceptance": 0
+      },
+      "actual": -5.5,
+      "predictions": {
+        "median": 23.1,
+        "length": 21.317116195179747,
+        "equal": 22.820152198321452,
+        "four": 27.035943506847868,
+        "drop_scope": 26.336648757940342,
+        "drop_workflow": 27.485934849512983,
+        "drop_setup": 23.990281979744076,
+        "drop_acceptance": 26.01549773297777
+      }
+    },
+    {
+      "path": "skills/fastgen-inference/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 25,
+        "workflow": 25,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 0.0,
+      "predictions": {
+        "median": 23.1,
+        "length": 21.570709677134918,
+        "equal": 22.820152198321452,
+        "four": 19.450515265435357,
+        "drop_scope": 23.263437553945444,
+        "drop_workflow": 20.566463795036686,
+        "drop_setup": 18.64850894187827,
+        "drop_acceptance": 19.745094392380395
+      }
+    },
+    {
+      "path": "skills/fastgen-runtime/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 25,
+        "workflow": 25,
+        "setup": 0,
+        "acceptance": 25
+      },
+      "actual": 3.1,
+      "predictions": {
+        "median": 23.1,
+        "length": 22.24756690237743,
+        "equal": 22.415210481245193,
+        "four": 21.581264986620493,
+        "drop_scope": 24.547955385108125,
+        "drop_workflow": 22.67253050926557,
+        "drop_setup": 18.64850894187827,
+        "drop_acceptance": 22.07985735449043
+      }
+    },
+    {
+      "path": "skills/fastgen-setup/SKILL.md",
+      "group": "FastGen",
+      "fold": 3,
+      "scores": {
+        "scope": 25,
+        "workflow": 25,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 10.0,
+      "predictions": {
+        "median": 23.1,
+        "length": 21.896557439939002,
+        "equal": 23.22509391539771,
+        "four": 17.319765544250224,
+        "drop_scope": 21.978919722782766,
+        "drop_workflow": 18.4603970808078,
+        "drop_setup": 18.64850894187827,
+        "drop_acceptance": 17.41033143027036
+      }
+    },
+    {
+      "path": "skills/ising-calibration-setup/SKILL.md",
+      "group": "Ising",
+      "fold": 4,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 5.3,
+      "predictions": {
+        "median": 25.6,
+        "length": 24.477135014178465,
+        "equal": 26.6702545532225,
+        "four": 27.624795945527126,
+        "drop_scope": 24.40410354914989,
+        "drop_workflow": 28.17988695174631,
+        "drop_setup": 28.50917930994501,
+        "drop_acceptance": 27.735430494071544
+      }
+    },
+    {
+      "path": "skills/modelopt-day0-release/SKILL.md",
+      "group": "Model Optimizer",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 50,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 36.1,
+      "predictions": {
+        "median": 19.3,
+        "length": 25.117110137327007,
+        "equal": 22.67142852043624,
+        "four": 23.61675862461709,
+        "drop_scope": 22.314891082818864,
+        "drop_workflow": 23.86007918369359,
+        "drop_setup": 22.977945808054866,
+        "drop_acceptance": 23.870009110431056
+      }
+    },
+    {
+      "path": "skills/nemo-fabric-integrate/SKILL.md",
+      "group": "NeMo Fabric",
+      "fold": 2,
+      "scores": {
+        "scope": 50,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 46.7,
+      "predictions": {
+        "median": 21.7,
+        "length": 28.419784623209644,
+        "equal": 22.383418441503885,
+        "four": 18.921961372470157,
+        "drop_scope": 23.44858070745506,
+        "drop_workflow": 18.505119167933923,
+        "drop_setup": 19.00367961388487,
+        "drop_acceptance": 19.098363056360473
+      }
+    },
+    {
+      "path": "skills/newton-performance/SKILL.md",
+      "group": "Newton",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 0
+      },
+      "actual": 1.6,
+      "predictions": {
+        "median": 19.3,
+        "length": 20.204970635695283,
+        "equal": 20.736521289067717,
+        "four": 27.162607508161067,
+        "drop_scope": 21.68303815376249,
+        "drop_workflow": 27.123153015230518,
+        "drop_setup": 25.38458087010525,
+        "drop_acceptance": 26.623488387823794
+      }
+    },
+    {
+      "path": "skills/nixl-docs/SKILL.md",
+      "group": "NIXL",
+      "fold": 1,
+      "scores": {
+        "scope": 50,
+        "workflow": 25,
+        "setup": 75,
+        "acceptance": 25
+      },
+      "actual": 10.0,
+      "predictions": {
+        "median": 18.85,
+        "length": 25.397606231316306,
+        "equal": 19.701282468816277,
+        "four": 15.657800498008308,
+        "drop_scope": 16.871231595550128,
+        "drop_workflow": 17.071600784555557,
+        "drop_setup": 18.235398580196996,
+        "drop_acceptance": 15.524582969560427
+      }
+    },
+    {
+      "path": "skills/nvalchemi-toolkit/SKILL.md",
+      "group": "ALCHEMI Toolkit",
+      "fold": 0,
+      "scores": {
+        "scope": 75,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 8.1,
+      "predictions": {
+        "median": 19.3,
+        "length": 23.98912782663581,
+        "equal": 25.573789367489027,
+        "four": 21.65504732697872,
+        "drop_scope": 25.157390004650985,
+        "drop_workflow": 21.432198945579046,
+        "drop_setup": 23.077423258845357,
+        "drop_acceptance": 21.82146120509467
+      }
+    },
+    {
+      "path": "skills/nvidia-ontology-management/SKILL.md",
+      "group": "Auto Ontology",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 19.1,
+      "predictions": {
+        "median": 19.3,
+        "length": 20.661701890121535,
+        "equal": 25.573789367489027,
+        "four": 27.0151354726185,
+        "drop_scope": 23.224256907455217,
+        "drop_workflow": 27.127294373032154,
+        "drop_setup": 27.9009937349456,
+        "drop_acceptance": 27.083644204541805
+      }
+    },
+    {
+      "path": "skills/nvidia-ontology-query/SKILL.md",
+      "group": "Auto Ontology",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 30.8,
+      "predictions": {
+        "median": 19.3,
+        "length": 21.598672586955026,
+        "equal": 25.573789367489027,
+        "four": 29.70684036751311,
+        "drop_scope": 26.181157277210403,
+        "drop_workflow": 29.555174611146697,
+        "drop_setup": 27.950732460340845,
+        "drop_acceptance": 29.837123481934547
+      }
+    },
+    {
+      "path": "skills/nvidia-ontology-setup/SKILL.md",
+      "group": "Auto Ontology",
+      "fold": 0,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": 22.8,
+      "predictions": {
+        "median": 19.3,
+        "length": 22.89970346962867,
+        "equal": 23.638882136120504,
+        "four": 29.890581162752383,
+        "drop_scope": 22.45364753060885,
+        "drop_workflow": 29.97277140785789,
+        "drop_setup": 29.07944190327317,
+        "drop_acceptance": 29.60214635791576
+      }
+    },
+    {
+      "path": "skills/nvidia-skill-finder/SKILL.md",
+      "group": "NVIDIA Skills",
+      "fold": 4,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 40.0,
+      "predictions": {
+        "median": 25.6,
+        "length": 22.468432117530583,
+        "equal": 22.934195681720208,
+        "four": 26.378615731696872,
+        "drop_scope": 24.151060261222312,
+        "drop_workflow": 26.187933326236656,
+        "drop_setup": 25.12238713023515,
+        "drop_acceptance": 25.9750133148461
+      }
+    },
+    {
+      "path": "skills/triton-onnx-model-repository/SKILL.md",
+      "group": "Triton Inference Server",
+      "fold": 3,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 100,
+        "acceptance": 50
+      },
+      "actual": 9.0,
+      "predictions": {
+        "median": 23.1,
+        "length": 25.476818430849853,
+        "equal": 26.869569369084033,
+        "four": 24.639332459868076,
+        "drop_scope": 24.058334799523788,
+        "drop_workflow": 24.121606853808018,
+        "drop_setup": 27.90485290926088,
+        "drop_acceptance": 24.547726641512316
+      }
+    },
+    {
+      "path": "skills/triton-pytorch-model-repository/SKILL.md",
+      "group": "Triton Inference Server",
+      "fold": 3,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 25
+      },
+      "actual": -0.7,
+      "predictions": {
+        "median": 23.1,
+        "length": 24.148655179048255,
+        "equal": 24.844860783702742,
+        "four": 25.837637983357972,
+        "drop_scope": 25.197491778732065,
+        "drop_workflow": 25.8037708516605,
+        "drop_setup": 25.94756744450248,
+        "drop_acceptance": 25.28161218724504
+      }
+    },
+    {
+      "path": "skills/trtllm-serve-config-guide/SKILL.md",
+      "group": "TensorRT-LLM",
+      "fold": 4,
+      "scores": {
+        "scope": 25,
+        "workflow": 75,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 42.6,
+      "predictions": {
+        "median": 25.6,
+        "length": 19.43138256548428,
+        "equal": 21.06616624596906,
+        "four": 15.97754727061213,
+        "drop_scope": 24.151060261222312,
+        "drop_workflow": 15.431635745910492,
+        "drop_setup": 15.496192400031248,
+        "drop_acceptance": 16.174476904906154
+      }
+    },
+    {
+      "path": "skills/vss-ask-video/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 15.2,
+      "predictions": {
+        "median": 21.7,
+        "length": 26.36294195275611,
+        "equal": 25.558822600294054,
+        "four": 30.021829489286212,
+        "drop_scope": 26.482656657293695,
+        "drop_workflow": 28.610177097573917,
+        "drop_setup": 28.488557423785476,
+        "drop_acceptance": 30.08283087513891
+      }
+    },
+    {
+      "path": "skills/vss-generate-video-report/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 75,
+        "setup": 50,
+        "acceptance": 50
+      },
+      "actual": 49.0,
+      "predictions": {
+        "median": 21.7,
+        "length": 29.046479471791027,
+        "equal": 24.500354547363997,
+        "four": 27.942484789708175,
+        "drop_scope": 23.44858070745506,
+        "drop_workflow": 28.610177097573917,
+        "drop_setup": 26.683638845019264,
+        "drop_acceptance": 28.020934997102614
+      }
+    },
+    {
+      "path": "skills/vss-generate-video-report-rag/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 25,
+        "acceptance": 25
+      },
+      "actual": 18.8,
+      "predictions": {
+        "median": 21.7,
+        "length": 22.98926375191693,
+        "equal": 23.44188649443394,
+        "four": 32.78347412623076,
+        "drop_scope": 26.57171113859334,
+        "drop_workflow": 30.795152411809042,
+        "drop_setup": 29.49055033816343,
+        "drop_acceptance": 32.659067888075256
+      }
+    },
+    {
+      "path": "skills/vss-search-archive/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 75,
+        "workflow": 75,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 9.7,
+      "predictions": {
+        "median": 21.7,
+        "length": 24.181076277615727,
+        "equal": 24.500354547363997,
+        "four": 20.90108080635387,
+        "drop_scope": 22.105228772667758,
+        "drop_workflow": 21.30271615285987,
+        "drop_setup": 22.843659229452065,
+        "drop_acceptance": 20.983412013795203
+      }
+    },
+    {
+      "path": "skills/vss-summarize-video/SKILL.md",
+      "group": "Video Search and Summarization",
+      "fold": 2,
+      "scores": {
+        "scope": 100,
+        "workflow": 100,
+        "setup": 75,
+        "acceptance": 50
+      },
+      "actual": 16.7,
+      "predictions": {
+        "median": 21.7,
+        "length": 26.344548761438247,
+        "equal": 26.61729065322411,
+        "four": 27.490687214550917,
+        "drop_scope": 25.13930472250639,
+        "drop_workflow": 26.355245117679864,
+        "drop_setup": 28.488557423785476,
+        "drop_acceptance": 27.50659386220257
+      }
+    }
+  ]
+}

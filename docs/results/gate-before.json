@@ -1,0 +1,770 @@
+[
+  {
+    "phrase": "quartz embroidery",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 23.060699997586198
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.683699993416667
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 2.438900002744049
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.070500009926036
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.2894000032683834
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 5.051499989349395
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.364900010637939
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.1384000030811876
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.8432000001193956
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.7832999951206148
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.391699996427633
+  },
+  {
+    "phrase": "quartz embroidery",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.4085999941453338
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 2.428499996312894
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.553599992301315
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3020999981090426
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.7126999959582463
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.973200000473298
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 4.077699995832518
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.609499995945953
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 4.1997000080300495
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.829499997664243
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.4161999938078225
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.752300006453879
+  },
+  {
+    "phrase": "ceramic glazing",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 5.54490000649821
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.871599998092279
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.419100001337938
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3549000072525814
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.1481999903917313
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 2.3106000007828698
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 2.968100001453422
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.2404999947175384
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 4.255099993315525
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 5.706399999326095
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 5.891399996471591
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 6.3513999921269715
+  },
+  {
+    "phrase": "knitting patterns",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 6.474399997387081
+  },
+  {
+    "phrase": "violet typography",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 6.206299993209541
+  },
+  {
+    "phrase": "violet typography",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 6.075199999031611
+  },
+  {
+    "phrase": "violet typography",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 4.9128000100608915
+  },
+  {
+    "phrase": "violet typography",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 5.590500004473142
+  },
+  {
+    "phrase": "violet typography",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 6.028799994965084
+  },
+  {
+    "phrase": "violet typography",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 4.879599990090355
+  },
+  {
+    "phrase": "violet typography",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 5.927999998675659
+  },
+  {
+    "phrase": "violet typography",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 4.620200008503161
+  },
+  {
+    "phrase": "violet typography",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.355499997269362
+  },
+  {
+    "phrase": "violet typography",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 4.040100000565872
+  },
+  {
+    "phrase": "violet typography",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.1236000068020076
+  },
+  {
+    "phrase": "violet typography",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 2.4893000081647187
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 4.098300007171929
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.431199991609901
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0329000001074746
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3288999984506518
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.5530000022845343
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0378000083146617
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.6521000001812354
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0734000029042363
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.396300002350472
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.144000002066605
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.758499995456077
+  },
+  {
+    "phrase": "acoustic notation",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.440000000409782
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.185299996403046
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.479000006336719
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.365900003700517
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.6439999967115
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.367400000570342
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.4328000037930906
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0764999974053353
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.4398999996483326
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.5647000040626153
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.2143999997060746
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.161999993608333
+  },
+  {
+    "phrase": "textile weaving",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.030299994861707
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.045699995709583
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0234000005293638
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.785199995036237
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3131999953184277
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.407700001844205
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.2150999904843047
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.9493999938713387
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.1872999970801175
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.3974999969359487
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.1692000047769397
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.441500011831522
+  },
+  {
+    "phrase": "parchment repair",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.201600004103966
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "yes",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3204000064870343
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "deny",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.0983000033302233
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "unsupported",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.39209999947343
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "exclude",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.1343000009655952
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "referral",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.714699996635318
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "heading",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 3.1906999938655645
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "negcn",
+    "expected": false,
+    "actual": true,
+    "reason": null,
+    "ms": 4.08410000090953
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "positive",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 5.073300009826198
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "offline",
+    "expected": false,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 5.21669999579899
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "optional",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 4.987500011338852
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "offlinecn",
+    "expected": true,
+    "actual": false,
+    "reason": "environment_mismatch",
+    "ms": 3.63439999637194
+  },
+  {
+    "phrase": "bonsai pruning",
+    "case": "negative",
+    "expected": true,
+    "actual": true,
+    "reason": null,
+    "ms": 3.3419999963371083
+  }
+]

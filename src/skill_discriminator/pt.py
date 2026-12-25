@@ -14,13 +14,14 @@ from . import pt_model, pt_semantic, source_import
 from .inspection import citation, clean, description_lines, frontmatter
 from .profile import HEADER, HEADING, prose_lines
 from .pt_discovery import DEEPSEEK_WEB, Candidate, discover
-from .pt_evidence import EXCLUSION, paired_evidence, scoped_claims
+from .pt_evidence import paired_evidence, positive_claim, scoped_claims
 from .pt_license import license_evidence
 from .pt_retrieval import Document, Retrieval, Task, document, plan, terms
 from .service import assess_imported
 
 NETWORK_NEEDED = re.compile(
     r"(?:\b(?:requires?|needs?|must have)\b.{0,48}\b(?:internet|network) (?:access|connection)\b)"
+    r"|\b(?:cannot|can['’]t)\s+(?:run|work|operate)\s+without\s+(?:an?\s+)?(?:internet|network)\b"
     r"|(?:必须|需要).{0,12}(?:联网|访问外网|网络连接)", re.IGNORECASE,
 )
 OFFLINE_REQUEST = re.compile(r"\boffline\b|\b(?:without|no) (?:internet|network)\b|离线|不联网|不能联网|禁止联网", re.IGNORECASE)
@@ -106,8 +107,15 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
     raw = files["SKILL.md"]
     header = HEADER.match(raw)
     header_lines = len(header[0].splitlines()) if header else 0
-    rows = description_lines(raw) + prose_lines(raw, header_lines)
-    claims = scoped_claims(rows, header_lines) if any(item.output for item in task.requirements) else []
+    description = description_lines(raw)
+    if len(description) == 1 and "\\u" in description[0][1]:
+        # YAML may escape a denial in a quoted description. Keep the original citation line.
+        metadata, _ = frontmatter(raw.removeprefix("\ufeff"))
+        if isinstance(metadata.get("description"), str):
+            description = [(description[0][0], metadata["description"])]
+    rows = description + prose_lines(raw, header_lines)
+    claims = scoped_claims(rows, header_lines)
+    affirmative = [(c.line, c.text) for c in claims if positive_claim(c.text)]
     synopsis = f"{doc.name} {doc.description}"
     sdk_names = {name.casefold() for name in SDK_SCOPE.findall(doc.description)}
     scoped_sdk = {name for name in sdk_names if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", doc.name, re.IGNORECASE)}
@@ -148,9 +156,9 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
             support, output = pair
         else:
             support = next((
-                number for number, line in rows
+                number for number, line in affirmative
                 if (not domain or domain.search(synopsis + " " + line))
-                and not HEADING.match(line) and not EXCLUSION.search(line) and item.evidence.search(line)
+                and not HEADING.match(line) and item.evidence.search(line)
             ), None)
             output = None
             if support is None:
@@ -172,13 +180,27 @@ def _task_fit(task: Task, doc: Document, files: dict, source: dict) -> tuple[lis
     if not task.requirements:
         query_terms = set(terms(task.ranking_text))
         if len(query_terms) >= 2:
-            candidates = [(len(query_terms.intersection(terms(line))), number) for number, line in rows
-                          if not EXCLUSION.search(line)]
+            candidates = [(len(query_terms.intersection(terms(line))), number) for number, line in affirmative]
             coverage, best_line = max(candidates, key=lambda row: (row[0], -row[1]), default=(0, 0))
             if coverage >= 2 and query_terms.intersection(terms(synopsis)):
                 matched.append({"id": "task_terms", "label": "任务关键词呼应",
                                 "evidence": _publish_evidence(files, best_line, source)})
     return matched, excluded_facets
+
+
+_NETWORK_NEGATION = re.compile(
+    r"\b(?:(?:does?|did|will|is|are) not|doesn['’]t|never|no longer)\s+(?:require|need)s?\b"
+    r"|(?:并不|不|无)(?:需要|必须)|无需",
+    re.IGNORECASE,
+)
+
+
+def _requires_network(line: str) -> bool:
+    # A separate affirmative requirement still applies even after a negation.
+    for part in re.split(r"[。；;!！?？]|(?<=\.)\s+|\bbut\b|但", line, flags=re.I):
+        if NETWORK_NEEDED.search(_NETWORK_NEGATION.sub(" ", part)):
+            return True
+    return False
 
 
 def _runtime_requirements(raw: str) -> tuple[str | None, bool]:
@@ -188,9 +210,9 @@ def _runtime_requirements(raw: str) -> tuple[str | None, bool]:
     bins = requires.get("bins") if isinstance(requires, dict) else None
     network = next((HOSTED_BINARIES[item] for item in bins if isinstance(item, str) and item in HOSTED_BINARIES), None) if isinstance(bins, list) else None
     lines = raw.splitlines()
-    if network is None and any(NETWORK_NEEDED.search(line) and not EXCLUSION.search(line) for line in lines):
+    if network is None and any(_requires_network(line) for line in lines):
         network = "需要联网"
-    return network, any(HARDWARE.search(line) and not EXCLUSION.search(line) for line in lines)
+    return network, any(HARDWARE.search(line) and positive_claim(line) for line in lines)
 
 
 def _assess_candidate(candidate: Candidate, source: dict, task: Task, environment: dict, licence: dict) -> Review:
@@ -215,6 +237,10 @@ def _assess_candidate(candidate: Candidate, source: dict, task: Task, environmen
         excluded = "insufficient_task_evidence"
     if explicit_network and environment.get("network_allowed") is None and "允许访问网络" not in notes:
         notes.append(explicit_network)
+    proof = report["assessment"]["dimensions"][-1]
+    if (proof.get("applies_to_current_task") is True and proof.get("lift") is not None
+            and proof["lift"] <= 0):
+        notes.append("匹配任务的已有实测未显示正增益，请先核对测试范围。")
     if hardware:
         notes.append("核对 NVIDIA GPU、驱动和所需软件版本")
     if any(m["id"] == "data_pandas" for m in fit):
@@ -337,10 +363,21 @@ FILTER_REASONS = {
 }
 
 
+def gate_decision(state: str) -> str:
+    """Group decisions without turning unavailable evidence into a negative label."""
+    if state in {"repair_required", "environment_mismatch", "license_restricted", "declared_out_of_scope"}:
+        return "blocked"
+    if state == "duplicate_document":
+        return "duplicate"
+    if state in {"eligible", "conditional"}:
+        return state
+    return "unverified"
+
+
 def _outcome(review: Review, state: str) -> dict:
     report = review.report
     source = report["source_import"]
-    outcome = {"key": review.candidate.key, "status": state,
+    outcome = {"key": review.candidate.key, "status": state, "decision": gate_decision(state),
                "license": review.license["id"], "license_state": review.license["state"],
                "url": source["canonical_url"], "matched": sorted(_requirements(review)),
                "scope": source.get("inspection_scope"), "reason": FILTER_REASONS.get(state)}
@@ -471,6 +508,8 @@ def recommend(
                     reviews.append(review)
                     seen.add(key)
             outcomes[review.candidate.key] = _outcome(review, state)
+    for outcome in outcomes.values():
+        outcome["decision"] = gate_decision(outcome["status"])
     assessed = time.monotonic()
     selected, covered, semantic = select(reviews, task, limit)
     ended = time.monotonic()

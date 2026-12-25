@@ -30,6 +30,23 @@ _NEGATIVE_CLAIM = re.compile(
     r"\b(?:never|do not|must not|not (?:supported|available)|unsupported|cannot)\b|不得|禁止|不支持",
     re.IGNORECASE,
 )
+_NON_OFFER = re.compile(
+    r"\b(?:(?:does|did|can|will|should) not|doesn['’]t|won['’]t|not intended for|"
+    r"out of scope|use (?:another|a different) skill|refer to (?:another|a different) skill)\b"
+    r"|不提供|不用于|不具备|请改用|请使用其他|不包含",
+    re.IGNORECASE,
+)
+
+
+def positive_claim(text: str) -> bool:
+    """A match in a denial or referral is not affirmative evidence."""
+    text = re.sub(
+        r"\b(?:does not|doesn['’]t|do not) (?:require|need) (?:an? )?(?:network|internet)(?: access| connection)?\b",
+        " ", text, flags=re.I,
+    )
+    return not (EXCLUSION.search(text) or _NEGATIVE_CLAIM.search(text) or _NON_OFFER.search(text))
+
+
 _DENIED_AUTHORING = re.compile(
     r"\b(?:never|do not|must not|cannot)\s+(?:generate|create|draw|write|author)\b|(?:禁止|不得|不能)(?:生成|绘制|编写)",
     re.IGNORECASE,
@@ -214,7 +231,7 @@ def paired_evidence(item: Requirement, claims: list[Claim], synopsis: str) -> tu
         if not claim.in_description and (denies_format or denies_authoring):
             restrictions.add(claim.section)
             continue
-        if EXCLUSION.search(claim.text) or _NEGATIVE_CLAIM.search(claim.text):
+        if not positive_claim(claim.text):
             continue
         operation = item.evidence.search(claim.text)
         output = item.output.search(claim.text)
