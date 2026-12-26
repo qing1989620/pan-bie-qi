@@ -28,7 +28,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize SCOPE 开源技能检索、判别与推荐}
-\fancyhead[R]{\footnotesize 证据核查与推荐实验 · 1.9.4}
+\fancyhead[R]{\footnotesize 工作流证据与双池路由实验}
 \fancyfoot[C]{\footnotesize\thepage}
 \makeatletter
 \def\ps@pprintTitle{\ps@fancy}
@@ -41,11 +41,11 @@
 \address{SCOPE 源码与复核材料 \quad \url{https://github.com/qing1989620/pan-bie-qi}}
 \journal{独立判别器研究报告}
 \begin{abstract}
-开源技能推荐需要在有限名额内覆盖智能体任务的多项要求。现有检索方法能够识别相关文档，但当操作与交付条件分属不同工作流时，文档级相关性可能高估单个技能的适用范围，进而挤占互补技能的推荐名额。本文提出 SCOPE 框架，按章节路径约束同一版本内的操作与交付证据配对，并在贪心选择后对等规模候选组合进行覆盖复核。在 11 份公开指南构成的 15 组任务与文档配对上，工作流核查使 5 个负例中的误判由 2 个降至 0 个，10 个正例中正确识别的数量保持为 9 个。在同一批材料组成的 8 个任务候选池上，固定 Graph-of-Skills 排序组件的输出后，加入证据核查使首选或弃权正确的任务数从 6 个增至 8 个。在 5,400 个模拟候选池中，等规模枚举在 296 个池中提高了需求覆盖数，其余持平。结果表明，在所测材料中，工作流约束可减少跨流程误配，组合复核可弥补部分贪心选择造成的覆盖损失。SCOPE 已接入智能体对话界面，支持用户在采用前核对原文依据、运行条件与未满足的需求。
+智能体从开放技能库为复合任务选择技能时，推荐名额往往有限。文档中的操作和交付条件可能分属不同流程，相关性排序也可能反复命中同一类技能。两种误差都会导致必要能力缺失，但仅观察最终推荐清单难以区分原因。本文提出 SCOPE，将操作与交付声明约束在同一工作流内，按已核实的需求选择互补技能，并分别考察候选来源、重排预算与集合选择对覆盖的影响。在 15 组公开文档配对中，工作流约束将 5 个负例中的误判从 2 个降至 0 个，10 个正例仍识别出 9 个。在 SkillRouter 基准的 75 个任务上，固定 50 项候选后，残差多样性选择仅使两种难度下的平均前十找全率提高 0.67 个百分点。在困难候选池中，将稠密检索与利用公开图检索候选的第二路排序融合，前十找全数由单路的 34 题增至 41 题，但前五仅找全 33 题，低于第二路单独使用时的 37 题。结果表明，扩大候选来源有助于补回遗漏技能，收益取决于可用名额。SCOPE 已接入智能体对话界面，用户可在采用前核查能力依据和运行条件。
 
 \end{abstract}
 \begin{keyword}
-Agent Skill \sep 任务条件推荐 \sep 证据配对 \sep 版本绑定 \sep Agent 集成
+Agent Skill \sep 工作流证据 \sep 技能路由 \sep 排名融合 \sep 任务覆盖
 \end{keyword}
 \end{frontmatter}
 
@@ -58,7 +58,7 @@ Li 等提出的 SkillFlow 检索系统通过分级筛选降低大规模技能库
 
 本文提出 SCOPE（Skill Coverage Optimization and Provenance Evaluation），将技能推荐表述为受工作流证据约束的最大覆盖问题。判别器在固定版本内追溯每项操作与交付声明的章节归属，推荐器只对通过核查的需求计数，并在仍有可补需求时比较等规模组合。
 
-为分离两个环节的效应，本文分别固定输入文档、候选排序与需求覆盖矩阵，考察路径约束对证据误配、判别结果对首项决策以及组合复核对覆盖数量的影响。另在 R3-Skill 基准数据集上复测检索模型，并在智能体中记录从用户查询到技能选用的交互结果。
+本文分别固定文档、候选清单与需求覆盖矩阵，检验三种可能的误差来源。工作流核查能否纠正文档中的错误归属？同一批候选中，增加多样性是否有助于找全必要技能？如果关键技能在重排前已经遗漏，增加检索来源能补回多少？第~\ref{sec:dual} 节在相同任务上对照两种候选库和两档重排预算，后文再报告文档核查、组合复核与智能体试用的独立结果。
 
 \section{相关工作与对照设计}
 
@@ -146,6 +146,77 @@ STAR 服务推荐框架根据尚未满足的需求调整选择次序\cite{star}�
 仅当覆盖数严格增加时替换原组合。此目标允许多个候选分别支持不同需求，不保证它们具备可直接衔接的输入输出接口。
 
 当贪心结果已覆盖全部可达需求时，系统直接返回。否则，对于至多 10 个候选的固定池，最多比较 $\binom{10}{5}=252$ 个组合。该规模上限使等规模枚举可行，其最优性仅限于给定候选集和已核实的能力矩阵。
+
+\section{候选来源与集合选择的双池实验}\label{sec:dual}
+
+\subsection{如何区分漏检与排序错误}
+
+SkillRouter 研究将技能路由分为向量召回和逐项重排两个阶段\cite{srnew}。DSR 论文进一步提出，相关性相近的技能可能覆盖重复需求，可在扣除共同查询方向后衡量候选之间的冗余\cite{dsrnew}。SkillNet 论文中的 Fabric 路由系统则从技能图中扩展候选，并由 Explorer 选择技能\cite{fabricnew}。这三种方法作用于不同阶段。若必要技能没有进入候选池，任何只改变池内顺序的方法都无法找全。因此本文先固定重排器改变候选数，再固定候选集合改变选择规则，最后引入另一路候选。
+
+SkillRouter 公开基准去除通用任务后保留 75 题，其中 24 题需要单个核心技能，51 题需要多个。Easy 库含 78,361 项，Hard 库另加 780 项干扰技能。两库共用任务与核心标注，不能视为 150 个独立任务。令 $G_t$ 为任务 $t$ 的核心技能集合，$P_t^k$ 为前 $k$ 个预测标识。逐题计算
+\[
+ R_t^k=\frac{|P_t^k\cap G_t|}{|G_t|},\qquad
+ F_t^k=\mathbf{1}\{G_t\subseteq P_t^k\}.
+\]
+召回率对部分命中计分，找全率要求所有核心技能同时出现。报告先在各池按题平均，再对两池等权平均。若一个替代技能功能等价却没有列入标注，指标仍将其计为未命中。图~\ref{fig:pt-framework} 所示的工作流判断与组合复核在独立实验中验证，本节仅测路由清单。
+
+\subsection{固定候选集合的多样性对照}
+
+本文调用官方 SR-Emb 与 SR-Rank 的 0.6B 权重和输入模板，按余弦相似度取前 20 或 50 项，再按重排模型的肯定与否定词元的未归一化得分之差排序。对相同的前 50 项，按 DSR 论文式（8）构造核。设 $u$ 和 $e_i$ 为单位查询向量和技能向量，$q_i$ 为上述差值经 Sigmoid 变换后的得分，则
+\[
+ z_i=\frac{e_i-0.85(e_i^\top u)u}
+ {\|e_i-0.85(e_i^\top u)u\|_2},\quad
+ L_{ij}=q_iq_j\frac{1+z_i^\top z_j}{2}.
+\]
+每步选取使子矩阵行列式增幅最大的候选，用增量 Cholesky 分解更新。这样可以降低两项技能仅因共同匹配查询而受到的冗余惩罚。本地实现依据论文公式编写，未取得作者代码。100 个随机小矩阵上的贪心顺序均与直接计算行列式一致。此检查仅验证数值实现。
+
+\begin{table}[t]
+\caption{相同任务上的前十召回率与找全率（\%）。最后一行只改变前 50 项的选择顺序。}\label{tab:dual}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Easy}&\multicolumn{2}{c}{Hard}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+方法 & 召回 & 找全 & 召回 & 找全\\\midrule
+仅稠密检索 &58.13&41.33&56.13&40.00\\
+重排前 20 项 &60.68&42.67&59.02&41.33\\
+重排前 50 项 &63.95&45.33&62.43&45.33\\
+前 50 项加 DSR &64.28&46.67&62.62&45.33\\
+\bottomrule\end{tabular}
+\end{table}
+
+表~\ref{tab:dual} 中，重排预算由 20 项增至 50 项，双池平均前十找全率从 42.00\% 升至 45.33\%。加入 DSR 后升至 46.00\%，仅在 Easy 新增找全 1 题。把共享核心技能的任务归入同一组，按组有放回抽样一万次。两次增量的 95\% 区间分别为 $[-2.82,10.72]$ 和 $[0,2.03]$ 个百分点。前者的点估计更大，但区间不足以确定两种改动的相对贡献。当全部 50 项都被选中时，重排无法改变集合，两种方法的找全率必然相同。
+
+\subsection{第二路检索能补回哪些任务}
+
+第一路采用 SR-Emb 召回和 SR-Rank 重排。第二路将 Fabric 发布的任务候选排名与本地词法排名按倒数排名融合，再用同一重排器评分。对列表集合 $\mathcal{L}$，令 $r_\ell(s)$ 为技能在列表 $\ell$ 中从 1 开始的名次，融合分为
+\[
+ A_c(s)=\sum_{\ell\in\mathcal{L}:s\in\ell}
+ \frac{1}{c+r_\ell(s)}.
+\]
+第二路召回时取 $c=60$，最终融合两路各 50 项重排结果时取 $c=10$。两路重复出现的技能可累积支持。该方案使用公开的中间候选，未读取 Explorer 最终预测。两路各评 50 项，计算预算高于单路。
+
+\begin{table}[t]
+\caption{Hard 池的推荐名额与任务覆盖。找全列为 75 题中的成功题数。最后两行使用不同推理预算。}\label{tab:routes}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+方法 & 找全@5 & 找全@10 & 召回@10（\%）\\\midrule
+稠密单路 &31&34&62.43\\
+图候选与词法单路 &37&39&69.81\\
+双路融合 &33&41&70.07\\\midrule
+Fabric 论文\cite{fabricnew} &37&45&74.80\\
+三次预测加第二路 &40&46&77.24\\
+\bottomrule\end{tabular}
+\end{table}
+
+表~\ref{tab:routes} 显示，相对稠密单路，双路前十新增找全 7 题，原有成功题全部保留。前十召回率和找全率分别提高 7.65 和 9.33 个百分点，分组配对区间分别为 $[2.29,13.82]$ 和 $[3.85,16.05]$。其中多技能任务由 16/51 增至 19/51，其余 4 题来自单技能任务。若以更强的第二路为参照，双路新增找全 3 题，同时丢失 1 题。名额减至 5 个时，双路反而少找全 4 题。加权累积能够提升多路共同命中的候选，也可能把仅由一路检出的关键技能挤出前五。
+
+\subsection{与公开成绩的可比性}
+
+Fabric 官方仓库三次运行的前十召回率和找全率均值为 72.11\% 与 55.56\%，与论文第三版的 74.80\% 和 60.00\% 有差异。本文使用两套官方评分代码复核两档预算下的 450 条公开记录，未重新运行 Explorer。三次公开前十清单投票已能找全 46 题。再加入第二路，召回率从 75.69\% 提高至 77.24\%，找全题目一增一减，总数不变。表中高预算方案的前五也截自三次前十结果。这个对照无法证明单次调用超过 Fabric。
+
+在双池多技能子集上，本地重排前 20 项的前十找全率为 26.47\%，低于 DSR 论文报告的 SkillRouter 基线 42.4\%\cite{dsrnew}。本地 DSR 为 32.35\%，同样低于原文的 43.2\%。本次采用分批编码与重复文本缓存，未获得作者逐题预测，尚不能确定差距源于哪项实现细节。后续需先对齐逐题候选，再比较重排得分与选择结果。
 
 \section{Agent 接入与实测}\label{sec:agent}
 
@@ -471,9 +542,11 @@ PlantUML、Plotly 和 Playwright 的首选改善可由核查层取得。Matplotl
 \section{结论与适用边界}
 SCOPE 将工作流证据配对与等规模组合复核用于开源技能推荐。在公开文档对照中，章节约束减少了跨流程误判，同时维持了正例识别数。固定排序后的两次纠正分别来自改选与弃权，均由原版判别器实现。编号分支扩展消除了受控粗体编号材料中的误配，但在 R3-Skill 语料中未触发，在无编号并列流程中仍有 12 次误覆盖。该结果将分支规则的已验证收益限定在具有显式结构标记的文档中。
 
-组合复核在 5.48\% 的模拟候选池中增加了需求覆盖。该收益以候选可得且证据归属正确为前提。在 R3-Skill 冻结语料上，官方 v3 检索模型本地复现的首项命中率为 72.09\%，高于词法字段融合基线的 17.71\%。后续实验应在相同任务、模型和执行权限下，分别改变检索器与证据核查策略，并通过独立产物验收测量对任务成功率和执行成本的影响。
+双池对照显示，固定候选后的多样性选择只在一个任务的一种候选库中增加了前十找全。引入第二路后，困难池前十找全数达到 41/75，距 Fabric 论文仍差 4 题。只有五个推荐位时，第二路单独使用表现更好。这一结果提示，在决定融合策略前应先确定实际展示预算。推荐清单的标注覆盖仍需通过同一智能体、相同权限和独立产物验收下的配对执行，才能判断是否提高任务完成率。
 
 \section*{复核材料}
+
+\href{\ptRepo/tree/22d72d5cde54d04919081662989e7f55ccc223af/docs/results}{双池实验固定版本}提供逐题排名、官方评分器输出及分组重采样结果。\href{\ptRepo/blob/main/docs/SCOPE-reproduce.md}{复跑说明}列出模型、数据与执行入口。
 
 \href{\ptRepo/tree/2254af388acbb23e9384aa062b04889b5b7501cb}{SCOPE 1.9.4 源码}与\href{\ptRepo/blob/2254af388acbb23e9384aa062b04889b5b7501cb/docs/results/scope-domain-smoke.json}{六项固定来源记录}可核对检索词、版本与每项匹配。相同材料的\href{\ptRepo/blob/main/scripts/evaluate_scope_domain.py}{匹配对照脚本}与\href{\ptRepo/blob/main/docs/results/scope-domain-pairs.json}{逐份原文链接}可检查两种规则的差异。另见\href{\agentRepo/blob/37b46edf58ec1e404a74fe9f643c09c7445cb7ce/docs/pt-chat-recommendations.md}{本轮浏览器试用说明}。下述历史实验沿用原有版本。
 
@@ -488,6 +561,9 @@ SCOPE 的 \href{\ptRepo}{源码仓库}提供使用说明、\href{\ptRepo/blob/ma
 \setlength{\bibsep}{4pt}\linespread{1.10}\selectfont
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{srnew} SkillRouter: Retrieve-and-Rerank Skill Selection for LLM Agents at Scale. \href{https://arxiv.org/abs/2603.22455}{arXiv:2603.22455}, 2026. \href{https://github.com/zhengyanzhao1997/SkillRouter/tree/2f0c69fe6786bfee6312a1ab5d5f69abdc6bd245}{官方评测代码}.
+\bibitem{dsrnew} Beyond Top-$k$ Skill Retrieval: Diversity-Aware Skill Routing for LLM Agents. \href{https://arxiv.org/abs/2609.05824v1}{arXiv:2609.05824v1}, 2026.
+\bibitem{fabricnew} SkillNet: Create, Evaluate, and Connect AI Skills. \href{https://arxiv.org/abs/2603.04448v3}{arXiv:2603.04448v3}, 2026. \href{https://github.com/zjunlp/SkillNet-Fabric/tree/d82228c24bfe5d14032533000368666b2182e1ea}{Fabric 官方记录与复核流程}.
 \bibitem{skillflow} Li F, Tagkopoulos P, Tagkopoulos I. SkillFlow: Scalable and Efficient Agent Skill Retrieval System. COLM, 2026. \href{https://proceedings.colm.cc/paper_files/paper/2026/file/425ee25d6c22ef98b67328273b8f95d5-Paper-Conference.pdf}{正式论文}.
 \bibitem{r3} Skill Is Not Document: A Query-Conditional Benchmark and Two-Stage Retriever for LLM Agent Skill Routing. arXiv:2606.03565v2, 2026. \href{https://arxiv.org/html/2606.03565v2}{论文} · \href{https://github.com/Tencent/R3-Skill/tree/57d9285969cc293832c71ecbe42a75ac416bef93/data}{固定语料}.
 \bibitem{r3vthree} Skill Is Not Document. arXiv:2606.03565v3, 2026. \href{https://arxiv.org/html/2606.03565v3}{第 3 版预印本及指标}.
