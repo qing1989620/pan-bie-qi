@@ -1,0 +1,119 @@
+{
+  "source": "1b609538d3a809bfdfb7354f0dbbf9e4216672e89aea4fd66cc05d4236bacd3f",
+  "all": {
+    "queries": 4392,
+    "components": 3267,
+    "largest": 14,
+    "ndcg10": {
+      "base": 0.6688756356407574,
+      "fusion": 0.7646886246074607,
+      "base_cross": 0.74996898900157,
+      "fusion_cross": 0.821631680265054
+    },
+    "contrasts": {
+      "rerank_base": {
+        "delta_pp": 8.109335336081267,
+        "ci95_pp": [
+          7.541555706860614,
+          8.670302628105292
+        ],
+        "positive": 1353,
+        "negative": 195
+      },
+      "rerank_fused": {
+        "delta_pp": 5.69430556575934,
+        "ci95_pp": [
+          5.194033448122483,
+          6.18970206815351
+        ],
+        "positive": 1293,
+        "negative": 307
+      },
+      "fusion_before": {
+        "delta_pp": 9.581298896670328,
+        "ci95_pp": [
+          8.93457967791591,
+          10.251617102803484
+        ],
+        "positive": 1691,
+        "negative": 481
+      },
+      "fusion_after": {
+        "delta_pp": 7.1662691263484,
+        "ci95_pp": [
+          6.373830517794361,
+          7.921068338883276
+        ],
+        "positive": 727,
+        "negative": 288
+      },
+      "interaction": {
+        "delta_pp": -2.415029770321927,
+        "ci95_pp": [
+          -3.0617543369367435,
+          -1.7625076219224798
+        ],
+        "positive": 880,
+        "negative": 1242
+      }
+    }
+  },
+  "without_pilot_components": {
+    "queries": 4119,
+    "components": 3142,
+    "largest": 14,
+    "ndcg10": {
+      "base": 0.6685411850288228,
+      "fusion": 0.7644912048575246,
+      "base_cross": 0.7505058828183023,
+      "fusion_cross": 0.8215344997178008
+    },
+    "contrasts": {
+      "rerank_base": {
+        "delta_pp": 8.196469778947938,
+        "ci95_pp": [
+          7.598389184194665,
+          8.76928993262677
+        ],
+        "positive": 1275,
+        "negative": 179
+      },
+      "rerank_fused": {
+        "delta_pp": 5.704329486027623,
+        "ci95_pp": [
+          5.173735949817874,
+          6.2216734109536045
+        ],
+        "positive": 1201,
+        "negative": 284
+      },
+      "fusion_before": {
+        "delta_pp": 9.595001982870176,
+        "ci95_pp": [
+          8.899413198346862,
+          10.273503945200908
+        ],
+        "positive": 1583,
+        "negative": 442
+      },
+      "fusion_after": {
+        "delta_pp": 7.102861689949861,
+        "ci95_pp": [
+          6.299210103060243,
+          7.884306688796368
+        ],
+        "positive": 665,
+        "negative": 268
+      },
+      "interaction": {
+        "delta_pp": -2.4921402929203147,
+        "ci95_pp": [
+          -3.1142570111119436,
+          -1.8011156697563264
+        ],
+        "positive": 811,
+        "negative": 1172
+      }
+    }
+  }
+}
