@@ -1,0 +1,152 @@
+"""Crossed experiment: same scorer on each original vs fused top ten."""
+
+from scope_round3 import BOARDS, PRE, D as FIRST, sha, write, log, rerank
+from scope_round4 import D as SECOND, check as previous_check
+import sys, os, msvcrt, time, json
+from pathlib import Path
+import numpy as np
+
+D = Path("tmp/round5")
+
+
+def check():
+    previous_check()
+    if (D / "STOP").exists():
+        sys.exit("stop requested")
+
+
+def read_part(folder, n, start, idx, ref):
+    obj = json.loads((folder / n / f"{start:05}.json").read_bytes())
+    assert obj["source"] == ref["input_sha"] and obj["model"] == ref["model"]
+    assert [x[0] for x in obj["rows"]] == list(idx)
+    return obj["rows"]
+
+
+def main():
+    check()
+    lock = (D / "worker.lock").open("a+b")
+    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+    (D / "pid").write_text(str(os.getpid()))
+    log("waiting on round4", os.getpid())
+    guards = []
+    for folder in (SECOND, FIRST, PRE):
+        f = (folder / "worker.lock").open("a+b")
+        while True:
+            check()
+            try:
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                guards.append(f)
+                break
+            except OSError:
+                time.sleep(30)
+    import torch
+    from src.common import load_reranker_model
+    from src.run_open_model_eval import score_candidates_with_reranker
+    from scope_board_replay import data
+    from scope_round2_eval import report, verify
+
+    for n in BOARDS:
+        assert Path(f"docs/results/scope-round4-{n}-all.json").exists()
+    for fn, h in json.loads(Path("docs/results/scope-round1.json").read_bytes())[
+        "inputs"
+    ].items():
+        assert sha(Path(fn)) == h
+    root = Path("tmp/sr-Reranker")
+    meta = json.loads((root / "meta.api").read_bytes())
+    assert meta["sha"] == "78986e1142d12857cfd85b8005e62902cd42d858"
+    for item in meta["siblings"]:
+        if "lfs" in item:
+            assert sha(root / item["rfilename"]) == item["lfs"]["sha256"]
+    device = torch.device("cuda")
+    m, tok = load_reranker_model(str(root))
+    m.to(device).eval()
+
+    def last(**kw):
+        return m(**kw, use_cache=False, logits_to_keep=1)
+
+    for n in ("R3", "SkillRet", "SRA"):
+        check()
+        folder = D / n
+        folder.mkdir(exist_ok=True)
+        ref = json.loads(Path(f"docs/results/scope-round4-{n}-all.json").read_bytes())
+        path = PRE / n / "full.npz"
+        assert ref["input_sha"] == sha(path) and ref["model"] == meta["sha"]
+        pool = np.load(path)
+        base, rrf = pool["base"], pool["rrf10_w1.0"]
+        d, q = data(n)
+        prior = np.load("tmp/round1/" + n + ".npz")
+        assert list(prior["keys"]) == [x[0] for x in q] and list(prior["ids"]) == [
+            x[0] for x in d
+        ]
+        ix = np.random.default_rng(ref["seed"]).permutation(len(q))
+        scores, original = [], []
+        calls = 0
+        for start in range(0, len(ix), 16):
+            batch = ix[start : start + 16]
+            chunks = [read_part(p, n, start, batch, ref) for p in (FIRST, SECOND)]
+            cached = folder / f"{start:05}.json"
+            if not cached.exists():
+                rows = []
+                for i, a, b in zip(batch, *chunks):
+                    check()
+                    known = dict(zip(rrf[i, :20], a[1] + b[1], strict=True))
+                    missing = [j for j in base[i, :10] if j not in known]
+                    if missing:
+                        items = [
+                            dict(
+                                name=d[j][1] or "",
+                                description=d[j][2] or "",
+                                body=d[j][3] or "",
+                            )
+                            for j in missing
+                        ]
+
+                        def score(bs):
+                            return score_candidates_with_reranker(
+                                last, tok, q[i][1], items, "flat-full", 4096, bs, device
+                            )
+
+                        try:
+                            res = score(5)
+                        except torch.cuda.OutOfMemoryError:
+                            torch.cuda.empty_cache()
+                            res = score(1)
+                        known.update(zip(missing, res, strict=True))
+                    outputs = [known[j] for j in base[i, :10]]
+                    assert np.isfinite(outputs).all()
+                    rows.append([int(i), outputs, len(missing)])
+                write(
+                    cached, dict(source=ref["input_sha"], model=meta["sha"], rows=rows)
+                )
+            saved = read_part(D, n, start, batch, ref)
+            scores.extend(x[1] for x in saved)
+            original.extend(x[1] for x in chunks[0])
+            calls += sum(x[2] for x in saved)
+            log(n, len(scores), len(ix), "extra pairs", calls)
+        runs = dict(
+            base=base[ix],
+            fusion=rrf[ix],
+            base_cross=rerank(base[ix], np.array(scores))["cross"],
+            fusion_cross=rerank(rrf[ix], np.array(original))["cross"],
+        )
+        ids = {x[0]: j for j, x in enumerate(d)}
+        gold = [{ids[u] for u in q[i][2]} for i in ix]
+        result = {
+            k: ref[k] for k in ("model", "input_sha", "queries", "documents", "seed")
+        }
+        result["extra_pairs"] = calls
+        result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
+        assert np.isclose(
+            result["metrics"]["fusion_cross"]["ndcg10"],
+            ref["metrics"]["cross10"]["ndcg10"],
+        )
+        verify(n, runs, gold, result)
+        np.savez_compressed(folder / "ranks.npz", ix=ix, **runs)
+        result["rank_sha256"] = sha(folder / "ranks.npz")
+        write(Path(f"docs/results/scope-round5-{n}.json"), result)
+        log(n, "done", [v["ndcg10"] for v in result["metrics"].values()])
+    log("finished")
+
+
+if __name__ == "__main__":
+    main()
