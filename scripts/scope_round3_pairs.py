@@ -8,8 +8,9 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 
 
-def audit(n, kind):
-    p = Path("docs/results") / f"scope-round3-{n}-{kind}.json"
+def audit(n, kind, expanded=False):
+    stage = 4 if expanded else 3
+    p = Path("docs/results") / f"scope-round{stage}-{n}-{kind}.json"
     if not p.exists():
         return
     ref = json.loads(p.read_bytes())
@@ -35,6 +36,22 @@ def audit(n, kind):
         chunks.extend(cache["rows"])
     assert [r[0] for r in chunks] == list(ix)
     runs = rerank(pool["rrf10_w1.0"][ix], np.array([r[1] for r in chunks]))
+    if expanded:
+        from scope_round4 import compare, D as extra_dir
+
+        tail = []
+        for start in range(0, len(ix), 16):
+            saved = json.loads((extra_dir / n / f"{start:05}.json").read_bytes())
+            assert (
+                saved["source"] == ref["input_sha"] and saved["model"] == ref["model"]
+            )
+            tail.extend(saved["rows"])
+        assert [r[0] for r in tail] == list(ix)
+        runs = compare(
+            pool["rrf10_w1.0"][ix],
+            np.array([r[1] for r in chunks]),
+            np.array([r[1] for r in tail]),
+        )
     runs["prior"] = pool["base"][ix]
 
     def calc(rank):
@@ -55,15 +72,16 @@ def audit(n, kind):
             "largest": int(counts.max()),
             "ndcg10": {k: float(x[mask].mean()) for k, x in v.items()},
         }
-        for k in ("unchanged", "prior"):
-            diff = (v["cross"] - v[k])[mask]
+        target = "cross20" if expanded else "cross"
+        for k in ("cross10", "prior") if expanded else ("unchanged", "prior"):
+            diff = (v[target] - v[k])[mask]
             sums = np.bincount(unit, weights=diff)
             rng = np.random.default_rng(721)
             boot = []
             for _ in range(40):
                 draw = rng.integers(len(counts), size=(50, len(counts)))
                 boot.extend(sums[draw].sum(1) / counts[draw].sum(1))
-            out["cross_minus_" + k] = {
+            out[target + "_minus_" + k] = {
                 "delta_pp": 100 * diff.mean(),
                 "ci95_pp": (100 * np.percentile(boot, [2.5, 97.5])).tolist(),
                 "wins": int((diff > 1e-12).sum()),
@@ -72,6 +90,15 @@ def audit(n, kind):
         return out
 
     result = {"source": sha(p), "sample": subset(np.ones(len(ix), bool))}
+    if n == "SRA" and kind == "all":
+        groups = np.array([rows[i]["group"] for i in ix])
+        result["domains"] = {
+            g: {
+                "n": int((groups == g).sum()),
+                "ndcg10": {k: float(x[groups == g].mean()) for k, x in v.items()},
+            }
+            for g in sorted(set(groups.tolist()))
+        }
     if kind == "all":
         mask = ~np.isin(lab[ix], lab[ix[:128]])
         if mask.any():
@@ -84,3 +111,4 @@ if __name__ == "__main__":
     for n in BOARDS:
         for k in ("pilot", "all"):
             audit(n, k)
+            audit(n, k, True)
