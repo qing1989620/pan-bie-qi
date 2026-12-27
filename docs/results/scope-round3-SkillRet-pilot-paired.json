@@ -1,0 +1,32 @@
+{
+  "source": "1bbd6d9dde687f0a8236cfde27c14effbde6846454ceb7ca1bef4a2a70fdd34a",
+  "sample": {
+    "n": 128,
+    "components": 125,
+    "largest": 2,
+    "ndcg10": {
+      "unchanged": 0.7786524470293616,
+      "cross": 0.8332783529489566,
+      "blend": 0.8187359200581754,
+      "prior": 0.6609024336588368
+    },
+    "cross_minus_unchanged": {
+      "delta_pp": 5.462590591959487,
+      "ci95_pp": [
+        2.512811434299669,
+        8.514020003558793
+      ],
+      "wins": 42,
+      "losses": 11
+    },
+    "cross_minus_prior": {
+      "delta_pp": 17.237591929011977,
+      "ci95_pp": [
+        12.496779610238525,
+        22.308800820233873
+      ],
+      "wins": 58,
+      "losses": 10
+    }
+  }
+}
