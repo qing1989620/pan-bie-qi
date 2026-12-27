@@ -1,0 +1,99 @@
+"""Factorial contrasts on a frozen per-query ranking, paired by shared positive skill."""
+
+import json
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+from scope_round3 import BOARDS, PRE, sha, write, Path
+from scope_round5 import D
+
+
+def effects(v):
+    base = v["base_cross"] - v["base"]
+    fusion = v["fusion_cross"] - v["fusion"]
+    return dict(
+        rerank_base=base,
+        rerank_fused=fusion,
+        fusion_before=v["fusion"] - v["base"],
+        fusion_after=v["fusion_cross"] - v["base_cross"],
+        interaction=fusion - base,
+    )
+
+
+def summarize(v, groups):
+    _, unit = np.unique(groups, return_inverse=True)
+    counts = np.bincount(unit)
+    diffs = effects(v)
+    x = np.column_stack(list(diffs.values()))
+    sums = np.zeros((len(counts), x.shape[1]))
+    np.add.at(sums, unit, x)
+    rng = np.random.default_rng(721)
+    boot = []
+    for _ in range(40):
+        pick = rng.integers(len(counts), size=(50, len(counts)))
+        boot.extend(sums[pick].sum(1) / counts[pick].sum(1)[:, None])
+    intervals = np.percentile(boot, [2.5, 97.5], axis=0) * 100
+    return dict(
+        queries=len(unit),
+        components=len(counts),
+        largest=int(counts.max()),
+        ndcg10={k: float(a.mean()) for k, a in v.items()},
+        contrasts={
+            k: dict(
+                delta_pp=100 * float(a.mean()),
+                ci95_pp=intervals[:, j].tolist(),
+                positive=int((a > 1e-12).sum()),
+                negative=int((a < -1e-12).sum()),
+            )
+            for j, (k, a) in enumerate(diffs.items())
+        },
+    )
+
+
+def audit(n):
+    p = Path(f"docs/results/scope-round5-{n}.json")
+    if not p.exists():
+        return
+    ref = json.loads(p.read_bytes())
+    f = D / n / "ranks.npz"
+    assert (
+        sha(f) == ref["rank_sha256"] and sha(PRE / n / "full.npz") == ref["input_sha"]
+    )
+    ranks = np.load(f)
+    old = np.load(f"tmp/round1/{n}.npz")
+    rows = json.loads(Path(f"tmp/boards/{n}.json").read_bytes())
+    assert list(old["keys"]) == [r["key"] for r in rows]
+    ids = {s: i for i, s in enumerate(old["ids"])}
+    N = len(rows)
+    ix = ranks["ix"]
+    assert np.array_equal(ix, np.random.default_rng(ref["seed"]).permutation(N))
+    gold = [{ids[j] for j in rows[i]["gold"]} for i in ix]
+    edges = [(i, N + j) for i, g in enumerate(gold) for j in g]
+    graph = csr_matrix(
+        (np.ones(len(edges)), tuple(zip(*edges))), shape=(N + len(ids),) * 2
+    )
+    groups = connected_components(graph, directed=False)[1][:N]
+    for k in ("base", "fusion"):
+        assert np.array_equal(
+            np.sort(ranks[k][:, :10]), np.sort(ranks[k + "_cross"][:, :10])
+        )
+    w = 1 / np.log2(np.arange(2, 12))
+    idcg = np.cumsum(w)[np.minimum(list(map(len, gold)), 10) - 1]
+    values = {}
+    for k, m in ref["metrics"].items():
+        h = np.array([[j in g for j in t[:10]] for t, g in zip(ranks[k], gold)])
+        values[k] = h @ w / idcg
+        assert np.isclose(values[k].mean(), m["ndcg10"])
+    out = dict(source=sha(p), all=summarize(values, groups))
+    keep = ~np.isin(groups, groups[:128])
+    if keep.any():
+        out["without_pilot_components"] = summarize(
+            {k: v[keep] for k, v in values.items()}, groups[keep]
+        )
+    write(p.with_name(p.stem + "-paired.json"), out)
+    print(n, out["all"]["ndcg10"], out["all"]["contrasts"]["fusion_after"])
+
+
+if __name__ == "__main__":
+    for n in BOARDS:
+        audit(n)
