@@ -6,8 +6,9 @@ import sys, os, msvcrt, time, json
 from pathlib import Path
 import numpy as np
 
-DENSE20 = "--dense20" in sys.argv
-STAGE = 11 if DENSE20 else 5
+CLAUSES = "--clauses" in sys.argv
+DENSE20 = CLAUSES or "--dense20" in sys.argv
+STAGE = 16 if CLAUSES else 11 if DENSE20 else 5
 K = 20 if DENSE20 else 10
 D = Path(f"tmp/round{STAGE}")
 
@@ -22,6 +23,8 @@ def reorder(rows, logits):
 
 
 def check():
+    if Path("STOP").exists() or Path("tmp/STOP").exists():
+        sys.exit("STOP")
     previous_check()
     if any(Path(f"tmp/round{i}/STOP").exists() for i in range(5, STAGE + 1)):
         sys.exit("stop requested")
@@ -63,6 +66,10 @@ def main():
         "inputs"
     ].items():
         assert sha(Path(fn)) == h
+    if CLAUSES:
+        from scope_round16 import prepare
+        prepare(D,check)
+        torch.cuda.empty_cache()
     root = Path("tmp/sr-Reranker")
     meta = json.loads((root / "meta.api").read_bytes())
     assert meta["sha"] == "78986e1142d12857cfd85b8005e62902cd42d858"
@@ -85,6 +92,8 @@ def main():
         assert ref["input_sha"] == sha(path) and ref["model"] == meta["sha"]
         pool = np.load(path)
         base, rrf = pool["dense" if DENSE20 else "base"], pool["rrf10_w1.0"]
+        if CLAUSES:
+            base = np.load(folder/"pool.npy")
         d, q = data(n)
         prior = np.load("tmp/round1/" + n + ".npz")
         assert list(prior["keys"]) == [x[0] for x in q] and list(prior["ids"]) == [
@@ -146,6 +155,10 @@ def main():
         result = {
             k: ref[k] for k in ("model", "input_sha", "queries", "documents", "seed")
         }
+        if CLAUSES:
+            result["pool_sha"] = sha(folder/"pool.npy")
+            result["base_method"] = "full-plus-max-clause"
+            result["fusion_method"] = "full-only hybrid"
         result["extra_pairs"] = calls
         result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
         assert np.isclose(

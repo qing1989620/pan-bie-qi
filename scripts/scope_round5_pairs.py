@@ -11,6 +11,10 @@ from scope_round5 import D, K, STAGE
 def effects(v):
     base = v["base_cross"] - v["base"]
     fusion = v["fusion_cross"] - v["fusion"]
+    if STAGE == 16:
+        return dict(clause_before=v["base"]-v["fusion"],
+                    clause_after=v["base_cross"]-v["fusion_cross"],
+                    rerank_full=fusion, rerank_clause=base)
     return dict(
         rerank_base=base,
         rerank_fused=fusion,
@@ -81,7 +85,11 @@ def audit(n):
     idcg = np.cumsum(w)[np.minimum(list(map(len, gold)), 10) - 1]
     values = {}
     fc = {}
-    if STAGE == 11:
+    fc20 = {}
+    if STAGE == 16:
+        assert sha(D/n/"pool.npy") == ref["pool_sha"]
+        assert np.array_equal(np.load(D/n/"pool.npy")[ix], ranks["base"])
+    if STAGE in (11,16):
         prev = json.loads(Path(f"docs/results/scope-round4-{n}-all.json").read_bytes())
         for field in ("model", "input_sha", "queries", "documents", "seed"):
             assert prev[field] == ref[field]
@@ -91,13 +99,21 @@ def audit(n):
         assert all(len(set(t[:K])) == K for t in ranks[k])
         fc[k] = (h.sum(1) == list(map(len, gold))).astype(float)
         assert np.isclose(fc[k].mean(), m["fc10"])
+        if STAGE == 16:
+            fc20[k] = np.array([g.issubset(t[:20]) for t,g in zip(ranks[k],gold)],dtype=float)
+            assert np.isclose(fc20[k].mean(), m["fc20"])
         values[k] = h @ w / idcg
         assert np.isclose(values[k].mean(), m["ndcg10"])
     out = dict(source=sha(p), all=summarize(values, groups))
-    if STAGE == 11:
+    if STAGE in (11,16):
         out["fc10_all"] = summarize(fc, groups, "fc10")
         out["board_sha256"] = sha(Path(f"tmp/boards/{n}.json"))
         sizes = np.array(list(map(len, gold)))
+        metrics = {"ndcg10": values, "fc10": fc}
+        if STAGE == 16:
+            metrics["fc20"] = fc20
+            out["fc20_all"] = summarize(fc20,groups,"fc20")
+            out["methods"] = {"base":"whole + max clause", "fusion":"whole"}
         out["sensitivity"] = {}
         for label, mask in {
             "single": sizes == 1,
@@ -107,7 +123,7 @@ def audit(n):
             if mask.any():
                 out["sensitivity"][label] = {
                     name: summarize({k: a[mask] for k, a in data.items()}, groups[mask], name)
-                    for name, data in (("ndcg10", values), ("fc10", fc))
+                    for name, data in metrics.items()
                 }
     keep = ~np.isin(groups, groups[:128])
     if keep.any():
@@ -115,7 +131,7 @@ def audit(n):
             {k: v[keep] for k, v in values.items()}, groups[keep]
         )
     write(p.with_name(p.stem + "-paired.json"), out)
-    print(n, out["all"]["ndcg10"], out["all"]["contrasts"]["fusion_after"])
+    print(n, out["all"]["ndcg10"], out["all"]["contrasts"]["clause_after" if STAGE == 16 else "fusion_after"])
 
 
 if __name__ == "__main__":
