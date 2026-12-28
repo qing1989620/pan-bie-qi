@@ -5,7 +5,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 from scope_round3 import BOARDS, PRE, sha, write, Path
-from scope_round5 import D
+from scope_round5 import D, K, STAGE
 
 
 def effects(v):
@@ -51,7 +51,7 @@ def summarize(v, groups):
 
 
 def audit(n):
-    p = Path(f"docs/results/scope-round5-{n}.json")
+    p = Path(f"docs/results/scope-round{STAGE}-{n}.json")
     if not p.exists():
         return
     ref = json.loads(p.read_bytes())
@@ -75,7 +75,7 @@ def audit(n):
     groups = connected_components(graph, directed=False)[1][:N]
     for k in ("base", "fusion"):
         assert np.array_equal(
-            np.sort(ranks[k][:, :10]), np.sort(ranks[k + "_cross"][:, :10])
+            np.sort(ranks[k][:, :K]), np.sort(ranks[k + "_cross"][:, :K])
         )
     w = 1 / np.log2(np.arange(2, 12))
     idcg = np.cumsum(w)[np.minimum(list(map(len, gold)), 10) - 1]

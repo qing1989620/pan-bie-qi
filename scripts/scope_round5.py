@@ -1,17 +1,29 @@
 """Crossed experiment: same scorer on each original vs fused top ten."""
 
-from scope_round3 import BOARDS, PRE, D as FIRST, sha, write, log, rerank
+from scope_round3 import BOARDS, PRE, D as FIRST, sha, write, log
 from scope_round4 import D as SECOND, check as previous_check
 import sys, os, msvcrt, time, json
 from pathlib import Path
 import numpy as np
 
-D = Path("tmp/round5")
+DENSE20 = "--dense20" in sys.argv
+STAGE = 11 if DENSE20 else 5
+K = 20 if DENSE20 else 10
+D = Path(f"tmp/round{STAGE}")
+
+
+def reorder(rows, logits):
+    assert logits.shape == (len(rows), K)
+    result = rows.copy()
+    result[:, :K] = np.take_along_axis(
+        rows[:, :K], np.argsort(-logits, axis=1, kind="stable"), axis=1
+    )
+    return result
 
 
 def check():
     previous_check()
-    if (D / "STOP").exists():
+    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(5, STAGE + 1)):
         sys.exit("stop requested")
 
 
@@ -29,7 +41,7 @@ def main():
     (D / "pid").write_text(str(os.getpid()))
     log("waiting on round4", os.getpid())
     guards = []
-    for folder in (SECOND, FIRST, PRE):
+    for folder in [Path(f"tmp/round{i}") for i in range(STAGE - 1, 1, -1)]:
         f = (folder / "worker.lock").open("a+b")
         while True:
             check()
@@ -64,7 +76,7 @@ def main():
     def last(**kw):
         return m(**kw, use_cache=False, logits_to_keep=1)
 
-    for n in ("R3", "SkillRet", "SRA"):
+    for n in ("SkillRet", "SRA", "R3") if DENSE20 else ("R3", "SkillRet", "SRA"):
         check()
         folder = D / n
         folder.mkdir(exist_ok=True)
@@ -72,7 +84,7 @@ def main():
         path = PRE / n / "full.npz"
         assert ref["input_sha"] == sha(path) and ref["model"] == meta["sha"]
         pool = np.load(path)
-        base, rrf = pool["base"], pool["rrf10_w1.0"]
+        base, rrf = pool["dense" if DENSE20 else "base"], pool["rrf10_w1.0"]
         d, q = data(n)
         prior = np.load("tmp/round1/" + n + ".npz")
         assert list(prior["keys"]) == [x[0] for x in q] and list(prior["ids"]) == [
@@ -90,7 +102,7 @@ def main():
                 for i, a, b in zip(batch, *chunks):
                     check()
                     known = dict(zip(rrf[i, :20], a[1] + b[1], strict=True))
-                    missing = [j for j in base[i, :10] if j not in known]
+                    missing = [j for j in base[i, :K] if j not in known]
                     if missing:
                         items = [
                             dict(
@@ -112,7 +124,7 @@ def main():
                             torch.cuda.empty_cache()
                             res = score(1)
                         known.update(zip(missing, res, strict=True))
-                    outputs = [known[j] for j in base[i, :10]]
+                    outputs = [known[j] for j in base[i, :K]]
                     assert np.isfinite(outputs).all()
                     rows.append([int(i), outputs, len(missing)])
                 write(
@@ -120,14 +132,14 @@ def main():
                 )
             saved = read_part(D, n, start, batch, ref)
             scores.extend(x[1] for x in saved)
-            original.extend(x[1] for x in chunks[0])
+            original.extend((a[1] + b[1])[:K] for a, b in zip(*chunks, strict=True))
             calls += sum(x[2] for x in saved)
             log(n, len(scores), len(ix), "extra pairs", calls)
         runs = dict(
             base=base[ix],
             fusion=rrf[ix],
-            base_cross=rerank(base[ix], np.array(scores))["cross"],
-            fusion_cross=rerank(rrf[ix], np.array(original))["cross"],
+            base_cross=reorder(base[ix], np.array(scores)),
+            fusion_cross=reorder(rrf[ix], np.array(original)),
         )
         ids = {x[0]: j for j, x in enumerate(d)}
         gold = [{ids[u] for u in q[i][2]} for i in ix]
@@ -138,12 +150,12 @@ def main():
         result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
         assert np.isclose(
             result["metrics"]["fusion_cross"]["ndcg10"],
-            ref["metrics"]["cross10"]["ndcg10"],
+            ref["metrics"][f"cross{K}"]["ndcg10"],
         )
         verify(n, runs, gold, result)
         np.savez_compressed(folder / "ranks.npz", ix=ix, **runs)
         result["rank_sha256"] = sha(folder / "ranks.npz")
-        write(Path(f"docs/results/scope-round5-{n}.json"), result)
+        write(Path(f"docs/results/scope-round{STAGE}-{n}.json"), result)
         log(n, "done", [v["ndcg10"] for v in result["metrics"].values()])
     log("finished")
 
