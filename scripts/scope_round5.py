@@ -6,9 +6,10 @@ import sys, os, msvcrt, time, json
 from pathlib import Path
 import numpy as np
 
-CLAUSES = "--clauses" in sys.argv
+PROTECT = "--protect" in sys.argv
+CLAUSES = PROTECT or "--clauses" in sys.argv
 DENSE20 = CLAUSES or "--dense20" in sys.argv
-STAGE = 16 if CLAUSES else 11 if DENSE20 else 5
+STAGE = 18 if PROTECT else 16 if CLAUSES else 11 if DENSE20 else 5
 K = 20 if DENSE20 else 10
 D = Path(f"tmp/round{STAGE}")
 
@@ -66,7 +67,7 @@ def main():
         "inputs"
     ].items():
         assert sha(Path(fn)) == h
-    if CLAUSES:
+    if CLAUSES and not PROTECT:
         from scope_round16 import prepare
         prepare(D,check)
         torch.cuda.empty_cache()
@@ -92,6 +93,25 @@ def main():
         assert ref["input_sha"] == sha(path) and ref["model"] == meta["sha"]
         pool = np.load(path)
         base, rrf = pool["dense" if DENSE20 else "base"], pool["rrf10_w1.0"]
+        if PROTECT:
+            from scope_round2_eval import fuse
+            old = Path("tmp/round16") / n
+            prev = json.loads(Path(f"docs/results/scope-round16-{n}.json").read_bytes())
+            assert prev["pool_sha"] == sha(old/"pool.npy")
+            assert prev["rank_sha256"] == sha(old/"ranks.npz")
+            assert prev["input_sha"] == ref["input_sha"] and prev["model"] == ref["model"]
+            expanded = np.load(old/"pool.npy")
+            merged = fuse(rrf, expanded, 10, 1.0)
+            base = np.asarray([list(dict.fromkeys([*r[:10], *m]))[:50]
+                               for r,m in zip(rrf,merged,strict=True)])
+            assert np.array_equal(base[:,:10],rrf[:,:10])
+            dest = folder/"pool.npy"
+            if dest.exists():
+                assert np.array_equal(np.load(dest),base)
+            else:
+                with dest.with_suffix(".part").open("wb") as handle:
+                    np.save(handle,base)
+                dest.with_suffix(".part").replace(dest)
         if CLAUSES:
             base = np.load(folder/"pool.npy")
         d, q = data(n)
@@ -100,6 +120,10 @@ def main():
             x[0] for x in d
         ]
         ix = np.random.default_rng(ref["seed"]).permutation(len(q))
+        if PROTECT:
+            with np.load(old/"ranks.npz") as earlier:
+                assert np.array_equal(earlier["ix"],ix)
+                old_cross = earlier["base_cross"]
         scores, original = [], []
         calls = 0
         for start in range(0, len(ix), 16):
@@ -108,9 +132,15 @@ def main():
             cached = folder / f"{start:05}.json"
             if not cached.exists():
                 rows = []
-                for i, a, b in zip(batch, *chunks):
+                if PROTECT:
+                    extra = read_part(old.parent,n,start,batch,ref)
+                    assert np.array_equal(reorder(expanded[batch],np.asarray([e[1] for e in extra])),old_cross[start:start+len(batch)])
+                for offset,(i,a,b) in enumerate(zip(batch,*chunks)):
                     check()
                     known = dict(zip(rrf[i, :20], a[1] + b[1], strict=True))
+                    if PROTECT:
+                        for j,value in zip(expanded[i,:20],extra[offset][1],strict=True):
+                            known.setdefault(j,value)
                     missing = [j for j in base[i, :K] if j not in known]
                     if missing:
                         items = [
@@ -157,7 +187,7 @@ def main():
         }
         if CLAUSES:
             result["pool_sha"] = sha(folder/"pool.npy")
-            result["base_method"] = "full-plus-max-clause"
+            result["base_method"] = "protected-top10-rrf" if PROTECT else "full-plus-max-clause"
             result["fusion_method"] = "full-only hybrid"
         result["extra_pairs"] = calls
         result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
