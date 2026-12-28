@@ -16,7 +16,7 @@ def fingerprint(text):
     return hashlib.sha256(norm(text).encode()).hexdigest()
 
 
-def main(next_split=False):
+def main(next_split=False, multi=False):
     files = {
         D
         / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
@@ -59,9 +59,17 @@ def main(next_split=False):
         for i in json.loads(first.read_bytes())["indices"]:
             seen.add(fingerprint(queries[i]["query"]))
             used.update(queries[i]["skill_ids"])
+        if multi:
+            second = Path("tmp/round9/split.json")
+            assert (
+                sha(second)
+                == "66907452fd9cd448a60fde3c6ba0de1513397fe5003e6126245aecc4fc73d568"
+            )
+            for i in json.loads(second.read_bytes())["indices"]:
+                seen.add(fingerprint(queries[i]["query"]))
+                used.update(queries[i]["skill_ids"])
         excluded = {norm(r["name"]) for r in rows if r["id"] in used}
         eligible -= {r["id"] for r in rows if norm(r["name"]) in excluded}
-    start_count = len(used)
     pick = []
     for i in sorted(
         range(len(queries)), key=lambda j: fingerprint("scope8-v1/" + queries[j]["id"])
@@ -69,6 +77,8 @@ def main(next_split=False):
         q = queries[i]
         h = fingerprint(q["query"])
         g = set(q["skill_ids"])
+        if multi and len(g) < 2:
+            continue
         if not g or not g <= eligible or used & g or h in seen:
             continue
         pick.append(i)
@@ -76,16 +86,22 @@ def main(next_split=False):
         seen.add(h)
         if len(pick) == 1024:
             break
-    assert len(pick) == 1024
+    if multi:
+        pick = pick[: len(pick) // 8 * 8]
+        assert pick
+    else:
+        assert len(pick) == 1024
     result = dict(
         sources={str(k.as_posix()): v for k, v in files.items()},
         eligible=len(eligible),
-        distinct_positive_ids=len(used) - start_count,
+        distinct_positive_ids=sum(len(set(queries[i]["skill_ids"])) for i in pick),
         indices=pick,
         documents=len(rows),
         query_count=len(pick),
     )
-    target = (Path("tmp/round9") if next_split else D) / "split.json"
+    target = (
+        Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
+    ) / "split.json"
     if target.exists():
         assert json.loads(target.read_bytes()) == result
     else:
@@ -96,4 +112,4 @@ def main(next_split=False):
 if __name__ == "__main__":
     import sys
 
-    main("--next" in sys.argv)
+    main("--next" in sys.argv or "--multi" in sys.argv, "--multi" in sys.argv)

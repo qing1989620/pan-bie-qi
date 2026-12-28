@@ -3,19 +3,21 @@
 import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
-NEXT = "--next" in sys.argv
-D = Path("tmp/round9" if NEXT else "tmp/round8")
+MULTI = "--multi" in sys.argv
+NEXT = MULTI or "--next" in sys.argv
+ROUND = 10 if MULTI else 9 if NEXT else 8
+D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
 
 def check():
-    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, 10 if NEXT else 9)):
+    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, ROUND + 1)):
         sys.exit("STOP")
 
 
 check()
 guards = []
-for i in range(2, 9 if NEXT else 8):
+for i in range(2, ROUND):
     guard = Path(f"tmp/round{i}/worker.lock").open("a+b")
     msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
     guards.append(guard)
@@ -102,7 +104,10 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "66907452fd9cd448a60fde3c6ba0de1513397fe5003e6126245aecc4fc73d568"
+    sha(split) == "ccf5c34c5e81f53739c5d2da84626f3cfe81283e4842b9f0f4f17fa2d7fb60f7"
+    if MULTI
+    else sha(split)
+    == "66907452fd9cd448a60fde3c6ba0de1513397fe5003e6126245aecc4fc73d568"
     if NEXT
     else sha(split)
     == "0f4d221593b94a718fe935f80afea6e070f45fc98d271fc0b820bbda53ebef0b"
@@ -246,12 +251,5 @@ for k in ("locked_rrf", "rrf", "hybrid_cross") if NEXT else ("locked_rrf", "rrf"
             delta_pp=100 * delta.mean(),
             ci95_pp=(100 * np.percentile(delta[draw].mean(1), [2.5, 97.5])).tolist(),
         )
-write(
-    Path(
-        "docs/results/scope-round9-transfer.json"
-        if NEXT
-        else "docs/results/scope-round8-transfer.json"
-    ),
-    results,
-)
+write(Path(f"docs/results/scope-round{ROUND}-transfer.json"), results)
 log("finished", results)
