@@ -15,7 +15,7 @@ def normalized(i):
 rows = list(map(json.loads, Path("tmp/boards/training.jsonl").read_bytes().splitlines()))
 ids = {json.loads(t)["id"]: j for j, t in enumerate(Path("tmp/round8/skills.part").read_bytes().splitlines())}
 seen, prior, used = set(), set(), set()
-for n in (8, 9, 10, 12, 13, 14, 15):
+for n in (8, 9, 10, 12, 13, 14, 15, 17):
     folder = Path(f"tmp/round{n}")
     if n >= 14 and not (folder/"split.json").exists():
         continue
@@ -54,6 +54,9 @@ for n in (8, 9, 10, 12, 13, 14, 15):
     keys = ["hybrid", "hybrid_cross", "hybrid_locked_rrf", "hybrid_rrf"]
     if n >= 14:
         keys.extend(["clauses", "clauses_cross"])
+        if n == 17:
+            assert np.array_equal(z["clauses"][:,:10], z["hybrid"][:,:10])
+            keys.append("unrestricted")
         fields.append("fc20")
         pools = np.load(folder/"pools.npz")
         info["decomposed"] = int(pools["mask"].sum())
@@ -72,8 +75,11 @@ for n in (8, 9, 10, 12, 13, 14, 15):
     assert np.array_equal(np.sort(z["hybrid_locked_rrf"][:,:10]), np.sort(z["hybrid"][:,:10]))
     draws = np.random.default_rng(721).integers(len(size), size=(2000,len(size)))
     info.update(columns=fields, source=sha(result), contrasts_vs_cross={})
-    for key in (["clauses_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
+    for key in (["clauses_cross","unrestricted"] if n == 17 else ["clauses_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
         d = metrics[key]-metrics["hybrid_cross"]
+        if key == "unrestricted":
+            d = metrics["clauses"] - metrics["unrestricted"]
+            key = "protected_minus_unrestricted_before_cross"
         rec = dict(delta_pp=(100*d.mean(0)).tolist(),
                    bounds_pp=(100*np.percentile(d[draws].mean(1), [2.5,97.5],axis=0)).tolist(),
                    gains=(d>1e-12).sum(0).tolist(),losses=(d< -1e-12).sum(0).tolist())

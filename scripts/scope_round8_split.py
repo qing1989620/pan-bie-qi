@@ -16,7 +16,7 @@ def fingerprint(text):
     return hashlib.sha256(norm(text).encode()).hexdigest()
 
 
-def main(next_split=False, multi=False, hold=False, combo=False, clauses=False, repeat=False):
+def main(next_split=False, multi=False, hold=False, combo=False, clauses=False, repeat=False, protect=False):
     files = {
         D
         / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
@@ -82,7 +82,7 @@ def main(next_split=False, multi=False, hold=False, combo=False, clauses=False, 
         eligible -= {r["id"] for r in rows if norm(r["name"]) in excluded}
     prior = set()
     if combo:
-        for n in ((8, 9, 10, 12, 13, 14) if repeat else (8, 9, 10, 12, 13) if clauses else (8, 9, 10, 12)):
+        for n in ((8, 9, 10, 12, 13, 14, 15) if protect else (8, 9, 10, 12, 13, 14) if repeat else (8, 9, 10, 12, 13) if clauses else (8, 9, 10, 12)):
             for i in json.loads(Path(f"tmp/round{n}/split.json").read_bytes())["indices"]:
                 seen.add(fingerprint(queries[i]["query"]))
                 prior.add(frozenset(queries[i]["skill_ids"]))
@@ -118,7 +118,7 @@ def main(next_split=False, multi=False, hold=False, combo=False, clauses=False, 
         query_count=len(pick),
     )
     target = (
-        Path("tmp/round15") if repeat else Path("tmp/round14") if clauses else Path("tmp/round13") if combo else Path("tmp/round12") if hold else Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
+        Path("tmp/round17") if protect else Path("tmp/round15") if repeat else Path("tmp/round14") if clauses else Path("tmp/round13") if combo else Path("tmp/round12") if hold else Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
     ) / "split.json"
     if target.exists():
         assert json.loads(target.read_bytes()) == result
@@ -130,6 +130,9 @@ def main(next_split=False, multi=False, hold=False, combo=False, clauses=False, 
 if __name__ == "__main__":
     import sys
 
+    if "--protect" in sys.argv:
+        main(combo=True, clauses=True, protect=True)
+        sys.exit()
     if "--repeat" in sys.argv:
         main(combo=True, clauses=True, repeat=True)
         sys.exit()

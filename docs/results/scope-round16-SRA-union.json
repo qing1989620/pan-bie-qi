@@ -1,0 +1,26 @@
+{
+  "source": "b0e1e7c0b71468147a6bf29789149b59fffee727f5ef2d521f2f7f90fb831385",
+  "diagnostic_only": true,
+  "10": {
+    "whole": 3653,
+    "clause": 3533,
+    "both": 3507,
+    "whole_only": 146,
+    "clause_only": 26,
+    "only_when_combined": 1,
+    "neither_even_combined": 1720,
+    "union_size_mean": 11.453333333333333,
+    "union_full": 3680
+  },
+  "20": {
+    "whole": 4169,
+    "clause": 4028,
+    "both": 3998,
+    "whole_only": 171,
+    "clause_only": 30,
+    "only_when_combined": 7,
+    "neither_even_combined": 1194,
+    "union_size_mean": 22.598518518518517,
+    "union_full": 4206
+  }
+}

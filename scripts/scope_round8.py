@@ -4,12 +4,13 @@ import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
 MULTI = "--multi" in sys.argv
-REPEAT = "--repeat" in sys.argv
+PROTECT = "--protect" in sys.argv
+REPEAT = PROTECT or "--repeat" in sys.argv
 CLAUSES = REPEAT or "--clauses" in sys.argv
 COMBO = CLAUSES or "--combo" in sys.argv
 HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 17 if PROTECT else 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -108,7 +109,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "7956ff75b677a6329f4ebf32182033b21a1d5ad1dd65a50ab5b8c132831c91d2"
+    sha(split) == "fe64a3ab46ed9dae982b56e6d5afc153322358687f119c18165895bda9c2c224"
+    if PROTECT
+    else sha(split) == "7956ff75b677a6329f4ebf32182033b21a1d5ad1dd65a50ab5b8c132831c91d2"
     if REPEAT
     else sha(split) == "d3aa49ea79205e738c1fe5fd299aa97f0b0dabe3e692f31193e3e6e12b5a1054"
     if CLAUSES
@@ -183,7 +186,15 @@ if NEXT:
     hybrid = fuse(dense, lexical, 10, 1.0)[:, :20]
     if CLAUSES:
         contextual = tie[np.argsort(-combined[:, tie], axis=1, kind="stable")[:, :50]]
-        ix = fuse(contextual, lexical, 10, 1.0)[:, :20]
+        expanded = fuse(contextual, lexical, 10, 1.0)
+        ix = expanded[:, :20]
+        if PROTECT:
+            unrestricted = ix.copy()
+            merged = fuse(fuse(dense, lexical, 10, 1.0), expanded, 10, 1.0)
+            ix = np.asarray([list(dict.fromkeys([*row[:10], *rest]))[:20]
+                             for row, rest in zip(hybrid, merged, strict=True)])
+            assert np.array_equal(ix[:,:10], hybrid[:,:10])
+            log("protected candidate changes", int(np.any(np.sort(ix)!=np.sort(hybrid),axis=1).sum()))
         assert np.array_equal(ix[~mask], hybrid[~mask])
         np.savez_compressed(D / "pools.npz", dense=dense, lexical=lexical, hybrid=hybrid,
                             contextual=contextual, mask=mask, clauses=ix)
@@ -262,6 +273,8 @@ if NEXT:
 if HOLD:
     for key, ordering in ranks(hybrid, hybrid_logits).items():
         runs["hybrid_" + key] = ordering
+if PROTECT:
+    runs["unrestricted"] = unrestricted
 if CLAUSES:
     for old, new in zip(("embedding", "rerank", "rrf", "locked_rrf"),
                         ("clauses", "clauses_cross", "clauses_rrf", "clauses_locked_rrf")):
