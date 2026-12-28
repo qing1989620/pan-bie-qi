@@ -3,18 +3,19 @@
 import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
-D = Path("tmp/round8")
+NEXT = "--next" in sys.argv
+D = Path("tmp/round9" if NEXT else "tmp/round8")
 D.mkdir(exist_ok=True)
 
 
 def check():
-    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, 9)):
+    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, 10 if NEXT else 9)):
         sys.exit("STOP")
 
 
 check()
 guards = []
-for i in range(2, 8):
+for i in range(2, 9 if NEXT else 8):
     guard = Path(f"tmp/round{i}/worker.lock").open("a+b")
     msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
     guards.append(guard)
@@ -100,11 +101,16 @@ def encode(texts, folder, limit):
 
 
 split = D / "split.json"
-assert sha(split) == "0f4d221593b94a718fe935f80afea6e070f45fc98d271fc0b820bbda53ebef0b"
+assert (
+    sha(split) == "66907452fd9cd448a60fde3c6ba0de1513397fe5003e6126245aecc4fc73d568"
+    if NEXT
+    else sha(split)
+    == "0f4d221593b94a718fe935f80afea6e070f45fc98d271fc0b820bbda53ebef0b"
+)
 manifest = json.loads(split.read_bytes())
 for path, h in manifest["sources"].items():
     assert sha(Path(path)) == h
-docs = [json.loads(t) for t in (D / "skills.part").read_bytes().splitlines()]
+docs = [json.loads(t) for t in Path("tmp/round8/skills.part").read_bytes().splitlines()]
 lines = Path("tmp/boards/training.jsonl").read_bytes().splitlines()
 queries = [json.loads(lines[i]) for i in manifest["indices"]]
 del lines
@@ -120,14 +126,29 @@ F = encode(
         )
         for x in docs
     ],
-    D / "docs",
+    Path("tmp/round8/docs"),
     4096,
 )
 del model, tok
 torch.cuda.empty_cache()
 tie = np.random.default_rng(20261225).permutation(len(docs))
 ix = tie[np.argsort(-(Q @ F[tie].T), axis=1, kind="stable")[:, :20]]
-signature = hashlib.sha256(ix.tobytes()).hexdigest()
+if NEXT:
+    from scope_round1 import retrieve
+    from scope_round2_eval import fuse
+
+    lexical = retrieve(
+        "transfer",
+        [(r["id"], r["name"], r["description"], r["skill_md"]) for r in docs],
+        [q["query"] for q in queries],
+    )["dependency"]
+    dense = tie[np.argsort(-(Q @ F[tie].T), axis=1, kind="stable")[:, :50]]
+    assert np.array_equal(dense[:, :20], ix)
+    hybrid = fuse(dense, lexical, 10, 1.0)[:, :20]
+    np.savez_compressed(D / "pools.npz", dense=dense, lexical=lexical, hybrid=hybrid)
+signature = hashlib.sha256(
+    ix.tobytes() + (hybrid.tobytes() if NEXT else b"")
+).hexdigest()
 folder = Path("tmp/sr-Reranker")
 rm = json.loads((folder / "meta.api").read_bytes())
 assert rm["sha"] == "78986e1142d12857cfd85b8005e62902cd42d858"
@@ -150,13 +171,14 @@ for start in range(0, len(queries), 8):
         scores = []
         for i in range(start, start + 8):
             check()
+            candidates = list(dict.fromkeys([*ix[i], *hybrid[i]])) if NEXT else ix[i]
             items = [
                 dict(
                     name=docs[j]["name"] or "",
                     description=docs[j]["description"] or "",
                     body=docs[j]["skill_md"] or "",
                 )
-                for j in ix[i]
+                for j in candidates
             ]
 
             def score(bs):
@@ -169,23 +191,34 @@ for start in range(0, len(queries), 8):
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
                 v = score(1)
-            assert len(v) == 20 and np.isfinite(v).all()
-            scores.append(v)
+            assert len(v) == len(candidates) and np.isfinite(v).all()
+            if NEXT:
+                mapping = dict(zip(candidates, v, strict=True))
+                scores.append([[mapping[j] for j in pool[i]] for pool in (ix, hybrid)])
+            else:
+                scores.append(v)
         write(part, dict(signature=signature, scores=scores))
         log("rerank", start + 8, len(queries))
     cache = json.loads(part.read_bytes())
     assert cache["signature"] == signature
     all_scores.extend(cache["scores"])
 logits = np.array(all_scores)
+if NEXT:
+    logits, hybrid_logits = logits[:, 0], logits[:, 1]
 runs = dict(
     embedding=ix,
     rerank=np.take_along_axis(ix, np.argsort(-logits, axis=1, kind="stable"), 1),
     **ranks(ix, logits),
 )
+if NEXT:
+    runs["hybrid"] = hybrid
+    runs["hybrid_cross"] = np.take_along_axis(
+        hybrid, np.argsort(-hybrid_logits, axis=1, kind="stable"), 1
+    )
 np.savez_compressed(D / "ranks.npz", **runs)
 lookup = {x["id"]: i for i, x in enumerate(docs)}
 gold = [{lookup[j] for j in x["skill_ids"]} for x in queries]
-assert len(set.union(*gold)) == sum(map(len, gold)) == 1578
+assert len(set.union(*gold)) == sum(map(len, gold)) == manifest["distinct_positive_ids"]
 results = dict(
     split_sha=sha(split),
     rank_sha=sha(D / "ranks.npz"),
@@ -206,12 +239,19 @@ for k, v in runs.items():
     per[k] = (h @ w) / w.cumsum()[np.array(list(map(len, gold))) - 1]
     assert np.isclose(per[k].mean(), results["metrics"][k]["ndcg10"])
 draw = np.random.default_rng(721).integers(len(gold), size=(2000, len(gold)))
-for k in ("locked_rrf", "rrf"):
+for k in ("locked_rrf", "rrf", "hybrid_cross") if NEXT else ("locked_rrf", "rrf"):
     for ctrl in ("embedding", "rerank"):
         delta = per[k] - per[ctrl]
         results["paired"][k + "_minus_" + ctrl] = dict(
             delta_pp=100 * delta.mean(),
             ci95_pp=(100 * np.percentile(delta[draw].mean(1), [2.5, 97.5])).tolist(),
         )
-write(Path("docs/results/scope-round8-transfer.json"), results)
+write(
+    Path(
+        "docs/results/scope-round9-transfer.json"
+        if NEXT
+        else "docs/results/scope-round8-transfer.json"
+    ),
+    results,
+)
 log("finished", results)

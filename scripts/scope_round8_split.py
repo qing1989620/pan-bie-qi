@@ -16,7 +16,7 @@ def fingerprint(text):
     return hashlib.sha256(norm(text).encode()).hexdigest()
 
 
-def main():
+def main(next_split=False):
     files = {
         D
         / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
@@ -50,6 +50,18 @@ def main():
     ]
     assert len(queries) == 63259
     used = set()
+    if next_split:
+        first = D / "split.json"
+        assert (
+            sha(first)
+            == "0f4d221593b94a718fe935f80afea6e070f45fc98d271fc0b820bbda53ebef0b"
+        )
+        for i in json.loads(first.read_bytes())["indices"]:
+            seen.add(fingerprint(queries[i]["query"]))
+            used.update(queries[i]["skill_ids"])
+        excluded = {norm(r["name"]) for r in rows if r["id"] in used}
+        eligible -= {r["id"] for r in rows if norm(r["name"]) in excluded}
+    start_count = len(used)
     pick = []
     for i in sorted(
         range(len(queries)), key=lambda j: fingerprint("scope8-v1/" + queries[j]["id"])
@@ -68,12 +80,12 @@ def main():
     result = dict(
         sources={str(k.as_posix()): v for k, v in files.items()},
         eligible=len(eligible),
-        distinct_positive_ids=len(used),
+        distinct_positive_ids=len(used) - start_count,
         indices=pick,
         documents=len(rows),
         query_count=len(pick),
     )
-    target = D / "split.json"
+    target = (Path("tmp/round9") if next_split else D) / "split.json"
     if target.exists():
         assert json.loads(target.read_bytes()) == result
     else:
@@ -82,4 +94,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--next" in sys.argv)
