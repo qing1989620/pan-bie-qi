@@ -20,7 +20,7 @@ def effects(v):
     )
 
 
-def summarize(v, groups):
+def summarize(v, groups, metric="ndcg10"):
     _, unit = np.unique(groups, return_inverse=True)
     counts = np.bincount(unit)
     diffs = effects(v)
@@ -37,7 +37,7 @@ def summarize(v, groups):
         queries=len(unit),
         components=len(counts),
         largest=int(counts.max()),
-        ndcg10={k: float(a.mean()) for k, a in v.items()},
+        **{metric: {k: float(a.mean()) for k, a in v.items()}},
         contrasts={
             k: dict(
                 delta_pp=100 * float(a.mean()),
@@ -80,11 +80,23 @@ def audit(n):
     w = 1 / np.log2(np.arange(2, 12))
     idcg = np.cumsum(w)[np.minimum(list(map(len, gold)), 10) - 1]
     values = {}
+    fc = {}
+    if STAGE == 11:
+        prev = json.loads(Path(f"docs/results/scope-round4-{n}-all.json").read_bytes())
+        for field in ("model", "input_sha", "queries", "documents", "seed"):
+            assert prev[field] == ref[field]
+        assert prev["metrics"]["cross20"] == ref["metrics"]["fusion_cross"]
     for k, m in ref["metrics"].items():
         h = np.array([[j in g for j in t[:10]] for t, g in zip(ranks[k], gold)])
+        assert all(len(set(t[:K])) == K for t in ranks[k])
+        fc[k] = (h.sum(1) == list(map(len, gold))).astype(float)
+        assert np.isclose(fc[k].mean(), m["fc10"])
         values[k] = h @ w / idcg
         assert np.isclose(values[k].mean(), m["ndcg10"])
     out = dict(source=sha(p), all=summarize(values, groups))
+    if STAGE == 11:
+        out["fc10_all"] = summarize(fc, groups, "fc10")
+        out["board_sha256"] = sha(Path(f"tmp/boards/{n}.json"))
     keep = ~np.isin(groups, groups[:128])
     if keep.any():
         out["without_pilot_components"] = summarize(
