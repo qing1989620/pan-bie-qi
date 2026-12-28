@@ -16,7 +16,7 @@ def fingerprint(text):
     return hashlib.sha256(norm(text).encode()).hexdigest()
 
 
-def main(next_split=False, multi=False):
+def main(next_split=False, multi=False, hold=False):
     files = {
         D
         / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
@@ -59,7 +59,7 @@ def main(next_split=False, multi=False):
         for i in json.loads(first.read_bytes())["indices"]:
             seen.add(fingerprint(queries[i]["query"]))
             used.update(queries[i]["skill_ids"])
-        if multi:
+        if multi or hold:
             second = Path("tmp/round9/split.json")
             assert (
                 sha(second)
@@ -68,6 +68,16 @@ def main(next_split=False, multi=False):
             for i in json.loads(second.read_bytes())["indices"]:
                 seen.add(fingerprint(queries[i]["query"]))
                 used.update(queries[i]["skill_ids"])
+        if hold:
+            third = Path("tmp/round10/split.json")
+            assert sha(third) == "ccf5c34c5e81f53739c5d2da84626f3cfe81283e4842b9f0f4f17fa2d7fb60f7"
+            for i in json.loads(third.read_bytes())["indices"]:
+                seen.add(fingerprint(queries[i]["query"]))
+                used.update(queries[i]["skill_ids"])
+            blocked = {fingerprint(r[k]) for r in rows if r["id"] in used
+                       for k in ("skill_md", "body")}
+            eligible -= {r["id"] for r in rows if any(fingerprint(r[k]) in blocked
+                         for k in ("skill_md", "body"))}
         excluded = {norm(r["name"]) for r in rows if r["id"] in used}
         eligible -= {r["id"] for r in rows if norm(r["name"]) in excluded}
     pick = []
@@ -86,7 +96,7 @@ def main(next_split=False, multi=False):
         seen.add(h)
         if len(pick) == 1024:
             break
-    if multi:
+    if multi or hold:
         pick = pick[: len(pick) // 8 * 8]
         assert pick
     else:
@@ -100,7 +110,7 @@ def main(next_split=False, multi=False):
         query_count=len(pick),
     )
     target = (
-        Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
+        Path("tmp/round12") if hold else Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
     ) / "split.json"
     if target.exists():
         assert json.loads(target.read_bytes()) == result
@@ -112,4 +122,4 @@ def main(next_split=False, multi=False):
 if __name__ == "__main__":
     import sys
 
-    main("--next" in sys.argv or "--multi" in sys.argv, "--multi" in sys.argv)
+    main(any(k in sys.argv for k in ("--next", "--multi", "--hold")), "--multi" in sys.argv, "--hold" in sys.argv)

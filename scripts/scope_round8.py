@@ -4,14 +4,15 @@ import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
 MULTI = "--multi" in sys.argv
-NEXT = MULTI or "--next" in sys.argv
-ROUND = 10 if MULTI else 9 if NEXT else 8
+HOLD = "--hold" in sys.argv
+NEXT = HOLD or MULTI or "--next" in sys.argv
+ROUND = 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
 
 def check():
-    if any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, ROUND + 1)):
+    if Path("STOP").exists() or Path("tmp/STOP").exists() or any(Path(f"tmp/round{i}/STOP").exists() for i in range(2, ROUND + 1)):
         sys.exit("STOP")
 
 
@@ -104,7 +105,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "ccf5c34c5e81f53739c5d2da84626f3cfe81283e4842b9f0f4f17fa2d7fb60f7"
+    sha(split) == "fe7d1b328f67f2513a4cf69c4bcd24516d4a70fec6a322239deac034462f4a7c"
+    if HOLD
+    else sha(split) == "ccf5c34c5e81f53739c5d2da84626f3cfe81283e4842b9f0f4f17fa2d7fb60f7"
     if MULTI
     else sha(split)
     == "66907452fd9cd448a60fde3c6ba0de1513397fe5003e6126245aecc4fc73d568"
@@ -220,6 +223,9 @@ if NEXT:
     runs["hybrid_cross"] = np.take_along_axis(
         hybrid, np.argsort(-hybrid_logits, axis=1, kind="stable"), 1
     )
+if HOLD:
+    for key, ordering in ranks(hybrid, hybrid_logits).items():
+        runs["hybrid_" + key] = ordering
 np.savez_compressed(D / "ranks.npz", **runs)
 lookup = {x["id"]: i for i, x in enumerate(docs)}
 gold = [{lookup[j] for j in x["skill_ids"]} for x in queries]
@@ -251,5 +257,14 @@ for k in ("locked_rrf", "rrf", "hybrid_cross") if NEXT else ("locked_rrf", "rrf"
             delta_pp=100 * delta.mean(),
             ci95_pp=(100 * np.percentile(delta[draw].mean(1), [2.5, 97.5])).tolist(),
         )
+if HOLD:
+    for k in ("hybrid_locked_rrf", "hybrid_rrf"):
+        for ctrl in ("hybrid_cross", "hybrid"):
+            delta = per[k] - per[ctrl]
+            results["paired"][k + "_minus_" + ctrl] = dict(
+                delta_pp=100 * delta.mean(),
+                ci95_pp=(100 * np.percentile(delta[draw].mean(1), [2.5, 97.5])).tolist(),
+            )
+    assert np.array_equal(np.sort(runs["hybrid_locked_rrf"][:, :10]), np.sort(hybrid[:, :10]))
 write(Path(f"docs/results/scope-round{ROUND}-transfer.json"), results)
 log("finished", results)
