@@ -16,7 +16,7 @@ def fingerprint(text):
     return hashlib.sha256(norm(text).encode()).hexdigest()
 
 
-def main(next_split=False, multi=False, hold=False):
+def main(next_split=False, multi=False, hold=False, combo=False):
     files = {
         D
         / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
@@ -80,6 +80,12 @@ def main(next_split=False, multi=False, hold=False):
                          for k in ("skill_md", "body"))}
         excluded = {norm(r["name"]) for r in rows if r["id"] in used}
         eligible -= {r["id"] for r in rows if norm(r["name"]) in excluded}
+    prior = set()
+    if combo:
+        for n in (8, 9, 10, 12):
+            for i in json.loads(Path(f"tmp/round{n}/split.json").read_bytes())["indices"]:
+                seen.add(fingerprint(queries[i]["query"]))
+                prior.add(frozenset(queries[i]["skill_ids"]))
     pick = []
     for i in sorted(
         range(len(queries)), key=lambda j: fingerprint("scope8-v1/" + queries[j]["id"])
@@ -87,6 +93,8 @@ def main(next_split=False, multi=False, hold=False):
         q = queries[i]
         h = fingerprint(q["query"])
         g = set(q["skill_ids"])
+        if combo and (len(g)<2 or frozenset(g) in prior):
+            continue
         if multi and len(g) < 2:
             continue
         if not g or not g <= eligible or used & g or h in seen:
@@ -96,7 +104,7 @@ def main(next_split=False, multi=False, hold=False):
         seen.add(h)
         if len(pick) == 1024:
             break
-    if multi or hold:
+    if multi or hold or combo:
         pick = pick[: len(pick) // 8 * 8]
         assert pick
     else:
@@ -110,7 +118,7 @@ def main(next_split=False, multi=False, hold=False):
         query_count=len(pick),
     )
     target = (
-        Path("tmp/round12") if hold else Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
+        Path("tmp/round13") if combo else Path("tmp/round12") if hold else Path("tmp/round10") if multi else Path("tmp/round9") if next_split else D
     ) / "split.json"
     if target.exists():
         assert json.loads(target.read_bytes()) == result
@@ -122,4 +130,4 @@ def main(next_split=False, multi=False, hold=False):
 if __name__ == "__main__":
     import sys
 
-    main(any(k in sys.argv for k in ("--next", "--multi", "--hold")), "--multi" in sys.argv, "--hold" in sys.argv)
+    main(any(k in sys.argv for k in ("--next", "--multi", "--hold")), "--multi" in sys.argv, "--hold" in sys.argv, "--combo" in sys.argv)

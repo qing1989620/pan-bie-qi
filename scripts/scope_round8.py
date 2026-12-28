@@ -4,9 +4,10 @@ import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
 MULTI = "--multi" in sys.argv
-HOLD = "--hold" in sys.argv
+COMBO = "--combo" in sys.argv
+HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -105,7 +106,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "fe7d1b328f67f2513a4cf69c4bcd24516d4a70fec6a322239deac034462f4a7c"
+    sha(split) == "0416bf2b127890232243b72058dfad2e2372a428036b52ec54b2ec25803f8afd"
+    if COMBO
+    else sha(split) == "fe7d1b328f67f2513a4cf69c4bcd24516d4a70fec6a322239deac034462f4a7c"
     if HOLD
     else sha(split) == "ccf5c34c5e81f53739c5d2da84626f3cfe81283e4842b9f0f4f17fa2d7fb60f7"
     if MULTI
