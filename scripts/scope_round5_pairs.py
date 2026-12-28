@@ -97,6 +97,18 @@ def audit(n):
     if STAGE == 11:
         out["fc10_all"] = summarize(fc, groups, "fc10")
         out["board_sha256"] = sha(Path(f"tmp/boards/{n}.json"))
+        sizes = np.array(list(map(len, gold)))
+        out["sensitivity"] = {}
+        for label, mask in {
+            "single": sizes == 1,
+            "multi": sizes > 1,
+            "omit_largest": groups != np.argmax(np.bincount(groups)),
+        }.items():
+            if mask.any():
+                out["sensitivity"][label] = {
+                    name: summarize({k: a[mask] for k, a in data.items()}, groups[mask], name)
+                    for name, data in (("ndcg10", values), ("fc10", fc))
+                }
     keep = ~np.isin(groups, groups[:128])
     if keep.any():
         out["without_pilot_components"] = summarize(
