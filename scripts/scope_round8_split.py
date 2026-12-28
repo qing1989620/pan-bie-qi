@@ -1,0 +1,85 @@
+"""Freeze an external-to-test transfer sample. No trainable component fitted on these rows."""
+
+import hashlib, json, unicodedata
+from pathlib import Path
+from scope_board_replay import data
+from scope_round3 import sha, write
+
+D = Path("tmp/round8")
+
+
+def norm(t):
+    return " ".join(unicodedata.normalize("NFKC", t or "").casefold().split())
+
+
+def fingerprint(text):
+    return hashlib.sha256(norm(text).encode()).hexdigest()
+
+
+def main():
+    files = {
+        D
+        / "skills.part": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
+        Path(
+            "tmp/boards/training.jsonl"
+        ): "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    }
+    for f, h in files.items():
+        assert sha(f) == h
+    seen, docs, names, ids = set(), set(), set(), set()
+    for n in ("SkillRet", "R3", "SRA"):
+        d, q = data(n)
+        seen.update(fingerprint(x[1]) for x in q)
+        docs.update(fingerprint(x[3]) for x in d)
+        names.update(norm(x[1]) for x in d)
+        ids.update(x[0] for x in d)
+        del d, q
+    rows = [json.loads(t) for t in (D / "skills.part").read_bytes().splitlines()]
+    eligible = {
+        r["id"]
+        for r in rows
+        if r["id"] not in ids
+        and norm(r["name"]) not in names
+        and fingerprint(r["skill_md"]) not in docs
+        and fingerprint(r["body"]) not in docs
+    }
+    assert len(rows) == len(set(r["id"] for r in rows)) == 10123
+    queries = [
+        json.loads(t)
+        for t in Path("tmp/boards/training.jsonl").read_bytes().splitlines()
+    ]
+    assert len(queries) == 63259
+    used = set()
+    pick = []
+    for i in sorted(
+        range(len(queries)), key=lambda j: fingerprint("scope8-v1/" + queries[j]["id"])
+    ):
+        q = queries[i]
+        h = fingerprint(q["query"])
+        g = set(q["skill_ids"])
+        if not g or not g <= eligible or used & g or h in seen:
+            continue
+        pick.append(i)
+        used.update(g)
+        seen.add(h)
+        if len(pick) == 1024:
+            break
+    assert len(pick) == 1024
+    result = dict(
+        sources={str(k.as_posix()): v for k, v in files.items()},
+        eligible=len(eligible),
+        distinct_positive_ids=len(used),
+        indices=pick,
+        documents=len(rows),
+        query_count=len(pick),
+    )
+    target = D / "split.json"
+    if target.exists():
+        assert json.loads(target.read_bytes()) == result
+    else:
+        write(target, result)
+    print(sha(target), len(pick), len(used), len(eligible))
+
+
+if __name__ == "__main__":
+    main()
