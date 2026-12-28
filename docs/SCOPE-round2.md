@@ -245,3 +245,7 @@ SkillRet 训练分区抽取的 1,024 题已全部完成。四组逐题使用相�
 |前十找全率|67.90%|76.02%|+8.13 [7.13, 9.12]|416 / 59|
 
 候选前二十找全率由 68.97% 升至 77.50%，说明融合在重排之前已扩大覆盖。即使如此，融合重排仍有 59 条丢失原本找全的结果。差值按未舍入数计算。此处采用本地二值 qrels，尚未确认官方功能等价映射，测试集曾用于探索。区间仅反映组间抽样波动，不能据此宣布独立领先或官方名次。数据与排名指纹见配套 JSON。
+
+### SkillRet 版本复核（更新前文的待核验项）
+
+[作者仓库](https://github.com/skillretbenchmark/SKILLRET#dataset)说明功能等价和能力泄漏审查已纳入 v1.1。对照[官方数据快照](https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET/tree/2952a620e1ed7cd7037934d96ac918f44da03e1e)，本地 test 的 queries 和 qrels 的 Git blob ID、skills 的 LFS SHA-256 均逐文件一致。另核对了实际评测的 4,392 个请求各自的正确技能集合（共 7,187 条标签）和索引内 6,006 个技能 ID，全部吻合。复核命令为 python scripts/scope_verify_skillret.py。无需再手动扩充等价标签。本次仅确认数据版本与评测标签，仍需核验官方评分实现和参评条件，不能把此前的测试集探索当作独立留出。
