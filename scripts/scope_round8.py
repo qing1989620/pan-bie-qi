@@ -4,10 +4,11 @@ import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
 MULTI = "--multi" in sys.argv
-COMBO = "--combo" in sys.argv
+CLAUSES = "--clauses" in sys.argv
+COMBO = CLAUSES or "--combo" in sys.argv
 HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -106,7 +107,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "0416bf2b127890232243b72058dfad2e2372a428036b52ec54b2ec25803f8afd"
+    sha(split) == "d3aa49ea79205e738c1fe5fd299aa97f0b0dabe3e692f31193e3e6e12b5a1054"
+    if CLAUSES
+    else sha(split) == "0416bf2b127890232243b72058dfad2e2372a428036b52ec54b2ec25803f8afd"
     if COMBO
     else sha(split) == "fe7d1b328f67f2513a4cf69c4bcd24516d4a70fec6a322239deac034462f4a7c"
     if HOLD
@@ -140,6 +143,25 @@ F = encode(
     Path("tmp/round8/docs"),
     4096,
 )
+if CLAUSES:
+    import re
+    spans, owners = [], []
+    for i, row in enumerate(queries):
+        parts = re.split(r"(?i)[;；。！？\n]+|(?<=[.!?])\s+|\b(?:and then|then|and|also|finally)\b|然后|并且", row["query"])
+        parts = list(dict.fromkeys(x.strip() for x in parts if len(x.strip()) >= 12))[:6]
+        if len(parts) >= 2:
+            spans.extend(format_query(x, max_len=8000) for x in parts)
+            owners.extend([i] * len(parts))
+    log("clause retrieval", len(spans), len(set(owners)))
+    extra = encode(spans, D / "clauses", 2048)
+    combined = Q @ F.T
+    best = np.full_like(combined, -np.inf)
+    for off in range(0, len(extra), 128):
+        check()
+        np.maximum.at(best, owners[off:off+128], extra[off:off+128] @ F.T)
+    mask = np.isfinite(best[:, 0])
+    combined[mask] = (combined[mask] + best[mask]) * 0.5
+    del best, extra
 del model, tok
 torch.cuda.empty_cache()
 tie = np.random.default_rng(20261225).permutation(len(docs))
@@ -156,7 +178,15 @@ if NEXT:
     dense = tie[np.argsort(-(Q @ F[tie].T), axis=1, kind="stable")[:, :50]]
     assert np.array_equal(dense[:, :20], ix)
     hybrid = fuse(dense, lexical, 10, 1.0)[:, :20]
-    np.savez_compressed(D / "pools.npz", dense=dense, lexical=lexical, hybrid=hybrid)
+    if CLAUSES:
+        contextual = tie[np.argsort(-combined[:, tie], axis=1, kind="stable")[:, :50]]
+        ix = fuse(contextual, lexical, 10, 1.0)[:, :20]
+        assert np.array_equal(ix[~mask], hybrid[~mask])
+        np.savez_compressed(D / "pools.npz", dense=dense, lexical=lexical, hybrid=hybrid,
+                            contextual=contextual, mask=mask, clauses=ix)
+        log("changed pools", int(np.any(np.sort(ix) != np.sort(hybrid), axis=1).sum()))
+    else:
+        np.savez_compressed(D / "pools.npz", dense=dense, lexical=lexical, hybrid=hybrid)
 signature = hashlib.sha256(
     ix.tobytes() + (hybrid.tobytes() if NEXT else b"")
 ).hexdigest()
@@ -229,6 +259,10 @@ if NEXT:
 if HOLD:
     for key, ordering in ranks(hybrid, hybrid_logits).items():
         runs["hybrid_" + key] = ordering
+if CLAUSES:
+    for old, new in zip(("embedding", "rerank", "rrf", "locked_rrf"),
+                        ("clauses", "clauses_cross", "clauses_rrf", "clauses_locked_rrf")):
+        runs[new] = runs.pop(old)
 np.savez_compressed(D / "ranks.npz", **runs)
 lookup = {x["id"]: i for i, x in enumerate(docs)}
 gold = [{lookup[j] for j in x["skill_ids"]} for x in queries]
@@ -253,8 +287,8 @@ for k, v in runs.items():
     per[k] = (h @ w) / w.cumsum()[np.array(list(map(len, gold))) - 1]
     assert np.isclose(per[k].mean(), results["metrics"][k]["ndcg10"])
 draw = np.random.default_rng(721).integers(len(gold), size=(2000, len(gold)))
-for k in ("locked_rrf", "rrf", "hybrid_cross") if NEXT else ("locked_rrf", "rrf"):
-    for ctrl in ("embedding", "rerank"):
+for k in (("clauses_locked_rrf", "clauses_rrf", "hybrid_cross") if CLAUSES else ("locked_rrf", "rrf", "hybrid_cross") if NEXT else ("locked_rrf", "rrf")):
+    for ctrl in (("clauses", "clauses_cross") if CLAUSES else ("embedding", "rerank")):
         delta = per[k] - per[ctrl]
         results["paired"][k + "_minus_" + ctrl] = dict(
             delta_pp=100 * delta.mean(),
