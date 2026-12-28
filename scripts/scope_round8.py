@@ -4,11 +4,12 @@ import time, os, json, hashlib, traceback, subprocess, sys, msvcrt
 from pathlib import Path
 
 MULTI = "--multi" in sys.argv
-CLAUSES = "--clauses" in sys.argv
+REPEAT = "--repeat" in sys.argv
+CLAUSES = REPEAT or "--clauses" in sys.argv
 COMBO = CLAUSES or "--combo" in sys.argv
 HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -107,7 +108,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "d3aa49ea79205e738c1fe5fd299aa97f0b0dabe3e692f31193e3e6e12b5a1054"
+    sha(split) == "7956ff75b677a6329f4ebf32182033b21a1d5ad1dd65a50ab5b8c132831c91d2"
+    if REPEAT
+    else sha(split) == "d3aa49ea79205e738c1fe5fd299aa97f0b0dabe3e692f31193e3e6e12b5a1054"
     if CLAUSES
     else sha(split) == "0416bf2b127890232243b72058dfad2e2372a428036b52ec54b2ec25803f8afd"
     if COMBO

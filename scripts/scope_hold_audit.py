@@ -15,9 +15,9 @@ def normalized(i):
 rows = list(map(json.loads, Path("tmp/boards/training.jsonl").read_bytes().splitlines()))
 ids = {json.loads(t)["id"]: j for j, t in enumerate(Path("tmp/round8/skills.part").read_bytes().splitlines())}
 seen, prior, used = set(), set(), set()
-for n in (8, 9, 10, 12, 13, 14):
+for n in (8, 9, 10, 12, 13, 14, 15):
     folder = Path(f"tmp/round{n}")
-    if n == 14 and not (folder/"split.json").exists():
+    if n >= 14 and not (folder/"split.json").exists():
         continue
     split = folder / "split.json"
     meta = json.loads(split.read_bytes())
@@ -52,7 +52,7 @@ for n in (8, 9, 10, 12, 13, 14):
     metrics = {}
     fields = ["ndcg10", "fc10", "recall10"]
     keys = ["hybrid", "hybrid_cross", "hybrid_locked_rrf", "hybrid_rrf"]
-    if n == 14:
+    if n >= 14:
         keys.extend(["clauses", "clauses_cross"])
         fields.append("fc20")
         pools = np.load(folder/"pools.npz")
@@ -65,14 +65,14 @@ for n in (8, 9, 10, 12, 13, 14):
         assert (np.diff(np.sort(a)) > 0).all()
         h = np.array([[j in g for j in t[:10]] for t,g in zip(a,gold)])
         metrics[key] = np.column_stack([h @ w / w.cumsum()[size-1], h.sum(1)==size, h.sum(1)/size])
-        if n == 14:
+        if n >= 14:
             full = [g.issubset(t) for g,t in zip(gold,a)]
             metrics[key] = np.column_stack([metrics[key],full])
         assert np.allclose(metrics[key].mean(0), [ref["metrics"][key][t] for t in fields])
     assert np.array_equal(np.sort(z["hybrid_locked_rrf"][:,:10]), np.sort(z["hybrid"][:,:10]))
     draws = np.random.default_rng(721).integers(len(size), size=(2000,len(size)))
     info.update(columns=fields, source=sha(result), contrasts_vs_cross={})
-    for key in (["clauses_cross"] if n == 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
+    for key in (["clauses_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
         d = metrics[key]-metrics["hybrid_cross"]
         rec = dict(delta_pp=(100*d.mean(0)).tolist(),
                    bounds_pp=(100*np.percentile(d[draws].mean(1), [2.5,97.5],axis=0)).tolist(),
