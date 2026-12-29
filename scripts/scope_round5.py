@@ -8,9 +8,10 @@ import numpy as np
 
 PROTECT = "--protect" in sys.argv
 CLAUSES = PROTECT or "--clauses" in sys.argv
-LEARNED = "--learned" in sys.argv
+MONO = "--mono" in sys.argv
+LEARNED = MONO or "--learned" in sys.argv
 DENSE20 = LEARNED or CLAUSES or "--dense20" in sys.argv
-STAGE = 20 if LEARNED else 18 if PROTECT else 16 if CLAUSES else 11 if DENSE20 else 5
+STAGE = 22 if MONO else 20 if LEARNED else 18 if PROTECT else 16 if CLAUSES else 11 if DENSE20 else 5
 K = 20 if DENSE20 else 10
 D = Path(f"tmp/round{STAGE}")
 
@@ -94,22 +95,27 @@ def main():
         assert ref["input_sha"] == sha(path) and ref["model"] == meta["sha"]
         pool = np.load(path)
         base, rrf = pool["dense" if DENSE20 else "base"], pool["rrf10_w1.0"]
-        if PROTECT:
+        if PROTECT or MONO:
             from scope_round2_eval import fuse
-            old = Path("tmp/round16") / n
-            prev = json.loads(Path(f"docs/results/scope-round16-{n}.json").read_bytes())
+            cache_stage = 20 if MONO else 16
+            old = Path(f"tmp/round{cache_stage}") / n
+            prev = json.loads(Path(f"docs/results/scope-round{cache_stage}-{n}.json").read_bytes())
             assert prev["pool_sha"] == sha(old/"pool.npy")
             assert prev["rank_sha256"] == sha(old/"ranks.npz")
             assert prev["input_sha"] == ref["input_sha"] and prev["model"] == ref["model"]
             expanded = np.load(old/"pool.npy")
+        if PROTECT:
             merged = fuse(rrf, expanded, 10, 1.0)
             base = np.asarray([list(dict.fromkeys([*r[:10], *m]))[:50]
                                for r,m in zip(rrf,merged,strict=True)])
             assert np.array_equal(base[:,:10],rrf[:,:10])
         if LEARNED:
             from scope_rank_fit import features
-            model_path = Path("docs/results/scope-round19-model.json")
-            assert sha(model_path)=="c8363742a522799b6aad0a7acf22170b7448a1c5c569492a645929ef51aefe75"
+            model_path = Path(f"docs/results/scope-round{STAGE-1}-model.json")
+            if MONO:
+                assert sha(model_path)=="1bf63e957300274ed7c8fce105beb8bbbde28c46420fbbae51265b5adcebfa10"
+            else:
+                assert sha(model_path)=="c8363742a522799b6aad0a7acf22170b7448a1c5c569492a645929ef51aefe75"
             coef = np.asarray(json.loads(model_path.read_bytes())["coef"])
             def retrieve(a,b):
                 candidates,x = features(a,b)
@@ -131,7 +137,7 @@ def main():
             x[0] for x in d
         ]
         ix = np.random.default_rng(ref["seed"]).permutation(len(q))
-        if PROTECT:
+        if PROTECT or MONO:
             with np.load(old/"ranks.npz") as earlier:
                 assert np.array_equal(earlier["ix"],ix)
                 old_cross = earlier["base_cross"]
@@ -143,13 +149,13 @@ def main():
             cached = folder / f"{start:05}.json"
             if not cached.exists():
                 rows = []
-                if PROTECT:
+                if PROTECT or MONO:
                     extra = read_part(old.parent,n,start,batch,ref)
                     assert np.array_equal(reorder(expanded[batch],np.asarray([e[1] for e in extra])),old_cross[start:start+len(batch)])
                 for offset,(i,a,b) in enumerate(zip(batch,*chunks)):
                     check()
                     known = dict(zip(rrf[i, :20], a[1] + b[1], strict=True))
-                    if PROTECT:
+                    if PROTECT or MONO:
                         for j,value in zip(expanded[i,:20],extra[offset][1],strict=True):
                             known.setdefault(j,value)
                     missing = [j for j in base[i, :K] if j not in known]
@@ -208,7 +214,7 @@ def main():
             result["fusion_method"] = "full-only hybrid"
         if LEARNED:
             result.update(pool_sha=sha(folder/"pool.npy"), learned_sha=sha(model_path),
-                          base_method="learned", fusion_method="rrf10")
+                          base_method="monotone" if MONO else "learned", fusion_method="rrf10")
         result["extra_pairs"] = calls
         result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
         assert np.isclose(
