@@ -61,6 +61,7 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
         fields.append("fc20")
         pools = np.load(folder/"pools.npz")
         if n==19:
+            keys.append("learned_rrf")
             model=Path("docs/results/scope-round19-model.json")
             assert sha(model)==ref["learned_sha"]
             from scope_rank_fit import rank
@@ -83,8 +84,11 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
     assert np.array_equal(np.sort(z["hybrid_locked_rrf"][:,:10]), np.sort(z["hybrid"][:,:10]))
     draws = np.random.default_rng(721).integers(len(size), size=(2000,len(size)))
     info.update(columns=fields, source=sha(result), contrasts_vs_cross={})
-    for key in (["clauses_cross","unrestricted"] if n == 17 else [method+"_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
+    for key in (["learned_cross","learned_rrf"] if n==19 else ["clauses_cross","unrestricted"] if n == 17 else [method+"_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
         d = metrics[key]-metrics["hybrid_cross"]
+        if key == "learned_rrf":
+            d = metrics[key]-metrics["hybrid_rrf"]
+            key = "learned_rrf_minus_hybrid_rrf"
         if key == "unrestricted":
             d = metrics["clauses"] - metrics["unrestricted"]
             key = "protected_minus_unrestricted_before_cross"

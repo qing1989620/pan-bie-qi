@@ -11,7 +11,13 @@ from scope_round5 import D, K, STAGE
 def effects(v):
     base = v["base_cross"] - v["base"]
     fusion = v["fusion_cross"] - v["fusion"]
-    if STAGE in (16,18):
+    if STAGE == 20:
+        return dict(learned_before=v["base"]-v["fusion"],
+                    learned_after=v["base_cross"]-v["fusion_cross"],
+                    learned_after_rrf=v["base_rrf"]-v["fusion_rrf"],
+                    rrf_on_control=v["fusion_rrf"]-v["fusion_cross"],
+                    rrf_on_learned=v["base_rrf"]-v["base_cross"])
+    if STAGE in (16,18,20):
         return dict(clause_before=v["base"]-v["fusion"],
                     clause_after=v["base_cross"]-v["fusion_cross"],
                     rerank_full=fusion, rerank_clause=base)
@@ -86,12 +92,22 @@ def audit(n):
     values = {}
     fc = {}
     fc20 = {}
-    if STAGE in (16,18):
+    if STAGE in (16,18,20):
         assert sha(D/n/"pool.npy") == ref["pool_sha"]
         assert np.array_equal(np.load(D/n/"pool.npy")[ix], ranks["base"])
+    if STAGE == 20:
+        from scope_rank_fit import rank
+        model = Path("docs/results/scope-round19-model.json")
+        assert sha(model)==ref["learned_sha"]
+        coef = np.asarray(json.loads(model.read_bytes())["coef"])
+        src = np.load(PRE/n/"full.npz")
+        reconstructed = np.stack([rank(a,b,coef) for a,b in zip(src["dense"],src["base"],strict=True)])
+        assert np.array_equal(reconstructed[ix], ranks["base"][:,:20])
+        for k in ("base","fusion"):
+            assert np.array_equal(np.sort(ranks[k][:,:20]),np.sort(ranks[k+"_rrf"][:,:20]))
     if STAGE == 18:
         assert np.array_equal(ranks["base"][:,:10],ranks["fusion"][:,:10])
-    if STAGE in (11,16,18):
+    if STAGE in (11,16,18,20):
         prev = json.loads(Path(f"docs/results/scope-round4-{n}-all.json").read_bytes())
         for field in ("model", "input_sha", "queries", "documents", "seed"):
             assert prev[field] == ref[field]
@@ -101,21 +117,21 @@ def audit(n):
         assert all(len(set(t[:K])) == K for t in ranks[k])
         fc[k] = (h.sum(1) == list(map(len, gold))).astype(float)
         assert np.isclose(fc[k].mean(), m["fc10"])
-        if STAGE in (16,18):
+        if STAGE in (16,18,20):
             fc20[k] = np.array([g.issubset(t[:20]) for t,g in zip(ranks[k],gold)],dtype=float)
             assert np.isclose(fc20[k].mean(), m["fc20"])
         values[k] = h @ w / idcg
         assert np.isclose(values[k].mean(), m["ndcg10"])
     out = dict(source=sha(p), all=summarize(values, groups))
-    if STAGE in (11,16,18):
+    if STAGE in (11,16,18,20):
         out["fc10_all"] = summarize(fc, groups, "fc10")
         out["board_sha256"] = sha(Path(f"tmp/boards/{n}.json"))
         sizes = np.array(list(map(len, gold)))
         metrics = {"ndcg10": values, "fc10": fc}
-        if STAGE in (16,18):
+        if STAGE in (16,18,20):
             metrics["fc20"] = fc20
             out["fc20_all"] = summarize(fc20,groups,"fc20")
-            out["methods"] = {"base":ref["base_method"] if STAGE == 18 else "whole + max clause", "fusion":"whole"}
+            out["methods"] = {"base":ref["base_method"] if STAGE in (18,20) else "whole + max clause", "fusion":"rrf10" if STAGE==20 else "whole"}
         out["sensitivity"] = {}
         for label, mask in {
             "single": sizes == 1,
@@ -133,7 +149,7 @@ def audit(n):
             {k: v[keep] for k, v in values.items()}, groups[keep]
         )
     write(p.with_name(p.stem + "-paired.json"), out)
-    print(n, out["all"]["ndcg10"], out["all"]["contrasts"]["clause_after" if STAGE in (16,18) else "fusion_after"])
+    print(n, out["all"]["ndcg10"], out["all"]["contrasts"]["learned_after" if STAGE == 20 else "clause_after" if STAGE in (16,18) else "fusion_after"])
 
 
 if __name__ == "__main__":

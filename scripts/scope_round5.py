@@ -8,8 +8,9 @@ import numpy as np
 
 PROTECT = "--protect" in sys.argv
 CLAUSES = PROTECT or "--clauses" in sys.argv
-DENSE20 = CLAUSES or "--dense20" in sys.argv
-STAGE = 18 if PROTECT else 16 if CLAUSES else 11 if DENSE20 else 5
+LEARNED = "--learned" in sys.argv
+DENSE20 = LEARNED or CLAUSES or "--dense20" in sys.argv
+STAGE = 20 if LEARNED else 18 if PROTECT else 16 if CLAUSES else 11 if DENSE20 else 5
 K = 20 if DENSE20 else 10
 D = Path(f"tmp/round{STAGE}")
 
@@ -105,6 +106,16 @@ def main():
             base = np.asarray([list(dict.fromkeys([*r[:10], *m]))[:50]
                                for r,m in zip(rrf,merged,strict=True)])
             assert np.array_equal(base[:,:10],rrf[:,:10])
+        if LEARNED:
+            from scope_rank_fit import features
+            model_path = Path("docs/results/scope-round19-model.json")
+            assert sha(model_path)=="c8363742a522799b6aad0a7acf22170b7448a1c5c569492a645929ef51aefe75"
+            coef = np.asarray(json.loads(model_path.read_bytes())["coef"])
+            def retrieve(a,b):
+                candidates,x = features(a,b)
+                return candidates[np.argsort(-(x@coef),kind="stable")[:50]]
+            base = np.stack([retrieve(a,b) for a,b in zip(pool["dense"],pool["base"],strict=True)])
+        if PROTECT or LEARNED:
             dest = folder/"pool.npy"
             if dest.exists():
                 assert np.array_equal(np.load(dest),base)
@@ -180,6 +191,12 @@ def main():
             base_cross=reorder(base[ix], np.array(scores)),
             fusion_cross=reorder(rrf[ix], np.array(original)),
         )
+        if LEARNED:
+            from scope_round6_fusion import ranks
+            for key,vals in (("base",scores),("fusion",original)):
+                reranked = runs[key].copy()
+                reranked[:,:20] = ranks(reranked[:,:20],np.asarray(vals))["rrf"]
+                runs[key+"_rrf"] = reranked
         ids = {x[0]: j for j, x in enumerate(d)}
         gold = [{ids[u] for u in q[i][2]} for i in ix]
         result = {
@@ -189,6 +206,9 @@ def main():
             result["pool_sha"] = sha(folder/"pool.npy")
             result["base_method"] = "protected-top10-rrf" if PROTECT else "full-plus-max-clause"
             result["fusion_method"] = "full-only hybrid"
+        if LEARNED:
+            result.update(pool_sha=sha(folder/"pool.npy"), learned_sha=sha(model_path),
+                          base_method="learned", fusion_method="rrf10")
         result["extra_pairs"] = calls
         result["metrics"] = {k: report(v, gold) for k, v in runs.items()}
         assert np.isclose(
