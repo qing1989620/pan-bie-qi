@@ -7,11 +7,12 @@ MULTI = "--multi" in sys.argv
 PROTECT = "--protect" in sys.argv
 REPEAT = PROTECT or "--repeat" in sys.argv
 CLAUSES = REPEAT or "--clauses" in sys.argv
-LEARNED = "--learned" in sys.argv
+MONO = "--mono" in sys.argv
+LEARNED = MONO or "--learned" in sys.argv
 COMBO = LEARNED or CLAUSES or "--combo" in sys.argv
 HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 19 if LEARNED else 17 if PROTECT else 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 21 if MONO else 19 if LEARNED else 17 if PROTECT else 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -110,7 +111,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "c75f7f3d78ca596bc10ce32807462f80a985c2e99879558959eb879f63a15d06"
+    sha(split) == "5c0e01c7f367b992eb28a994054cfdbb8d7f1e4dd75fd1f018f8e354e8289dce"
+    if MONO
+    else sha(split) == "c75f7f3d78ca596bc10ce32807462f80a985c2e99879558959eb879f63a15d06"
     if LEARNED
     else sha(split) == "fe64a3ab46ed9dae982b56e6d5afc153322358687f119c18165895bda9c2c224"
     if PROTECT
@@ -189,7 +192,7 @@ if NEXT:
     hybrid = fuse(dense, lexical, 10, 1.0)[:, :20]
     if LEARNED:
         from scope_rank_fit import rank
-        learned_path = Path("docs/results/scope-round19-model.json")
+        learned_path = Path(f"docs/results/scope-round{ROUND}-model.json")
         learned = json.loads(learned_path.read_bytes())
         assert learned["hold"] == sha(split)
         ix = np.stack([rank(a,b,np.asarray(learned["coef"])) for a,b in zip(dense,lexical,strict=True)])
@@ -283,6 +286,8 @@ if NEXT:
 if HOLD:
     for key, ordering in ranks(hybrid, hybrid_logits).items():
         runs["hybrid_" + key] = ordering
+if MONO:
+    runs["unconstrained"] = np.stack([rank(a,b,np.asarray(learned["unconstrained"])) for a,b in zip(dense,lexical,strict=True)])
 if PROTECT:
     runs["unrestricted"] = unrestricted
 if CLAUSES:

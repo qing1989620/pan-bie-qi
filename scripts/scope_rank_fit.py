@@ -19,15 +19,18 @@ def rank(a,b,coef):
     return ids[np.argsort(-(x@coef),kind="stable")[:20]]
 
 
-def fit():
+def fit(mono=False):
     from sklearn.linear_model import LogisticRegression
     from scope_round3 import sha
     rows=list(map(json.loads,Path("tmp/boards/training.jsonl").read_bytes().splitlines()))
     ids={json.loads(t)["id"]:i for i,t in enumerate(Path("tmp/round8/skills.part").read_bytes().splitlines())}
     def gold(i):
         return {ids[j] for j in rows[i]["skill_ids"]}
-    hold=Path("tmp/round19/split.json")
-    assert sha(hold)=="c75f7f3d78ca596bc10ce32807462f80a985c2e99879558959eb879f63a15d06"
+    hold=Path("tmp/round21/split.json" if mono else "tmp/round19/split.json")
+    if mono:
+        assert sha(hold)=="5c0e01c7f367b992eb28a994054cfdbb8d7f1e4dd75fd1f018f8e354e8289dce"
+    else:
+        assert sha(hold)=="c75f7f3d78ca596bc10ce32807462f80a985c2e99879558959eb879f63a15d06"
     blocked=set().union(*(gold(i) for i in json.loads(hold.read_bytes())["indices"]))
     X,Y,used=[],[],set()
     sources={}
@@ -54,9 +57,27 @@ def fit():
     assert clf.n_iter_[0]<500
     out=dict(queries=len(used),pairs=len(Y),positives=sum(Y),blocked=len(blocked),
              coef=clf.coef_[0].tolist(),bias=float(clf.intercept_[0]),sources=sources,hold=sha(hold))
+    if mono:
+        from scipy.optimize import minimize
+        from scipy.special import expit
+        x=np.vstack(X)
+        y=np.asarray(Y)
+        def objective(w):
+            z=x@w[:7]+w[7]
+            r=expit(z)-y
+            return (np.logaddexp(0,z)-z*y).sum()+0.5*(w[:7]@w[:7]),np.r_[x.T@r+w[:7],r.sum()]
+        # Positive log-rank slopes, nonpositive absence terms, no list-dependent slopes.
+        opt=minimize(objective,np.zeros(8),jac=True,method="L-BFGS-B",
+                     bounds=[(0,None)]*2+[(None,0)]*2+[(0,None),(0,0),(0,0),(None,None)])
+        assert opt.success
+        out.update(unconstrained=out["coef"],coef=opt.x[:7].tolist(),bias=float(opt.x[7]))
+        Path("docs/results/scope-round21-model.json").write_text(json.dumps(out,indent=2)+"\n")
+        print(out["queries"],out["pairs"],out["positives"],out["coef"])
+        return
     print(out)
     Path("docs/results/scope-round19-model.json").write_text(json.dumps(out,indent=2)+"\n")
 
 
 if __name__=="__main__":
-    fit()
+    import sys
+    fit("--mono" in sys.argv)

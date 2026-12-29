@@ -4,9 +4,11 @@ import hashlib,json
 import numpy as np
 from scope_rank_fit import features
 
-model=Path("docs/results/scope-round19-model.json")
+import sys
+mono="--mono" in sys.argv
+model=Path("docs/results/scope-round21-model.json" if mono else "docs/results/scope-round19-model.json")
 source=hashlib.sha256(model.read_bytes()).hexdigest()
-assert source=="c8363742a522799b6aad0a7acf22170b7448a1c5c569492a645929ef51aefe75"
+if not mono: assert source=="c8363742a522799b6aad0a7acf22170b7448a1c5c569492a645929ef51aefe75"
 coef=np.asarray(json.loads(model.read_bytes())["coef"])
 out={"model_sha":source,"tests":[]}
 for reverse in (False, True):
@@ -30,4 +32,5 @@ for reverse in (False, True):
             top10_overlap=agreement, absent_to_50_logit=scores[1]-scores[0],
             violations=int((np.diff(scores)<0).sum()),rrf_violations=int((np.diff(ref)<0).sum())))
 print(len(out["tests"]),sum(t["violations"] for t in out["tests"]),min(t["absent_to_50_logit"] for t in out["tests"]),max(t["absent_to_50_logit"] for t in out["tests"]))
-Path("docs/results/scope-round20-monotonicity.json").write_text(json.dumps(out,indent=2)+"\n")
+if mono: assert all(t["violations"]==0 for t in out["tests"])
+Path("docs/results/scope-round21-monotonicity.json" if mono else "docs/results/scope-round20-monotonicity.json").write_text(json.dumps(out,indent=2)+"\n")

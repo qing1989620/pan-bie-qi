@@ -15,7 +15,7 @@ def normalized(i):
 rows = list(map(json.loads, Path("tmp/boards/training.jsonl").read_bytes().splitlines()))
 ids = {json.loads(t)["id"]: j for j, t in enumerate(Path("tmp/round8/skills.part").read_bytes().splitlines())}
 seen, prior, used = set(), set(), set()
-for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
+for n in (8, 9, 10, 12, 13, 14, 15, 17, 19, 21):
     folder = Path(f"tmp/round{n}")
     if n >= 14 and not (folder/"split.json").exists():
         continue
@@ -53,16 +53,18 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
     fields = ["ndcg10", "fc10", "recall10"]
     keys = ["hybrid", "hybrid_cross", "hybrid_locked_rrf", "hybrid_rrf"]
     if n >= 14:
-        method="learned" if n==19 else "clauses"
+        method="learned" if n in (19,21) else "clauses"
         keys.extend([method, method+"_cross"])
         if n == 17:
             assert np.array_equal(z["clauses"][:,:10], z["hybrid"][:,:10])
             keys.append("unrestricted")
         fields.append("fc20")
         pools = np.load(folder/"pools.npz")
-        if n==19:
+        if n in (19,21):
             keys.append("learned_rrf")
-            model=Path("docs/results/scope-round19-model.json")
+            if n==21:
+                keys.append("unconstrained")
+            model=Path(f"docs/results/scope-round{n}-model.json")
             assert sha(model)==ref["learned_sha"]
             from scope_rank_fit import rank
             coef=np.asarray(json.loads(model.read_bytes())["coef"])
@@ -84,11 +86,14 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
     assert np.array_equal(np.sort(z["hybrid_locked_rrf"][:,:10]), np.sort(z["hybrid"][:,:10]))
     draws = np.random.default_rng(721).integers(len(size), size=(2000,len(size)))
     info.update(columns=fields, source=sha(result), contrasts_vs_cross={})
-    for key in (["learned_cross","learned_rrf"] if n==19 else ["clauses_cross","unrestricted"] if n == 17 else [method+"_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
+    for key in (["learned_cross","learned_rrf","unconstrained"] if n==21 else ["learned_cross","learned_rrf"] if n in (19,21) else ["clauses_cross","unrestricted"] if n == 17 else [method+"_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
         d = metrics[key]-metrics["hybrid_cross"]
         if key == "learned_rrf":
             d = metrics[key]-metrics["hybrid_rrf"]
             key = "learned_rrf_minus_hybrid_rrf"
+        if key == "unconstrained":
+            d = metrics["learned"]-metrics[key]
+            key = "mono_minus_unconstrained_before_cross"
         if key == "unrestricted":
             d = metrics["clauses"] - metrics["unrestricted"]
             key = "protected_minus_unrestricted_before_cross"
