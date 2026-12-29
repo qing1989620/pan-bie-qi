@@ -15,7 +15,7 @@ def normalized(i):
 rows = list(map(json.loads, Path("tmp/boards/training.jsonl").read_bytes().splitlines()))
 ids = {json.loads(t)["id"]: j for j, t in enumerate(Path("tmp/round8/skills.part").read_bytes().splitlines())}
 seen, prior, used = set(), set(), set()
-for n in (8, 9, 10, 12, 13, 14, 15, 17):
+for n in (8, 9, 10, 12, 13, 14, 15, 17, 19):
     folder = Path(f"tmp/round{n}")
     if n >= 14 and not (folder/"split.json").exists():
         continue
@@ -53,14 +53,22 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17):
     fields = ["ndcg10", "fc10", "recall10"]
     keys = ["hybrid", "hybrid_cross", "hybrid_locked_rrf", "hybrid_rrf"]
     if n >= 14:
-        keys.extend(["clauses", "clauses_cross"])
+        method="learned" if n==19 else "clauses"
+        keys.extend([method, method+"_cross"])
         if n == 17:
             assert np.array_equal(z["clauses"][:,:10], z["hybrid"][:,:10])
             keys.append("unrestricted")
         fields.append("fc20")
         pools = np.load(folder/"pools.npz")
-        info["decomposed"] = int(pools["mask"].sum())
-        for key in ("hybrid", "clauses"):
+        if n==19:
+            model=Path("docs/results/scope-round19-model.json")
+            assert sha(model)==ref["learned_sha"]
+            from scope_rank_fit import rank
+            coef=np.asarray(json.loads(model.read_bytes())["coef"])
+            assert np.array_equal(np.stack([rank(a,b,coef) for a,b in zip(pools["dense"],pools["lexical"])]),z["learned"])
+        else:
+            info["decomposed"] = int(pools["mask"].sum())
+        for key in ("hybrid", method):
             assert np.array_equal(pools[key], z[key])
     for key in keys:
         a = z[key]
@@ -75,7 +83,7 @@ for n in (8, 9, 10, 12, 13, 14, 15, 17):
     assert np.array_equal(np.sort(z["hybrid_locked_rrf"][:,:10]), np.sort(z["hybrid"][:,:10]))
     draws = np.random.default_rng(721).integers(len(size), size=(2000,len(size)))
     info.update(columns=fields, source=sha(result), contrasts_vs_cross={})
-    for key in (["clauses_cross","unrestricted"] if n == 17 else ["clauses_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
+    for key in (["clauses_cross","unrestricted"] if n == 17 else [method+"_cross"] if n >= 14 else ["hybrid_locked_rrf","hybrid_rrf","hybrid"]):
         d = metrics[key]-metrics["hybrid_cross"]
         if key == "unrestricted":
             d = metrics["clauses"] - metrics["unrestricted"]

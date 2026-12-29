@@ -7,10 +7,11 @@ MULTI = "--multi" in sys.argv
 PROTECT = "--protect" in sys.argv
 REPEAT = PROTECT or "--repeat" in sys.argv
 CLAUSES = REPEAT or "--clauses" in sys.argv
-COMBO = CLAUSES or "--combo" in sys.argv
+LEARNED = "--learned" in sys.argv
+COMBO = LEARNED or CLAUSES or "--combo" in sys.argv
 HOLD = COMBO or "--hold" in sys.argv
 NEXT = HOLD or MULTI or "--next" in sys.argv
-ROUND = 17 if PROTECT else 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
+ROUND = 19 if LEARNED else 17 if PROTECT else 15 if REPEAT else 14 if CLAUSES else 13 if COMBO else 12 if HOLD else 10 if MULTI else 9 if NEXT else 8
 D = Path(f"tmp/round{ROUND}")
 D.mkdir(exist_ok=True)
 
@@ -109,7 +110,9 @@ def encode(texts, folder, limit):
 
 split = D / "split.json"
 assert (
-    sha(split) == "fe64a3ab46ed9dae982b56e6d5afc153322358687f119c18165895bda9c2c224"
+    sha(split) == "c75f7f3d78ca596bc10ce32807462f80a985c2e99879558959eb879f63a15d06"
+    if LEARNED
+    else sha(split) == "fe64a3ab46ed9dae982b56e6d5afc153322358687f119c18165895bda9c2c224"
     if PROTECT
     else sha(split) == "7956ff75b677a6329f4ebf32182033b21a1d5ad1dd65a50ab5b8c132831c91d2"
     if REPEAT
@@ -184,7 +187,14 @@ if NEXT:
     dense = tie[np.argsort(-(Q @ F[tie].T), axis=1, kind="stable")[:, :50]]
     assert np.array_equal(dense[:, :20], ix)
     hybrid = fuse(dense, lexical, 10, 1.0)[:, :20]
-    if CLAUSES:
+    if LEARNED:
+        from scope_rank_fit import rank
+        learned_path = Path("docs/results/scope-round19-model.json")
+        learned = json.loads(learned_path.read_bytes())
+        assert learned["hold"] == sha(split)
+        ix = np.stack([rank(a,b,np.asarray(learned["coef"])) for a,b in zip(dense,lexical,strict=True)])
+        np.savez_compressed(D/"pools.npz",dense=dense,lexical=lexical,hybrid=hybrid,learned=ix)
+    elif CLAUSES:
         contextual = tie[np.argsort(-combined[:, tie], axis=1, kind="stable")[:, :50]]
         expanded = fuse(contextual, lexical, 10, 1.0)
         ix = expanded[:, :20]
@@ -319,5 +329,13 @@ if HOLD:
                 ci95_pp=(100 * np.percentile(delta[draw].mean(1), [2.5, 97.5])).tolist(),
             )
     assert np.array_equal(np.sort(runs["hybrid_locked_rrf"][:, :10]), np.sort(hybrid[:, :10]))
+if LEARNED:
+    results["learned_sha"] = sha(learned_path)
+    for store in (runs,results["metrics"]):
+        for old,new in (("embedding","learned"),("rerank","learned_cross"),("rrf","learned_rrf"),("locked_rrf","learned_locked_rrf")):
+            store[new]=store.pop(old)
+    results["paired"]={key.replace("rerank","learned_cross").replace("embedding","learned"):val for key,val in results["paired"].items()}
+    np.savez_compressed(D/"ranks.npz",**runs)
+    results["rank_sha"]=sha(D/"ranks.npz")
 write(Path(f"docs/results/scope-round{ROUND}-transfer.json"), results)
 log("finished", results)
