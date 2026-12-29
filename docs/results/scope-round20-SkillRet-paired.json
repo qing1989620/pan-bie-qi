@@ -1,0 +1,796 @@
+{
+  "source": "3f52e4644be4808f000670c976cee1846ab18669a2d7ffb952efb875ac65f35c",
+  "all": {
+    "queries": 4392,
+    "components": 3267,
+    "largest": 14,
+    "ndcg10": {
+      "base": 0.7404499940605024,
+      "fusion": 0.7646886246074607,
+      "base_cross": 0.832443835945454,
+      "fusion_cross": 0.836630068222323,
+      "base_rrf": 0.8051574183399579,
+      "fusion_rrf": 0.8198777758479677
+    },
+    "contrasts": {
+      "learned_before": {
+        "delta_pp": -2.4238630546958144,
+        "ci95_pp": [
+          -2.7643296694840283,
+          -2.0752113005684336
+        ],
+        "positive": 491,
+        "negative": 986
+      },
+      "learned_after": {
+        "delta_pp": -0.41862322768690197,
+        "ci95_pp": [
+          -0.6412453914842962,
+          -0.18794029192155326
+        ],
+        "positive": 231,
+        "negative": 189
+      },
+      "learned_after_rrf": {
+        "delta_pp": -1.4720357508009878,
+        "ci95_pp": [
+          -1.7648657432811636,
+          -1.1768593785857526
+        ],
+        "positive": 393,
+        "negative": 661
+      },
+      "rrf_on_control": {
+        "delta_pp": -1.675229237435532,
+        "ci95_pp": [
+          -2.0549438067984735,
+          -1.2791436718558642
+        ],
+        "positive": 460,
+        "negative": 811
+      },
+      "rrf_on_learned": {
+        "delta_pp": -2.7286417605496176,
+        "ci95_pp": [
+          -3.132686020173988,
+          -2.310734848070928
+        ],
+        "positive": 413,
+        "negative": 921
+      }
+    }
+  },
+  "fc10_all": {
+    "queries": 4392,
+    "components": 3267,
+    "largest": 14,
+    "fc10": {
+      "base": 0.6987704918032787,
+      "fusion": 0.7206284153005464,
+      "base_cross": 0.7518214936247724,
+      "fusion_cross": 0.7602459016393442,
+      "base_rrf": 0.7522768670309654,
+      "fusion_rrf": 0.7627504553734062
+    },
+    "contrasts": {
+      "learned_before": {
+        "delta_pp": -2.185792349726776,
+        "ci95_pp": [
+          -2.883344712973681,
+          -1.4935147687316095
+        ],
+        "positive": 70,
+        "negative": 166
+      },
+      "learned_after": {
+        "delta_pp": -0.8424408014571949,
+        "ci95_pp": [
+          -1.3524379187411641,
+          -0.34323374726764677
+        ],
+        "positive": 47,
+        "negative": 84
+      },
+      "learned_after_rrf": {
+        "delta_pp": -1.0473588342440803,
+        "ci95_pp": [
+          -1.5787902418140258,
+          -0.5455692451683756
+        ],
+        "positive": 43,
+        "negative": 89
+      },
+      "rrf_on_control": {
+        "delta_pp": 0.25045537340619306,
+        "ci95_pp": [
+          -0.0907240346115992,
+          0.5725412307385801
+        ],
+        "positive": 30,
+        "negative": 19
+      },
+      "rrf_on_learned": {
+        "delta_pp": 0.04553734061930783,
+        "ci95_pp": [
+          -0.22759084755087838,
+          0.3155320675095836
+        ],
+        "positive": 20,
+        "negative": 18
+      }
+    }
+  },
+  "board_sha256": "96278dd0ab1a5fb31f5a7fc6af5486af484eb649c3cca34ea8ecc0d36c791120",
+  "fc20_all": {
+    "queries": 4392,
+    "components": 3267,
+    "largest": 14,
+    "fc20": {
+      "base": 0.7627504553734062,
+      "fusion": 0.7750455373406193,
+      "base_cross": 0.7627504553734062,
+      "fusion_cross": 0.7750455373406193,
+      "base_rrf": 0.7627504553734062,
+      "fusion_rrf": 0.7750455373406193
+    },
+    "contrasts": {
+      "learned_before": {
+        "delta_pp": -1.2295081967213115,
+        "ci95_pp": [
+          -1.7283789460920975,
+          -0.7496337356143183
+        ],
+        "positive": 37,
+        "negative": 91
+      },
+      "learned_after": {
+        "delta_pp": -1.2295081967213115,
+        "ci95_pp": [
+          -1.7283789460920975,
+          -0.7496337356143183
+        ],
+        "positive": 37,
+        "negative": 91
+      },
+      "learned_after_rrf": {
+        "delta_pp": -1.2295081967213115,
+        "ci95_pp": [
+          -1.7283789460920975,
+          -0.7496337356143183
+        ],
+        "positive": 37,
+        "negative": 91
+      },
+      "rrf_on_control": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "positive": 0,
+        "negative": 0
+      },
+      "rrf_on_learned": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "positive": 0,
+        "negative": 0
+      }
+    }
+  },
+  "methods": {
+    "base": "learned",
+    "fusion": "rrf10"
+  },
+  "sensitivity": {
+    "single": {
+      "ndcg10": {
+        "queries": 2143,
+        "components": 1843,
+        "largest": 5,
+        "ndcg10": {
+          "base": 0.7780697679872751,
+          "fusion": 0.8156810393854315,
+          "base_cross": 0.8765548585757365,
+          "fusion_cross": 0.8792565131226197,
+          "base_rrf": 0.8414848650104458,
+          "fusion_rrf": 0.8624334498163658
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -3.7611271398156294,
+            "ci95_pp": [
+              -4.310334505317046,
+              -3.2282272918894788
+            ],
+            "positive": 54,
+            "negative": 392
+          },
+          "learned_after": {
+            "delta_pp": -0.2701654546883313,
+            "ci95_pp": [
+              -0.5932399326252085,
+              0.04494307101317763
+            ],
+            "positive": 49,
+            "negative": 43
+          },
+          "learned_after_rrf": {
+            "delta_pp": -2.0948584805919968,
+            "ci95_pp": [
+              -2.5697520746133384,
+              -1.644104812347336
+            ],
+            "positive": 65,
+            "negative": 221
+          },
+          "rrf_on_control": {
+            "delta_pp": -1.682306330625392,
+            "ci95_pp": [
+              -2.305823375089461,
+              -1.079312794131327
+            ],
+            "positive": 133,
+            "negative": 231
+          },
+          "rrf_on_learned": {
+            "delta_pp": -3.5069993565290574,
+            "ci95_pp": [
+              -4.218565059509666,
+              -2.846310458399038
+            ],
+            "positive": 98,
+            "negative": 305
+          }
+        }
+      },
+      "fc10": {
+        "queries": 2143,
+        "components": 1843,
+        "largest": 5,
+        "fc10": {
+          "base": 0.8996733551096594,
+          "fusion": 0.9216052263182455,
+          "base_cross": 0.9290713952403173,
+          "fusion_cross": 0.9384041063929072,
+          "base_rrf": 0.9281381241250584,
+          "fusion_rrf": 0.9384041063929072
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -2.1931871208586093,
+            "ci95_pp": [
+              -2.8878657418480427,
+              -1.542056074766355
+            ],
+            "positive": 3,
+            "negative": 50
+          },
+          "learned_after": {
+            "delta_pp": -0.9332711152589827,
+            "ci95_pp": [
+              -1.4224963327834141,
+              -0.4644574074054118
+            ],
+            "positive": 4,
+            "negative": 24
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.026598226784881,
+            "ci95_pp": [
+              -1.4911636980602498,
+              -0.5694897071960122
+            ],
+            "positive": 2,
+            "negative": 24
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              -0.28116213683223995,
+              0.28222013170272814
+            ],
+            "positive": 5,
+            "negative": 5
+          },
+          "rrf_on_learned": {
+            "delta_pp": -0.09332711152589827,
+            "ci95_pp": [
+              -0.3702032666632389,
+              0.14198159282401265
+            ],
+            "positive": 4,
+            "negative": 6
+          }
+        }
+      },
+      "fc20": {
+        "queries": 2143,
+        "components": 1843,
+        "largest": 5,
+        "fc20": {
+          "base": 0.9323378441437238,
+          "fusion": 0.9440037330844611,
+          "base_cross": 0.9323378441437238,
+          "fusion_cross": 0.9440037330844611,
+          "base_rrf": 0.9323378441437238,
+          "fusion_rrf": 0.9440037330844611
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -1.1665888940737283,
+            "ci95_pp": [
+              -1.6549498316828448,
+              -0.6999451746749222
+            ],
+            "positive": 1,
+            "negative": 26
+          },
+          "learned_after": {
+            "delta_pp": -1.1665888940737283,
+            "ci95_pp": [
+              -1.6549498316828448,
+              -0.6999451746749222
+            ],
+            "positive": 1,
+            "negative": 26
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.1665888940737283,
+            "ci95_pp": [
+              -1.6549498316828448,
+              -0.6999451746749222
+            ],
+            "positive": 1,
+            "negative": 26
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          },
+          "rrf_on_learned": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          }
+        }
+      }
+    },
+    "multi": {
+      "ndcg10": {
+        "queries": 2249,
+        "components": 1643,
+        "largest": 13,
+        "ndcg10": {
+          "base": 0.7046033175264544,
+          "fusion": 0.7160995873156902,
+          "base_cross": 0.7904118566227795,
+          "fusion_cross": 0.7960126954249306,
+          "base_rrf": 0.7705421590181011,
+          "fusion_rrf": 0.7793278384027578
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -1.1496269789235765,
+            "ci95_pp": [
+              -1.610561247354792,
+              -0.6981267770792245
+            ],
+            "positive": 437,
+            "negative": 594
+          },
+          "learned_after": {
+            "delta_pp": -0.5600838802151087,
+            "ci95_pp": [
+              -0.8860621129867269,
+              -0.21930804957801509
+            ],
+            "positive": 182,
+            "negative": 146
+          },
+          "learned_after_rrf": {
+            "delta_pp": -0.8785679384656686,
+            "ci95_pp": [
+              -1.2476743079399772,
+              -0.515068758925786
+            ],
+            "positive": 328,
+            "negative": 440
+          },
+          "rrf_on_control": {
+            "delta_pp": -1.6684857022172717,
+            "ci95_pp": [
+              -2.0933824878421152,
+              -1.2739154618126847
+            ],
+            "positive": 327,
+            "negative": 580
+          },
+          "rrf_on_learned": {
+            "delta_pp": -1.986969760467831,
+            "ci95_pp": [
+              -2.408974621922596,
+              -1.5574196798476516
+            ],
+            "positive": 315,
+            "negative": 616
+          }
+        }
+      },
+      "fc10": {
+        "queries": 2249,
+        "components": 1643,
+        "largest": 13,
+        "fc10": {
+          "base": 0.5073365940417963,
+          "fusion": 0.5291240551356158,
+          "base_cross": 0.5829257447754558,
+          "fusion_cross": 0.5904846598488217,
+          "base_rrf": 0.5847043130280124,
+          "fusion_rrf": 0.5953757225433526
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -2.1787461093819473,
+            "ci95_pp": [
+              -3.3333708877872916,
+              -1.014665869186165
+            ],
+            "positive": 67,
+            "negative": 116
+          },
+          "learned_after": {
+            "delta_pp": -0.755891507336594,
+            "ci95_pp": [
+              -1.6551186105179023,
+              0.13417869103884308
+            ],
+            "positive": 43,
+            "negative": 60
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.0671409515340151,
+            "ci95_pp": [
+              -2.0128608807130473,
+              -0.174140182847192
+            ],
+            "positive": 41,
+            "negative": 65
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.4891062694530902,
+            "ci95_pp": [
+              -0.04468475258075898,
+              1.0594476094210163
+            ],
+            "positive": 25,
+            "negative": 14
+          },
+          "rrf_on_learned": {
+            "delta_pp": 0.17785682525566918,
+            "ci95_pp": [
+              -0.2627201068639793,
+              0.6292702457516735
+            ],
+            "positive": 16,
+            "negative": 12
+          }
+        }
+      },
+      "fc20": {
+        "queries": 2249,
+        "components": 1643,
+        "largest": 13,
+        "fc20": {
+          "base": 0.6011560693641619,
+          "fusion": 0.6140506891951979,
+          "base_cross": 0.6011560693641619,
+          "fusion_cross": 0.6140506891951979,
+          "base_rrf": 0.6011560693641619,
+          "fusion_rrf": 0.6140506891951979
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -1.2894619831036016,
+            "ci95_pp": [
+              -2.190182603816069,
+              -0.39646704566606694
+            ],
+            "positive": 36,
+            "negative": 65
+          },
+          "learned_after": {
+            "delta_pp": -1.2894619831036016,
+            "ci95_pp": [
+              -2.190182603816069,
+              -0.39646704566606694
+            ],
+            "positive": 36,
+            "negative": 65
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.2894619831036016,
+            "ci95_pp": [
+              -2.190182603816069,
+              -0.39646704566606694
+            ],
+            "positive": 36,
+            "negative": 65
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          },
+          "rrf_on_learned": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          }
+        }
+      }
+    },
+    "omit_largest": {
+      "ndcg10": {
+        "queries": 4378,
+        "components": 3266,
+        "largest": 14,
+        "ndcg10": {
+          "base": 0.7403263284221521,
+          "fusion": 0.7646906331793727,
+          "base_cross": 0.8325237907196967,
+          "fusion_cross": 0.8367543946789113,
+          "base_rrf": 0.8051299698672056,
+          "fusion_rrf": 0.8198825102764995
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -2.43643047572206,
+            "ci95_pp": [
+              -2.7851770819723773,
+              -2.0788087825187223
+            ],
+            "positive": 488,
+            "negative": 985
+          },
+          "learned_after": {
+            "delta_pp": -0.4230603959214522,
+            "ci95_pp": [
+              -0.6478611468805219,
+              -0.1834967654276448
+            ],
+            "positive": 230,
+            "negative": 189
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.475254040929398,
+            "ci95_pp": [
+              -1.7729790687818463,
+              -1.192446296454729
+            ],
+            "positive": 390,
+            "negative": 660
+          },
+          "rrf_on_control": {
+            "delta_pp": -1.6871884402411754,
+            "ci95_pp": [
+              -2.059848941463472,
+              -1.3054267825546009
+            ],
+            "positive": 456,
+            "negative": 810
+          },
+          "rrf_on_learned": {
+            "delta_pp": -2.739382085249121,
+            "ci95_pp": [
+              -3.143385325061237,
+              -2.318715036880121
+            ],
+            "positive": 409,
+            "negative": 918
+          }
+        }
+      },
+      "fc10": {
+        "queries": 4378,
+        "components": 3266,
+        "largest": 14,
+        "fc10": {
+          "base": 0.6994061215166743,
+          "fusion": 0.7215623572407492,
+          "base_cross": 0.7523983554134308,
+          "fusion_cross": 0.7608497030607584,
+          "base_rrf": 0.752855185015989,
+          "fusion_rrf": 0.7633622658748287
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -2.215623572407492,
+            "ci95_pp": [
+              -2.9090259399943252,
+              -1.50630777407017
+            ],
+            "positive": 69,
+            "negative": 166
+          },
+          "learned_after": {
+            "delta_pp": -0.8451347647327547,
+            "ci95_pp": [
+              -1.3831338372797228,
+              -0.3657853693368661
+            ],
+            "positive": 47,
+            "negative": 84
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.0507080858839652,
+            "ci95_pp": [
+              -1.5829513286600043,
+              -0.5481705255540232
+            ],
+            "positive": 43,
+            "negative": 89
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.25125628140703515,
+            "ci95_pp": [
+              -0.04552879124428876,
+              0.5790453486747194
+            ],
+            "positive": 30,
+            "negative": 19
+          },
+          "rrf_on_learned": {
+            "delta_pp": 0.04568296025582458,
+            "ci95_pp": [
+              -0.22395441647926365,
+              0.3161823435696469
+            ],
+            "positive": 20,
+            "negative": 18
+          }
+        }
+      },
+      "fc20": {
+        "queries": 4378,
+        "components": 3266,
+        "largest": 14,
+        "fc20": {
+          "base": 0.7633622658748287,
+          "fusion": 0.7756966651439013,
+          "base_cross": 0.7633622658748287,
+          "fusion_cross": 0.7756966651439013,
+          "base_rrf": 0.7633622658748287,
+          "fusion_rrf": 0.7756966651439013
+        },
+        "contrasts": {
+          "learned_before": {
+            "delta_pp": -1.2334399269072636,
+            "ci95_pp": [
+              -1.7552571927883045,
+              -0.7300478500799269
+            ],
+            "positive": 37,
+            "negative": 91
+          },
+          "learned_after": {
+            "delta_pp": -1.2334399269072636,
+            "ci95_pp": [
+              -1.7552571927883045,
+              -0.7300478500799269
+            ],
+            "positive": 37,
+            "negative": 91
+          },
+          "learned_after_rrf": {
+            "delta_pp": -1.2334399269072636,
+            "ci95_pp": [
+              -1.7552571927883045,
+              -0.7300478500799269
+            ],
+            "positive": 37,
+            "negative": 91
+          },
+          "rrf_on_control": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          },
+          "rrf_on_learned": {
+            "delta_pp": 0.0,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "negative": 0
+          }
+        }
+      }
+    }
+  },
+  "without_pilot_components": {
+    "queries": 4119,
+    "components": 3142,
+    "largest": 14,
+    "ndcg10": {
+      "base": 0.740181720515892,
+      "fusion": 0.7644912048575246,
+      "base_cross": 0.8324657323060597,
+      "fusion_cross": 0.8359539855726329,
+      "base_rrf": 0.8048204686188598,
+      "fusion_rrf": 0.8193498175713979
+    },
+    "contrasts": {
+      "learned_before": {
+        "delta_pp": -2.430948434163247,
+        "ci95_pp": [
+          -2.790097389553807,
+          -2.0542525248803583
+        ],
+        "positive": 453,
+        "negative": 913
+      },
+      "learned_after": {
+        "delta_pp": -0.34882532665732036,
+        "ci95_pp": [
+          -0.5819296448450776,
+          -0.11957115298624905
+        ],
+        "positive": 215,
+        "negative": 168
+      },
+      "learned_after_rrf": {
+        "delta_pp": -1.4529348952538206,
+        "ci95_pp": [
+          -1.7555255710465516,
+          -1.137297140572426
+        ],
+        "positive": 367,
+        "negative": 612
+      },
+      "rrf_on_control": {
+        "delta_pp": -1.660416800123481,
+        "ci95_pp": [
+          -2.049878196561351,
+          -1.2811647660777736
+        ],
+        "positive": 429,
+        "negative": 747
+      },
+      "rrf_on_learned": {
+        "delta_pp": -2.7645263687199813,
+        "ci95_pp": [
+          -3.170872664573877,
+          -2.336819577273168
+        ],
+        "positive": 381,
+        "negative": 857
+      }
+    }
+  }
+}
